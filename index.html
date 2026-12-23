@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mission Deutsch</title>
-<meta name="claude:search" content="Start page for five German learning apps from A1 to B1: a main trainer, a listening app in Goethe exam style, a word trainer and two textbook companions. Large red and white cards open each app; the page can be installed on a phone home screen and works offline.">
+<meta name="claude:search" content="Start page for six German learning apps from A1 to B1: a main trainer, a listening app in Goethe exam style, two word trainers and two textbook companions. Large red and white cards open each app; the page can be installed on a phone home screen and works offline.">
 <meta name="theme-color" content="#e2402b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -35,7 +35,7 @@ a{color:inherit}
 @keyframes eq{50%{transform:scaleY(.45)}}
 @media(max-width:700px){.eq{height:90px}}
 </style>
-<section class="hero"><div class="wrap"><div><h1>Mission Deutsch</h1><p>Five apps for your German from A1 to B1. Open one below, or install this page on your phone and use them all offline.</p><a class="go" href="#apps">Choose an app ↓</a></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+<section class="hero"><div class="wrap"><div><h1>Mission Deutsch</h1><p>Six apps for your German from A1 to B1. Open one below, or install this page on your phone and use them all offline.</p><a class="go" href="#apps">Choose an app ↓</a></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
 
 <style>
 .apps{padding:28px 0 8px}
@@ -66,7 +66,7 @@ footer{border-top:1px solid var(--card);padding:18px 0 30px;color:var(--mut);fon
 <section class="how"><div class="wrap">
  <div class="box"><h3>Install on your phone</h3><ol><li>Open this page in Chrome.</li><li>Tap ⋮ (top right).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol><button id="inst">📲 Install Mission Deutsch</button></div>
  <div class="box"><h3>Clear German audio</h3><ul><li>Install a German voice: Android Settings → System → Languages → Text-to-speech.</li><li>On a computer, Chrome and Edge already have German voices.</li><li>The 🐢 button makes any sentence slower.</li></ul></div>
- <div class="box"><h3>Works offline</h3><ul><li>Open each app once while you're online.</li><li>After that, all five apps work without internet.</li><li>Your progress is saved on each device separately.</li></ul></div>
+ <div class="box"><h3>Works offline</h3><ul><li>Open each app once while you're online.</li><li>After that, all six apps work without internet.</li><li>Your progress is saved on each device separately.</li></ul></div>
 </div></section>
 <footer><div class="wrap">Made for my German journey at TU Chemnitz · A1 → B1 · All exercises are original practice material in exam style.</div></footer>
 
@@ -75,6 +75,7 @@ footer{border-top:1px solid var(--card);padding:18px 0 30px;color:var(--mut);fon
 const APPS = [
  ['hoerwelt/', '🎧', '#e2402b', 'Hörwelt', 'Listening like the Goethe exam: dialogues, announcements, podcasts, animated videos, picture tasks and number training.', ['A1–B1', 'Goethe Hören', 'Podcast', 'Videos'], true],
  ['mission-deutsch/', '🇩🇪', '#0f766e', 'Mission Deutsch Trainer', 'The main trainer: 1,227 words with spaced repetition, grammar exercises, games, conversations and listening units.', ['A1–B1', 'Wörter', 'Grammatik', 'Spiele']],
+ ['vokabel-master/', '📚', '#d97706', 'Vokabel-Master', 'All 1,227 words from My 1000 German Words and the Vocabulary Masterbook, plus the Vocabulary Booster and Daily Expressions: flashcards, 17 games and audio.', ['A1–B1', '1,227 Wörter', '17 Spiele', 'Ausdrücke']],
  ['wortschatz-a2/', '🗂️', '#7c3aed', 'Wortschatz A2', "Gauri Ma'am's A2 word list as flashcards, der/die/das game, typing and listening.", ['A2', '373 Wörter']],
  ['netzwerk-kursbuch/', '📘', '#0e7490', 'Netzwerk neu B1 · Kursbuch', 'Chapters 1–12: key words, Redemittel with English, grammar explained and grammar quizzes.', ['B1', '12 Kapitel', 'Grammatik']],
  ['netzwerk-uebungsbuch/', '✏️', '#be185d', 'Netzwerk neu B1 · Übungsbuch', 'The full Lernwortschatz with English, plurals and verb forms, verb drills and the task instructions translated.', ['B1', '1,200 Wörter', 'Verbformen']],
