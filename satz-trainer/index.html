@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="de" translate="no">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Satz-Trainer</title>
+<meta name="claude:search" content="German sentence-building trainer A1 to B1: translate English sentences into German with smart checking that spots word-order mistakes and typos, build sentences from word tiles, fix word order, describe 18 picture scenes with keyword feedback and model answers, and transform sentences (weil, Perfekt, Passiv, Konjunktiv II), organised by grammar topic.">
+<meta name="theme-color" content="#15803d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141416);--ink:light-dark(#1b1b1f,#f2f0ee);--mut:light-dark(#62626b,#a9a7a5);--card:light-dark(#f3f6f3,#1d211e);--line:light-dark(#e1e7e2,#2b312c);--acc:#15803d;--acc2:light-dark(#166534,#86efac);--accbg:light-dark(#e9f7ee,#15251a);--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#f87171);--m:light-dark(#2563eb,#60a5fa);--f:light-dark(#dc2626,#f87171);--n:light-dark(#16a34a,#4ade80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--acc2)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"></head>
+<body>
+<style>
+header.top{background:var(--acc);color:#fff;position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+header.top .home{color:#fff;text-decoration:none;font-weight:600;font-size:14px;opacity:.9;padding:8px 0;white-space:nowrap}
+header.top h1{font-size:20px;margin:0;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .lv{display:flex;gap:4px;flex:none}
+header.top .lv button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:99px;padding:5px 10px;font-size:13px;font-weight:600;min-height:34px}
+header.top .lv button.on{background:#fff;color:#14532d}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(5,1fr);padding:0 4px}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:var(--mut);font-size:11.5px;font-weight:500;min-height:62px;border-radius:12px;margin:4px 1px;text-align:center;line-height:1.2}
+nav.tabs a span{font-size:22px;line-height:1.1}
+nav.tabs a.on{color:var(--acc2);background:var(--accbg);font-weight:700}
+main{padding:16px 0 30px}
+h2{font-size:24px;margin:4px 0 10px;font-weight:800;letter-spacing:-.3px}
+h3{font-size:18px;margin:20px 0 8px}
+.mut{color:var(--mut)}.small{font-size:14px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:0 0 12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--acc);color:#fff;font-weight:600;border-radius:14px;padding:10px 16px;min-height:46px;text-decoration:none}
+.btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--acc2);padding:8px 6px}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:7px 13px;font-size:14px;font-weight:500;min-height:38px;white-space:nowrap}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--accbg);color:var(--acc2)}
+.say{border:0;background:var(--accbg);color:var(--acc2);border-radius:12px;width:40px;height:40px;font-size:17px;flex:none;display:inline-grid;place-items:center}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+input[type=text],textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;font-size:17px}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:500;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+</style>
+<header class="top"><div class="wrap"><a class="home" href="../">← Apps</a><h1>✍️ Satz-Trainer</h1><div class="lv" id="lv"></div></div></header>
+<main><div class="wrap" id="view"></div></main>
+<nav class="tabs" aria-label="Bereiche"><div class="wrap" id="tabs"></div></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<style>
+.hero{background:var(--accbg);border-radius:22px;padding:18px;margin-bottom:12px}
+.hero h2{margin:0 0 4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:var(--bg);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:800}
+.stat span{font-size:12.5px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.set{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;text-decoration:none;color:var(--ink);border:0;text-align:left;width:100%}
+.set .ic{font-size:24px;width:48px;height:48px;border-radius:14px;background:var(--bg);display:grid;place-items:center;flex:none}
+.set h4{margin:0;font-size:16px;line-height:1.3}.set p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.set .pct{margin-left:auto;font-size:13px;color:var(--mut);flex:none;text-align:right}
+.mode{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:18px;padding:14px;text-decoration:none;color:var(--ink)}
+.mode .ic{font-size:28px;width:52px;height:52px;border-radius:16px;background:var(--bg);display:grid;place-items:center;flex:none}
+.mode h4{margin:0;font-size:17px}.mode p{margin:3px 0 0;font-size:14px;color:var(--mut)}
+.prog{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);margin-bottom:8px;gap:10px}
+.prog .bar{flex:1}
+.task{background:var(--card);border-radius:22px;padding:18px;margin-bottom:12px}
+.task .p{font-size:13.5px;color:var(--mut);margin-bottom:6px}
+.task .en{font-size:clamp(20px,5.2vw,27px);font-weight:700;line-height:1.3}
+.task .start{font-size:18px;margin-top:8px;padding:10px 12px;background:var(--bg);border-radius:12px}
+.tip{margin-top:10px;font-size:14.5px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.fb{margin:12px 0 0;padding:12px 14px;border-radius:14px;font-size:15.5px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 13%,var(--bg))}
+.fb.no{background:color-mix(in srgb,var(--bad) 11%,var(--bg))}
+.fb.mid{background:color-mix(in srgb,#f59e0b 16%,var(--bg))}
+.fb .lab{color:var(--mut);font-size:13px}
+.fb .sol{font-weight:700}
+mark.w-bad{background:#fecaca;color:#991b1b;border-radius:4px;padding:0 2px}
+mark.w-miss{background:#bbf7d0;color:#14532d;border-radius:4px;padding:0 2px}
+mark.w-ord{background:#fde68a;color:#78350f;border-radius:4px;padding:0 2px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;padding:10px;border-radius:14px;background:var(--bg);border:2px dashed var(--line)}
+.tiles.pool{border-style:solid;background:transparent;border-color:transparent;padding:4px 0}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 13px;font-size:17px;font-weight:500;min-height:46px}
+.tiles:not(.pool) .tile{background:var(--accbg);border-color:transparent}
+.tile.ok{background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.tile.no{background:color-mix(in srgb,var(--bad) 16%,var(--bg))}
+.chars{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+/* scenes (from Hörwelt) */
+.stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:20px;overflow:hidden;container-type:inline-size;user-select:none}
+.stage .o{position:absolute;transform:translate(-50%,-50%);line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18));cursor:pointer}
+.stage .o .lbl{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:600 2.6cqw Rubik,sans-serif;background:rgba(255,255,255,.92);color:#1b1b1f;padding:.3cqw 1.2cqw;border-radius:99px;white-space:nowrap;margin-top:.6cqw}
+.bg-sky{background:linear-gradient(#8fd3ff 0 62%,#8fd16a 62%)}.bg-park{background:linear-gradient(#a7dcff 0 55%,#6cc25a 55%)}.bg-room{background:linear-gradient(#f4e3c8 0 68%,#c9925b 68%)}.bg-kitchen{background:linear-gradient(#e9f1f2 0 64%,#b7c7c9 64% 66%,#e7d2b5 66%)}.bg-street{background:linear-gradient(#bfe4ff 0 55%,#9aa1a8 55% 80%,#6b7178 80%)}.bg-station{background:linear-gradient(#d9dde3 0 50%,#868d96 50% 70%,#4b5058 70%)}.bg-shop{background:linear-gradient(#fff7e0 0 36%,#f2c46d 36% 40%,#fff7e0 40% 66%,#ccd3d9 66%)}.bg-office{background:linear-gradient(#e6ecf5 0 66%,#8c9fb8 66%)}.bg-doctor{background:linear-gradient(#e9f7f4 0 66%,#a8d5cc 66%)}.bg-night{background:linear-gradient(#1b2345 0 60%,#2b2f4f 60%)}.bg-snow{background:linear-gradient(#cfe2f3 0 58%,#ffffff 58%)}.bg-beach{background:linear-gradient(#7fd0ff 0 42%,#2fa7d6 42% 58%,#f3d68c 58%)}
+.a-bob{animation:bob 2s ease-in-out infinite}@keyframes bob{50%{translate:0 -6%}}
+.a-bounce{animation:bnc .9s ease-in infinite alternate}@keyframes bnc{to{translate:0 -40%}}
+.a-shake{animation:shk .5s infinite}@keyframes shk{25%{rotate:-8deg}75%{rotate:8deg}}
+.a-spin{animation:spn 8s linear infinite}@keyframes spn{to{rotate:360deg}}
+.a-pulse{animation:pls 1.4s ease-in-out infinite}@keyframes pls{50%{scale:1.15}}
+.a-pop{animation:pop .7s cubic-bezier(.2,1.6,.5,1) both}@keyframes pop{from{scale:0}}
+.a-drive{animation:drv 3s ease-out both}@keyframes drv{from{translate:-120% 0}}
+.a-fly{animation:fly 6s linear infinite}@keyframes fly{from{translate:-200% 0}to{translate:300% 0}}
+.a-fall{animation:fal 3s ease-in infinite}@keyframes fal{from{translate:0 -120%;opacity:0}30%{opacity:1}}
+.a-steam{animation:stm 2.4s ease-in-out infinite}@keyframes stm{50%{translate:0 -4%;rotate:-4deg}}
+.st{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.st:last-child{border-bottom:0}
+.st span{flex:1}
+.st button{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-width:44px;min-height:40px;font-weight:700}
+.st button.ok{background:color-mix(in srgb,var(--ok) 18%,var(--bg))}.st button.no{background:color-mix(in srgb,var(--bad) 16%,var(--bg))}
+.wordchips{display:flex;flex-wrap:wrap;gap:6px}
+.wordchips span{border-radius:99px;padding:4px 10px;font-size:14px;background:var(--bg);border:1px solid var(--line)}
+.wordchips span.used{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:transparent}
+.wordchips span.wrongart{background:color-mix(in srgb,#f59e0b 22%,var(--bg));border-color:transparent}
+.art-m{color:var(--m)}.art-f{color:var(--f)}.art-n{color:var(--n)}
+</style>
+<script>/* Robust German speech for Mission Deutsch apps.
+   Fixes Chrome problems: speak() right after cancel() is dropped, long texts stop after ~15 s,
+   voices load late, utterances garbage-collected. Uses Claude voices when the page runs inside Claude. */
+const TTS = (() => {
+  const hasWeb = typeof window !== 'undefined' && 'speechSynthesis' in window;
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  let de = [], tok = 0, keep = null, held = [], claudeT = null, useClaude = true, curLine = null;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const load = () => {
+    if (!hasWeb) return;
+    try {
+      const v = speechSynthesis.getVoices();
+      de = v.filter(x => /^de([-_]|$)/i.test(x.lang));
+      de.sort((a, b) => (/de[-_]DE/i.test(b.lang) - /de[-_]DE/i.test(a.lang)) || (b.localService - a.localService));
+    } catch (e) {}
+  };
+  const ready = new Promise(res => {
+    if (!hasWeb) return res();
+    load(); if (de.length) return res();
+    try { speechSynthesis.addEventListener('voiceschanged', () => { load(); res(); }); } catch (e) {}
+    setTimeout(() => { load(); res(); }, 1500);
+  });
+  if (hasWeb) try { speechSynthesis.addEventListener('voiceschanged', load); } catch (e) {}
+  (async () => { try { if (window.claude && claude.use) { const t = await claude.use('tts'); if (t) { claudeT = t; t.onLine(({ id }) => curLine && curLine(id)); } } } catch (e) {} })();
+
+  function chunks(text) {
+    const out = [];
+    String(text).replace(/\s+/g, ' ').trim().split(/(?<=[.!?…:;])\s+/).forEach(s => {
+      if (s.length <= 180) { if (s) out.push(s); return; }
+      let cur = '';
+      s.split(/(?<=,)\s+|\s+/).forEach(w => { if ((cur + ' ' + w).trim().length > 180) { if (cur) out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
+      if (cur) out.push(cur);
+    });
+    return out;
+  }
+  const VO = { f: ['airy', 'glassy'], m: ['buttery', 'rounded'], n: ['rounded', 'rounded'] };
+
+  /* items: [{text, g:'f'|'m'|'n', k:'A'|'B'|…, onstart}] ; opts: {rate, onend(ok)} */
+  async function speak(items, opts = {}) {
+    if (typeof items === 'string') items = [{ text: items }];
+    const my = ++tok; const rate = opts.rate || 1; const onend = opts.onend;
+    clearInterval(keep);
+    if (claudeT && useClaude) {
+      try { claudeT.stop(); } catch (e) {}
+      const lines = items.map((it, i) => ({ text: it.text, voice: VO[it.g || 'n'][((it.k || 'A').charCodeAt(0)) % 2], language: 'de', rate: Math.max(0.7, Math.min(1.5, rate)), id: String(i) }));
+      curLine = id => { if (my !== tok) return; const it = items[+id]; it && it.onstart && it.onstart(); };
+      try { await claudeT.speak(lines); if (my === tok) onend && onend(true); return; }
+      catch (e) { if (my !== tok) return; if (e && e.code === 'not_granted') claudeT = null; if (!hasWeb) { onend && onend(false); return; } }
+    }
+    if (!hasWeb) { onend && onend(false); return; }
+    try { speechSynthesis.cancel(); } catch (e) {}
+    await sleep(90); await ready; if (my !== tok) return;
+    const keys = [...new Set(items.map(i => i.k || 'A'))];
+    const utts = [];
+    items.forEach(it => chunks(it.text).forEach((c, j) => {
+      const u = new SpeechSynthesisUtterance(c); u.lang = 'de-DE'; u.rate = rate;
+      if (de.length) u.voice = de[keys.indexOf(it.k || 'A') % de.length];
+      u.pitch = it.g === 'f' ? 1.12 : it.g === 'm' ? 0.85 : 1;
+      if (j === 0 && it.onstart) u.onstart = () => { if (my === tok) it.onstart(); };
+      utts.push(u);
+    }));
+    held = utts;
+    if (!utts.length) { onend && onend(true); return; }
+    let done = false; const fin = ok => { if (done) return; done = true; clearInterval(keep); if (my === tok) onend && onend(ok); };
+    const last = utts[utts.length - 1];
+    last.onend = () => fin(true);
+    utts.forEach(u => u.onerror = e => { if (u === last || (e && e.error === 'synthesis-failed')) fin(false); });
+    utts.forEach(u => speechSynthesis.speak(u));
+    if (!isAndroid) keep = setInterval(() => { try { if (!speechSynthesis.speaking) { clearInterval(keep); return; } if (!speechSynthesis.paused) { speechSynthesis.pause(); speechSynthesis.resume(); } } catch (e) {} }, 9000);
+  }
+  function stop() { tok++; clearInterval(keep); held = []; try { claudeT && claudeT.stop(); } catch (e) {} try { hasWeb && speechSynthesis.cancel(); } catch (e) {} }
+  function pause() { try { claudeT && useClaude ? claudeT.pause() : speechSynthesis.pause(); } catch (e) {} }
+  function resume() { try { claudeT && useClaude ? claudeT.resume() : speechSynthesis.resume(); } catch (e) {} }
+  return { speak, stop, pause, resume, ready, setClaude: v => { useClaude = v; }, get claude() { return !!claudeT; }, get german() { return de.length > 0; }, get available() { return hasWeb || !!claudeT; }, get speaking() { try { return speechSynthesis.speaking; } catch (e) { return false; } } };
+})();
+</script>
+<script>/* Mission Deutsch – shared checker for typed German answers.
+   TC.check(input, target) → {ok, exact, artOnly, close, best}
+   TC.feedback(input, target, english) → HTML for the result box (German parts protected from browser translation). */
+const TC = (() => {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const base = s => String(s ?? '').toLowerCase().replace(/[.!?,;:"„“”‚‘’'()…–-]/g, ' ').replace(/\s+/g, ' ').trim();
+  const fold = s => base(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+  const noArt = s => s.replace(/^(der|die|das) /, '');
+  /* optimal-string-alignment distance: swapping two neighbouring letters (ei ↔ ie) counts as one mistake */
+  function dist(a, b) {
+    const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+    for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+      const c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[m][n];
+  }
+  function variants(target) {
+    const out = new Set();
+    const parts = [];
+    String(target).split(/\s+\/\s+|\s*;\s*/).forEach(p => {
+      const m = p.match(/^(der|die|das)\/(der|die|das)\s+(.+)$/);   // der/die Bekannte → both
+      if (m) { parts.push(m[1] + ' ' + m[3], m[2] + ' ' + m[3]); } else parts.push(p);
+    });
+    parts.forEach(p => {
+      if (!p.trim()) return;
+      out.add(p.trim());
+      out.add(p.replace(/\s*\([^)]*\)\s*/g, ' ').trim());   // without the optional part in brackets
+      out.add(p.replace(/[()]/g, '').trim());               // with it
+    });
+    return [...out].filter(Boolean);
+  }
+  function check(input, target) {
+    const vs = variants(target), fi = fold(input);
+    if (!fi) return { ok: false, best: vs[0] || target };
+    let best = vs[0] || target, bd = 1e9;
+    for (const v of vs) {
+      const fv = fold(v);
+      if (fv === fi) return { ok: true, exact: base(v) === base(input), best: v };
+      const d = dist(fi, fv); if (d < bd) { bd = d; best = v; }
+    }
+    const artOnly = vs.some(v => noArt(fold(v)) === noArt(fi) && fold(v) !== fi);
+    const len = noArt(fold(best)).length;
+    return { ok: false, artOnly, close: !artOnly && bd <= (len > 7 ? 2 : 1), best };
+  }
+  /* letter-by-letter comparison: wrong letters of the answer in red, missing letters of the solution in green */
+  function diff(input, target) {
+    const a = String(input).trim(), b = String(target).trim(), A = a.toLowerCase(), B = b.toLowerCase();
+    const m = A.length, n = B.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+    for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (A[i - 1] === B[j - 1] ? 0 : 1));
+    let i = m, j = n; const ua = [], ub = [];
+    while (i > 0 || j > 0) {
+      if (i > 0 && j > 0 && d[i][j] === d[i - 1][j - 1] + (A[i - 1] === B[j - 1] ? 0 : 1)) {
+        const same = A[i - 1] === B[j - 1];
+        ua.unshift(same ? esc(a[i - 1]) : `<mark class="tc-bad">${esc(a[i - 1])}</mark>`);
+        ub.unshift(same ? esc(b[j - 1]) : `<mark class="tc-new">${esc(b[j - 1])}</mark>`); i--; j--;
+      } else if (i > 0 && d[i][j] === d[i - 1][j] + 1) { ua.unshift(`<mark class="tc-bad">${esc(a[i - 1])}</mark>`); i--; }
+      else { ub.unshift(`<mark class="tc-new">${esc(b[j - 1])}</mark>`); ua.unshift('<mark class="tc-gap">·</mark>'); j--; }
+    }
+    return { you: ua.join(''), sol: ub.join('') };
+  }
+  const de = s => `<span translate="no" class="notranslate" lang="de">${s}</span>`;
+  function feedback(input, target, english) {
+    const r = check(input, target), en = english ? ` <span class="tc-en">= ${esc(english)}</span>` : '';
+    if (r.ok) return { ok: true, html: r.exact ? `✓ Perfekt! ${de('<b>' + esc(r.best) + '</b>')}${en}` : `✓ Richtig! Schreibweise mit Umlaut: ${de('<b>' + esc(r.best) + '</b>')}${en}` };
+    if (!String(input).trim()) return { ok: false, html: `Richtig ist: ${de('<b>' + esc(r.best) + '</b>')}${en}` };
+    const df = (r.close || r.artOnly) ? diff(input, r.best) : { you: esc(String(input).trim()), sol: esc(r.best) };
+    const lines = `<div class="tc-cmp"><div><span class="tc-lab">Deine Antwort:</span> ${de(df.you)}</div><div><span class="tc-lab">Richtig:</span> ${de('<b>' + df.sol + '</b>')}${en}</div></div>`;
+    if (r.artOnly) return { ok: false, html: `Fast! Achte auf den <b>Artikel</b> (der / die / das).${lines}` };
+    if (r.close) return { ok: false, html: `Fast! Nur ein kleiner Schreibfehler.${lines}` };
+    return { ok: false, html: `✗ Leider falsch.${lines}` };
+  }
+  const css = `.tc-cmp{margin-top:6px;display:grid;gap:3px;font-size:15px}.tc-lab{color:#6b6b73;font-size:13px}.tc-en{color:#6b6b73}mark.tc-bad{background:#fecaca;color:#991b1b;border-radius:3px;padding:0 1px}mark.tc-new{background:#bbf7d0;color:#14532d;border-radius:3px;padding:0 1px}mark.tc-gap{background:none;color:#b91c1c;font-weight:800}`;
+  try { const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); } catch (e) {}
+  return { check, feedback, diff, fold, variants };
+})();
+</script>
+<script>// Satz-Trainer – original translation sets. Item: [English, German, 'alternatives|separated|by|pipes', 'hint']
+const TR = [
+{id:'v2', lv:'A1', t:'Das Verb auf Position 2', en:'The verb in position 2', tip:'Im Hauptsatz steht das konjugierte Verb immer auf Platz 2. Steht etwas anderes am Anfang (Zeit, Ort …), kommt das Subjekt nach dem Verb: <b>Heute <u>lerne</u> ich.</b>', items:[
+ ['Today I am learning German.','Heute lerne ich Deutsch.','Ich lerne heute Deutsch.','Zeit am Anfang → Verb, dann Subjekt.'],
+ ['In the evening we cook together.','Am Abend kochen wir zusammen.','Abends kochen wir zusammen.|Wir kochen am Abend zusammen.|Wir kochen abends zusammen.','Am Abend + Verb + wir.'],
+ ['On Monday I have an exam.','Am Montag habe ich eine Prüfung.','Ich habe am Montag eine Prüfung.|Am Montag schreibe ich eine Prüfung.','Am Montag = am + Wochentag.'],
+ ['In Chemnitz it is often cold.','In Chemnitz ist es oft kalt.','Es ist in Chemnitz oft kalt.','Ort am Anfang → ist es.'],
+ ['My sister lives in Mumbai.','Meine Schwester wohnt in Mumbai.','Meine Schwester lebt in Mumbai.','Subjekt + Verb + Ort.'],
+ ['Tomorrow my friend is coming.','Morgen kommt mein Freund.','Mein Freund kommt morgen.|Morgen kommt meine Freundin.','Morgen + Verb + Subjekt.'],
+ ['Unfortunately I don’t have time.','Leider habe ich keine Zeit.','Ich habe leider keine Zeit.','Leider zählt als Position 1.'],
+ ['After the lecture I go to the canteen.','Nach der Vorlesung gehe ich in die Mensa.','Ich gehe nach der Vorlesung in die Mensa.|Nach der Vorlesung gehe ich zur Mensa.','nach + Dativ: nach der Vorlesung.'],
+ ['At the weekend we often go hiking.','Am Wochenende gehen wir oft wandern.','Wir gehen am Wochenende oft wandern.','gehen + wandern (Infinitiv am Ende).'],
+ ['Every day I drink two cups of tea.','Jeden Tag trinke ich zwei Tassen Tee.','Ich trinke jeden Tag zwei Tassen Tee.','jeden Tag = Akkusativ der Zeit.']]},
+{id:'fr', lv:'A1', t:'Fragen stellen', en:'Asking questions', tip:'W-Frage: <b>W-Wort + Verb + Subjekt</b> (Wo wohnst du?). Ja/Nein-Frage: <b>Verb zuerst</b> (Wohnst du hier?).', items:[
+ ['Where do you live?','Wo wohnst du?','Wo wohnen Sie?','W-Wort + Verb + Subjekt.'],
+ ['Where are you from?','Woher kommst du?','Woher kommen Sie?','woher = from where.'],
+ ['Do you speak English?','Sprichst du Englisch?','Sprechen Sie Englisch?','Ja/Nein-Frage: Verb zuerst; du sprichst (e→i).'],
+ ['How much does the ticket cost?','Wie viel kostet das Ticket?','Was kostet das Ticket?|Wie viel kostet die Fahrkarte?|Was kostet die Fahrkarte?','wie viel = how much.'],
+ ['When does the course start?','Wann beginnt der Kurs?','Wann fängt der Kurs an?','beginnen / anfangen.'],
+ ['Do you have a pen?','Hast du einen Stift?','Haben Sie einen Stift?|Hast du einen Kuli?','haben + Akkusativ: einen Stift.'],
+ ['Why are you learning German?','Warum lernst du Deutsch?','Warum lernen Sie Deutsch?|Wieso lernst du Deutsch?','warum = why.'],
+ ['What are you doing at the weekend?','Was machst du am Wochenende?','Was machen Sie am Wochenende?','was machen.'],
+ ['Can you help me, please?','Kannst du mir bitte helfen?','Können Sie mir bitte helfen?|Kannst du mir helfen, bitte?|Können Sie mir helfen?','helfen + Dativ: mir.'],
+ ['Which bus goes to the university?','Welcher Bus fährt zur Uni?','Welcher Bus fährt zur Universität?','welcher Bus (der Bus); zu + der = zur.'],
+ ['Is the room still free?','Ist das Zimmer noch frei?','','Verb zuerst.']]},
+{id:'akk', lv:'A1', t:'Akkusativ', en:'Accusative', tip:'Das direkte Objekt steht im Akkusativ. Nur maskulin ändert sich: <b>der → den, ein → einen, kein → keinen</b>.', items:[
+ ['I need a new laptop.','Ich brauche einen neuen Laptop.','','der Laptop → einen neuen Laptop.'],
+ ['I am buying the bread.','Ich kaufe das Brot.','','das bleibt das.'],
+ ['We are visiting the museum.','Wir besuchen das Museum.','','besuchen + Akk.'],
+ ['Do you see the man there?','Siehst du den Mann da?','Siehst du den Mann dort?|Sehen Sie den Mann da?|Sehen Sie den Mann dort?','der Mann → den Mann.'],
+ ['I have a brother and a sister.','Ich habe einen Bruder und eine Schwester.','','einen Bruder (m), eine Schwester (f).'],
+ ['He drinks a coffee.','Er trinkt einen Kaffee.','','der Kaffee → einen Kaffee.'],
+ ['I am looking for the station.','Ich suche den Bahnhof.','','der Bahnhof → den Bahnhof.'],
+ ['She is reading a book.','Sie liest ein Buch.','','lesen: sie liest.'],
+ ['We need a table and a chair.','Wir brauchen einen Tisch und einen Stuhl.','','der Tisch, der Stuhl → einen.'],
+ ['I don’t have a car.','Ich habe kein Auto.','','das Auto → kein Auto.'],
+ ['Do you know the teacher?','Kennst du den Lehrer?','Kennst du die Lehrerin?|Kennen Sie den Lehrer?|Kennen Sie die Lehrerin?','der Lehrer → den Lehrer.']]},
+{id:'neg', lv:'A1', t:'nicht oder kein?', en:'nicht or kein', tip:'<b>kein</b> verneint Nomen mit ein/ohne Artikel (kein Auto, keine Zeit). <b>nicht</b> verneint alles andere (Verben, Adjektive, Nomen mit der/die/das).', items:[
+ ['I have no time.','Ich habe keine Zeit.','','Zeit ohne Artikel → keine.'],
+ ['I don’t eat meat.','Ich esse kein Fleisch.','','Fleisch ohne Artikel → kein.'],
+ ['The film is not good.','Der Film ist nicht gut.','','Adjektiv → nicht.'],
+ ['I don’t understand that.','Ich verstehe das nicht.','','nicht am Ende.'],
+ ['He is not coming today.','Er kommt heute nicht.','','nicht am Ende.'],
+ ['We don’t have a car.','Wir haben kein Auto.','','ein Auto → kein Auto.'],
+ ['That is not my bag.','Das ist nicht meine Tasche.','','meine Tasche → nicht.'],
+ ['I don’t have any siblings.','Ich habe keine Geschwister.','','Plural → keine.'],
+ ['I can’t swim.','Ich kann nicht schwimmen.','','Verb → nicht vor dem Infinitiv.'],
+ ['There is no milk in the fridge.','Es gibt keine Milch im Kühlschrank.','Im Kühlschrank ist keine Milch.|Im Kühlschrank gibt es keine Milch.','es gibt + Akk.']]},
+{id:'mod', lv:'A1', t:'Modalverben', en:'Modal verbs', tip:'Modalverb auf Platz 2, der Infinitiv ganz am Ende: <b>Ich <u>muss</u> heute <u>arbeiten</u>.</b>', items:[
+ ['I have to work today.','Ich muss heute arbeiten.','Heute muss ich arbeiten.','müssen + Infinitiv am Ende.'],
+ ['Can you speak more slowly, please?','Kannst du bitte langsamer sprechen?','Können Sie bitte langsamer sprechen?|Kannst du langsamer sprechen, bitte?|Können Sie langsamer sprechen?','können + Infinitiv.'],
+ ['We want to go to Dresden.','Wir wollen nach Dresden fahren.','Wir möchten nach Dresden fahren.','nach + Stadt.'],
+ ['You are not allowed to smoke here.','Hier darf man nicht rauchen.','Man darf hier nicht rauchen.|Hier dürfen Sie nicht rauchen.|Sie dürfen hier nicht rauchen.','dürfen = be allowed.'],
+ ['I would like to order a coffee.','Ich möchte einen Kaffee bestellen.','','möchten + Akk + Infinitiv.'],
+ ['She has to get up early.','Sie muss früh aufstehen.','','aufstehen bleibt zusammen am Ende.'],
+ ['Should I bring something?','Soll ich etwas mitbringen?','','sollen; mitbringen am Ende.'],
+ ['I can’t come tomorrow.','Ich kann morgen nicht kommen.','Morgen kann ich nicht kommen.','nicht vor dem Infinitiv.'],
+ ['He wants to study in Germany.','Er will in Deutschland studieren.','Er möchte in Deutschland studieren.','wollen: er will.'],
+ ['May I open the window?','Darf ich das Fenster aufmachen?','Darf ich das Fenster öffnen?','dürfen = may.']]},
+{id:'trenn', lv:'A1', t:'Trennbare Verben', en:'Separable verbs', tip:'Die Vorsilbe geht ans Satzende: <b>aufstehen → Ich stehe um 7 Uhr auf.</b> Mit Modalverb bleibt das Verb zusammen: <b>Ich muss aufstehen.</b>', items:[
+ ['I get up at seven o’clock.','Ich stehe um sieben Uhr auf.','Um sieben Uhr stehe ich auf.|Ich stehe um 7 Uhr auf.','auf geht ans Ende.'],
+ ['The train arrives at ten o’clock.','Der Zug kommt um zehn Uhr an.','Der Zug kommt um 10 Uhr an.|Um zehn Uhr kommt der Zug an.','ankommen.'],
+ ['I’ll call you tonight.','Ich rufe dich heute Abend an.','Heute Abend rufe ich dich an.','anrufen + Akk: dich.'],
+ ['We are going shopping now.','Wir kaufen jetzt ein.','Jetzt kaufen wir ein.|Wir gehen jetzt einkaufen.','einkaufen.'],
+ ['Please close the door.','Mach bitte die Tür zu.','Machen Sie bitte die Tür zu.|Bitte mach die Tür zu.|Bitte machen Sie die Tür zu.','zumachen; Imperativ.'],
+ ['When does the film start?','Wann fängt der Film an?','Wann beginnt der Film?','anfangen: er fängt an.'],
+ ['She looks tired.','Sie sieht müde aus.','','aussehen.'],
+ ['I am taking my laptop with me.','Ich nehme meinen Laptop mit.','','mitnehmen + Akk.'],
+ ['We are moving in on Saturday.','Wir ziehen am Samstag ein.','Am Samstag ziehen wir ein.','einziehen.'],
+ ['Can you pick me up?','Kannst du mich abholen?','Können Sie mich abholen?','mit Modalverb: abholen bleibt zusammen.']]},
+{id:'perf', lv:'A1', t:'Perfekt', en:'Present perfect (spoken past)', tip:'<b>haben/sein</b> auf Platz 2 + <b>Partizip II</b> am Ende. Bewegung von A nach B und Zustandswechsel → <b>sein</b>: Ich <u>bin</u> nach Berlin <u>gefahren</u>.', items:[
+ ['I have learned German.','Ich habe Deutsch gelernt.','','haben + gelernt.'],
+ ['We went to Leipzig.','Wir sind nach Leipzig gefahren.','','Bewegung → sein.'],
+ ['What did you eat?','Was hast du gegessen?','Was haben Sie gegessen?','essen → gegessen.'],
+ ['She slept for a long time.','Sie hat lange geschlafen.','','schlafen → geschlafen.'],
+ ['I got up at six o’clock.','Ich bin um sechs Uhr aufgestanden.','Um sechs Uhr bin ich aufgestanden.|Ich bin um 6 Uhr aufgestanden.','aufstehen → aufgestanden (sein).'],
+ ['He called me.','Er hat mich angerufen.','','anrufen → angerufen.'],
+ ['Did you buy the tickets?','Hast du die Karten gekauft?','Hast du die Tickets gekauft?|Haben Sie die Karten gekauft?|Haben Sie die Tickets gekauft?','kaufen → gekauft.'],
+ ['We stayed at home.','Wir sind zu Hause geblieben.','','bleiben → sein!'],
+ ['I didn’t understand the question.','Ich habe die Frage nicht verstanden.','','verstehen → verstanden (kein ge-).'],
+ ['My friend came to Germany last year.','Mein Freund ist letztes Jahr nach Deutschland gekommen.','Letztes Jahr ist mein Freund nach Deutschland gekommen.|Meine Freundin ist letztes Jahr nach Deutschland gekommen.','kommen → sein + gekommen.'],
+ ['I have forgotten my key.','Ich habe meinen Schlüssel vergessen.','','vergessen → vergessen.']]},
+{id:'praep1', lv:'A1', t:'Präpositionen: Zeit und Ort', en:'Prepositions of time and place', tip:'Zeit: <b>um</b> 8 Uhr, <b>am</b> Montag, <b>im</b> Mai, <b>im</b> Winter. Ort: <b>in</b> Chemnitz, <b>nach</b> Indien (Länder/Städte), <b>zu</b> + Person/Ort, <b>bei</b> + Person.', items:[
+ ['The lesson starts at nine o’clock.','Der Unterricht beginnt um neun Uhr.','Der Unterricht beginnt um 9 Uhr.|Der Kurs beginnt um neun Uhr.|Der Kurs beginnt um 9 Uhr.','um + Uhrzeit.'],
+ ['My birthday is in May.','Mein Geburtstag ist im Mai.','Ich habe im Mai Geburtstag.','im + Monat.'],
+ ['On Sunday the shops are closed.','Am Sonntag sind die Geschäfte geschlossen.','Sonntags sind die Geschäfte geschlossen.|Die Geschäfte sind am Sonntag geschlossen.|Am Sonntag sind die Läden geschlossen.','am + Tag.'],
+ ['I am flying to India in summer.','Im Sommer fliege ich nach Indien.','Ich fliege im Sommer nach Indien.','nach + Land; im Sommer.'],
+ ['I am going to the doctor.','Ich gehe zum Arzt.','Ich gehe zur Ärztin.','zu + dem = zum.'],
+ ['She works at Siemens.','Sie arbeitet bei Siemens.','','bei + Firma.'],
+ ['I live with my parents.','Ich wohne bei meinen Eltern.','','bei + Dativ Plural (-n).'],
+ ['We are going home.','Wir gehen nach Hause.','','nach Hause = (going) home.'],
+ ['I am at home.','Ich bin zu Hause.','','zu Hause = at home.'],
+ ['The supermarket is open from 8 to 22.','Der Supermarkt ist von 8 bis 22 Uhr geöffnet.','Der Supermarkt hat von 8 bis 22 Uhr geöffnet.|Der Supermarkt ist von 8 bis 22 Uhr offen.|Der Supermarkt hat von 8 bis 22 Uhr auf.','von … bis.']]},
+
+{id:'dat', lv:'A2', t:'Dativ', en:'Dative', tip:'Dativ nach <b>mit, nach, bei, seit, von, zu, aus</b> und bei Verben wie <b>helfen, danken, gefallen, gehören</b>. der/das → <b>dem</b>, die → <b>der</b>, Plural → <b>den …n</b>.', items:[
+ ['I am going by bus.','Ich fahre mit dem Bus.','','mit + Dativ: dem Bus.'],
+ ['I’ll help my friend.','Ich helfe meinem Freund.','Ich helfe meiner Freundin.','helfen + Dativ.'],
+ ['The jacket belongs to me.','Die Jacke gehört mir.','','gehören + Dativ.'],
+ ['I like the city.','Die Stadt gefällt mir.','Mir gefällt die Stadt.','gefallen: Die Stadt (Subjekt) gefällt mir.'],
+ ['I have been living here for two years.','Ich wohne seit zwei Jahren hier.','Seit zwei Jahren wohne ich hier.','seit + Dativ + Präsens! Jahre → Jahren.'],
+ ['I’m coming from the university.','Ich komme von der Uni.','Ich komme von der Universität.|Ich komme aus der Uni.','von + der.'],
+ ['I am giving my mother a present.','Ich schenke meiner Mutter ein Geschenk.','Ich gebe meiner Mutter ein Geschenk.','Person im Dativ, Sache im Akkusativ.'],
+ ['Thank you for your help.','Danke für deine Hilfe.','Vielen Dank für Ihre Hilfe.|Danke für Ihre Hilfe.|Vielen Dank für deine Hilfe.','für + Akk (Ausnahme zur Regel!).'],
+ ['She is talking to the children.','Sie spricht mit den Kindern.','','Dativ Plural: den Kindern.'],
+ ['How are you?','Wie geht es dir?','Wie geht es Ihnen?|Wie geht’s dir?','es geht + Dativ.'],
+ ['Can you explain the grammar to me?','Kannst du mir die Grammatik erklären?','Können Sie mir die Grammatik erklären?','mir (Dat) + die Grammatik (Akk).']]},
+{id:'wo', lv:'A2', t:'Wo oder wohin? (Wechselpräpositionen)', en:'Two-way prepositions', tip:'<b>in, an, auf, über, unter, vor, hinter, neben, zwischen</b>: Wo? (Position) → <b>Dativ</b>. Wohin? (Bewegung) → <b>Akkusativ</b>.', items:[
+ ['The book is on the table.','Das Buch liegt auf dem Tisch.','Das Buch ist auf dem Tisch.','Wo? → Dativ: auf dem Tisch.'],
+ ['I am putting the book on the table.','Ich lege das Buch auf den Tisch.','','Wohin? → Akk: auf den Tisch.'],
+ ['We are going to the cinema.','Wir gehen ins Kino.','','in + das = ins (Akk).'],
+ ['We are in the cinema.','Wir sind im Kino.','','in + dem = im (Dat).'],
+ ['The picture hangs on the wall.','Das Bild hängt an der Wand.','','Wo? → an der Wand.'],
+ ['Hang the picture on the wall.','Häng das Bild an die Wand.','Hängen Sie das Bild an die Wand.','Wohin? → an die Wand.'],
+ ['The cat is sleeping under the bed.','Die Katze schläft unter dem Bett.','','unter dem Bett (Dat).'],
+ ['I am going into the city centre.','Ich gehe in die Innenstadt.','Ich fahre in die Innenstadt.|Ich gehe in die Stadt.|Ich fahre in die Stadt.','Wohin? → in die.'],
+ ['The bakery is next to the bank.','Die Bäckerei ist neben der Bank.','','neben der Bank (Dat).'],
+ ['Put the milk in the fridge.','Stell die Milch in den Kühlschrank.','Stellen Sie die Milch in den Kühlschrank.|Stell die Milch bitte in den Kühlschrank.','stellen → Wohin? → Akk.']]},
+{id:'ns', lv:'A2', t:'Nebensätze: weil, dass, wenn, ob', en:'Subordinate clauses', tip:'Nach <b>weil, dass, wenn, ob, obwohl …</b> steht das Verb <b>am Ende</b>: …, weil ich keine Zeit <u>habe</u>. Beginnt der Satz mit dem Nebensatz, kommt danach direkt das Verb: <b>Wenn ich Zeit habe, <u>komme</u> ich.</b>', items:[
+ ['I’m staying at home because I am ill.','Ich bleibe zu Hause, weil ich krank bin.','','weil → Verb am Ende.'],
+ ['I think that German is difficult.','Ich denke, dass Deutsch schwer ist.','Ich glaube, dass Deutsch schwer ist.|Ich finde, dass Deutsch schwer ist.','dass → ist am Ende.'],
+ ['If I have time, I’ll come.','Wenn ich Zeit habe, komme ich.','Ich komme, wenn ich Zeit habe.','Nebensatz zuerst → Verb (komme) direkt danach.'],
+ ['I don’t know whether he is coming.','Ich weiß nicht, ob er kommt.','','ob = whether.'],
+ ['He says that he has no money.','Er sagt, dass er kein Geld hat.','','dass … hat.'],
+ ['I am learning German because I want to work in Germany.','Ich lerne Deutsch, weil ich in Deutschland arbeiten will.','Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.','Modalverb ganz am Ende.'],
+ ['Can you tell me whether the train is late?','Können Sie mir sagen, ob der Zug Verspätung hat?','Kannst du mir sagen, ob der Zug Verspätung hat?|Können Sie mir sagen, ob der Zug zu spät ist?','ob … hat.'],
+ ['I am happy that you are here.','Ich freue mich, dass du da bist.','Ich freue mich, dass du hier bist.|Ich freue mich, dass Sie da sind.','dass … bist.'],
+ ['When it rains, I take the tram.','Wenn es regnet, fahre ich mit der Straßenbahn.','Wenn es regnet, nehme ich die Straßenbahn.|Ich fahre mit der Straßenbahn, wenn es regnet.','Wenn …, fahre ich …'],
+ ['I was late because the bus didn’t come.','Ich war zu spät, weil der Bus nicht gekommen ist.','Ich bin zu spät gekommen, weil der Bus nicht gekommen ist.|Ich war zu spät, weil der Bus nicht kam.','Perfekt im Nebensatz: gekommen ist.']]},
+{id:'konn', lv:'A2', t:'deshalb, trotzdem, denn, aber', en:'Connecting main clauses', tip:'<b>und, aber, oder, denn, sondern</b> = Position 0 (normale Wortstellung). <b>deshalb, trotzdem, dann, außerdem</b> = Position 1 → das Verb kommt direkt danach: <b>Es regnet, deshalb <u>bleibe</u> ich zu Hause.</b>', items:[
+ ['It is raining, so I am staying at home.','Es regnet, deshalb bleibe ich zu Hause.','Es regnet, darum bleibe ich zu Hause.|Es regnet, also bleibe ich zu Hause.','deshalb + Verb.'],
+ ['I am tired, but I am still studying.','Ich bin müde, aber ich lerne noch.','','aber = Position 0.'],
+ ['I am tired. Nevertheless I am going to the party.','Ich bin müde. Trotzdem gehe ich zur Party.','Ich bin müde, trotzdem gehe ich zur Party.|Ich bin müde. Trotzdem gehe ich auf die Party.','trotzdem + Verb.'],
+ ['I am staying at home, because I am ill.','Ich bleibe zu Hause, denn ich bin krank.','Ich bleibe zu Hause, weil ich krank bin.','denn = normale Wortstellung.'],
+ ['Not today, but tomorrow.','Nicht heute, sondern morgen.','','sondern nach Verneinung.'],
+ ['I have an exam, so I can’t come.','Ich habe eine Prüfung, deshalb kann ich nicht kommen.','Ich habe eine Prüfung, also kann ich nicht kommen.|Ich habe eine Prüfung, darum kann ich nicht kommen.','deshalb kann ich …'],
+ ['First I eat, then I study.','Zuerst esse ich, dann lerne ich.','Erst esse ich, dann lerne ich.','zuerst/dann + Verb.'],
+ ['Do you want tea or coffee?','Möchtest du Tee oder Kaffee?','Willst du Tee oder Kaffee?|Möchten Sie Tee oder Kaffee?','oder.'],
+ ['The flat is small, but it is cheap.','Die Wohnung ist klein, aber sie ist billig.','Die Wohnung ist klein, aber billig.|Die Wohnung ist klein, aber sie ist günstig.|Die Wohnung ist klein, aber günstig.','aber.'],
+ ['The course is expensive. Besides, it is far away.','Der Kurs ist teuer. Außerdem ist er weit weg.','Der Kurs ist teuer, außerdem ist er weit weg.','außerdem + Verb.']]},
+{id:'refl', lv:'A2', t:'Reflexive Verben', en:'Reflexive verbs', tip:'mich, dich, sich, uns, euch, sich: <b>Ich freue mich.</b> Mit Akkusativ-Objekt: <b>Ich wasche mir die Hände</b> (Dativ).', items:[
+ ['I am looking forward to the holidays.','Ich freue mich auf die Ferien.','Ich freue mich auf den Urlaub.','sich freuen auf + Akk (Zukunft).'],
+ ['He is interested in football.','Er interessiert sich für Fußball.','','sich interessieren für.'],
+ ['We are meeting at the station.','Wir treffen uns am Bahnhof.','','sich treffen.'],
+ ['Sit down, please.','Setzen Sie sich bitte.','Setz dich bitte.|Bitte setzen Sie sich.|Bitte setz dich.','sich setzen.'],
+ ['I can’t concentrate.','Ich kann mich nicht konzentrieren.','','sich konzentrieren.'],
+ ['She is getting dressed.','Sie zieht sich an.','','sich anziehen.'],
+ ['I have to hurry.','Ich muss mich beeilen.','','sich beeilen.'],
+ ['Do you remember me?','Erinnerst du dich an mich?','Erinnern Sie sich an mich?','sich erinnern an + Akk.'],
+ ['I am washing my hands.','Ich wasche mir die Hände.','','mir (Dativ), weil die Hände das Objekt sind.'],
+ ['We have to register for the exam.','Wir müssen uns für die Prüfung anmelden.','','sich anmelden für.']]},
+{id:'komp', lv:'A2', t:'Komparativ und Superlativ', en:'Comparisons', tip:'<b>größer als</b> (Unterschied), <b>so groß wie</b> (gleich), <b>am größten</b>. Kurze Wörter oft mit Umlaut: alt → älter → am ältesten. Unregelmäßig: gut → besser → am besten, viel → mehr → am meisten, gern → lieber → am liebsten.', items:[
+ ['Berlin is bigger than Chemnitz.','Berlin ist größer als Chemnitz.','','größer als.'],
+ ['My brother is older than me.','Mein Bruder ist älter als ich.','','als ich (Nominativ!).'],
+ ['Tea is as expensive as coffee.','Tee ist so teuer wie Kaffee.','','so … wie.'],
+ ['I like tea better than coffee.','Ich trinke lieber Tee als Kaffee.','Ich mag Tee lieber als Kaffee.','gern → lieber.'],
+ ['Which city is the most beautiful?','Welche Stadt ist am schönsten?','Welche Stadt ist die schönste?','am schönsten.'],
+ ['Summer is the best season.','Der Sommer ist die beste Jahreszeit.','','gut → die beste.'],
+ ['The train is faster than the bus.','Der Zug ist schneller als der Bus.','','schneller als.'],
+ ['In winter it is colder.','Im Winter ist es kälter.','','kalt → kälter.'],
+ ['I like cooking most of all.','Am liebsten koche ich.','Ich koche am liebsten.','am liebsten.'],
+ ['Germany is not as hot as India.','Deutschland ist nicht so heiß wie Indien.','In Deutschland ist es nicht so heiß wie in Indien.','nicht so … wie.']]},
+{id:'adj', lv:'A2', t:'Adjektivendungen', en:'Adjective endings', tip:'Nach der/die/das: meistens <b>-e</b>, sonst <b>-en</b>. Nach ein/kein/mein: das Adjektiv zeigt das Geschlecht (ein gut<b>er</b> Film, ein klein<b>es</b> Zimmer). Ohne Artikel: starke Endung (frisch<b>es</b> Brot).', items:[
+ ['That is a good film.','Das ist ein guter Film.','','ein + maskulin Nom → -er.'],
+ ['I have a small room.','Ich habe ein kleines Zimmer.','','ein + neutral → -es.'],
+ ['The new teacher is nice.','Die neue Lehrerin ist nett.','Der neue Lehrer ist nett.','der/die + Nom → -e.'],
+ ['I am buying a warm jacket.','Ich kaufe eine warme Jacke.','','eine + feminin → -e.'],
+ ['He has a new car.','Er hat ein neues Auto.','','ein neues Auto.'],
+ ['I am looking for a cheap flat.','Ich suche eine günstige Wohnung.','Ich suche eine billige Wohnung.','eine günstige Wohnung.'],
+ ['We live in a big city.','Wir wohnen in einer großen Stadt.','','Dativ → -en.'],
+ ['I like fresh bread.','Ich mag frisches Brot.','','ohne Artikel, neutral → -es.'],
+ ['She drinks black coffee.','Sie trinkt schwarzen Kaffee.','','ohne Artikel, Akk maskulin → -en.'],
+ ['With my best friend.','Mit meinem besten Freund.','Mit meiner besten Freundin.','Dativ → -en.'],
+ ['I bought a red bike.','Ich habe ein rotes Fahrrad gekauft.','','ein rotes Fahrrad.']]},
+{id:'kj2h', lv:'A2', t:'Höflich fragen (Konjunktiv II)', en:'Polite requests', tip:'<b>Könnten Sie …? Würden Sie …? Ich hätte gern … Ich würde gern …</b> – klingt viel höflicher als will/kannst.', items:[
+ ['Could you help me, please?','Könnten Sie mir bitte helfen?','Könnten Sie mir helfen?|Könntest du mir bitte helfen?','könnten = could.'],
+ ['I would like a coffee, please.','Ich hätte gern einen Kaffee, bitte.','Ich hätte gerne einen Kaffee, bitte.|Ich hätte gern einen Kaffee.|Ich möchte einen Kaffee, bitte.','ich hätte gern.'],
+ ['Would you close the window, please?','Würden Sie bitte das Fenster schließen?','Würden Sie bitte das Fenster zumachen?|Würdest du bitte das Fenster schließen?|Würden Sie das Fenster schließen, bitte?','würden + Infinitiv.'],
+ ['I would like to make an appointment.','Ich würde gern einen Termin vereinbaren.','Ich möchte einen Termin vereinbaren.|Ich würde gerne einen Termin vereinbaren.|Ich würde gern einen Termin machen.','einen Termin vereinbaren.'],
+ ['Could you repeat that, please?','Könnten Sie das bitte wiederholen?','Könnten Sie das bitte noch einmal sagen?|Könntest du das bitte wiederholen?','wiederholen.'],
+ ['Would it be possible to come later?','Wäre es möglich, später zu kommen?','','wäre es möglich, … zu …'],
+ ['I would prefer to pay by card.','Ich würde lieber mit Karte zahlen.','Ich würde lieber mit Karte bezahlen.|Ich zahle lieber mit Karte.','würde lieber.'],
+ ['Could I speak to Ms Müller?','Könnte ich bitte Frau Müller sprechen?','Könnte ich mit Frau Müller sprechen?|Kann ich bitte Frau Müller sprechen?','könnte ich.'],
+ ['You should drink more water.','Du solltest mehr Wasser trinken.','Sie sollten mehr Wasser trinken.','sollten = should.'],
+ ['That would be great!','Das wäre toll!','Das wäre super!','wäre.']]},
+
+{id:'rel', lv:'B1', t:'Relativsätze', en:'Relative clauses', tip:'Das Relativpronomen hat das Genus des Nomens und den Kasus im Relativsatz: <b>der Mann, der …</b> (Nom), <b>den ich kenne</b> (Akk), <b>dem ich helfe</b> (Dat). Verb am Ende.', items:[
+ ['That is the man who lives next to me.','Das ist der Mann, der neben mir wohnt.','','der (Nom).'],
+ ['The book that I am reading is exciting.','Das Buch, das ich lese, ist spannend.','','das (Akk) … lese.'],
+ ['The woman I am helping is my neighbour.','Die Frau, der ich helfe, ist meine Nachbarin.','','helfen + Dat → der.'],
+ ['I have a friend who speaks five languages.','Ich habe einen Freund, der fünf Sprachen spricht.','Ich habe eine Freundin, die fünf Sprachen spricht.','einen Freund, der …'],
+ ['The flat that we saw was too expensive.','Die Wohnung, die wir gesehen haben, war zu teuer.','','die … gesehen haben.'],
+ ['The students who live in the dorm are friendly.','Die Studenten, die im Wohnheim wohnen, sind freundlich.','Die Studierenden, die im Wohnheim wohnen, sind freundlich.','Plural: die.'],
+ ['Is that the laptop you bought?','Ist das der Laptop, den du gekauft hast?','','den (Akk) … gekauft hast.'],
+ ['The city where I live is small.','Die Stadt, in der ich wohne, ist klein.','Die Stadt, wo ich wohne, ist klein.','in der.'],
+ ['The professor with whom I spoke was very nice.','Der Professor, mit dem ich gesprochen habe, war sehr nett.','Die Professorin, mit der ich gesprochen habe, war sehr nett.','mit dem.'],
+ ['Everything you say is right.','Alles, was du sagst, ist richtig.','','alles, was …']]},
+{id:'pass', lv:'B1', t:'Passiv', en:'Passive voice', tip:'<b>werden + Partizip II</b>: Das Haus <u>wird gebaut</u>. Präteritum: <u>wurde gebaut</u>. Mit Modalverb: <u>muss gemacht werden</u>.', items:[
+ ['The house is being built.','Das Haus wird gebaut.','','werden + gebaut.'],
+ ['The letter was sent yesterday.','Der Brief wurde gestern geschickt.','Der Brief wurde gestern verschickt.|Gestern wurde der Brief geschickt.','wurde + Partizip.'],
+ ['In Germany a lot of beer is drunk.','In Deutschland wird viel Bier getrunken.','','wird getrunken.'],
+ ['The form must be signed.','Das Formular muss unterschrieben werden.','','muss … werden.'],
+ ['The shop is closed at 8 p.m.','Das Geschäft wird um 20 Uhr geschlossen.','Der Laden wird um 20 Uhr geschlossen.','wird geschlossen (Vorgang).'],
+ ['The city was destroyed in 1945.','Die Stadt wurde 1945 zerstört.','1945 wurde die Stadt zerstört.','wurde zerstört.'],
+ ['The rubbish is collected on Tuesday.','Der Müll wird am Dienstag abgeholt.','Am Dienstag wird der Müll abgeholt.','abholen → abgeholt.'],
+ ['Your number will be called.','Ihre Nummer wird aufgerufen.','','aufrufen → aufgerufen.'],
+ ['The exam was postponed.','Die Prüfung wurde verschoben.','','verschieben → verschoben.'],
+ ['English is spoken here.','Hier wird Englisch gesprochen.','Englisch wird hier gesprochen.','sprechen → gesprochen.']]},
+{id:'kj2', lv:'B1', t:'Wünsche und irreale Bedingungen', en:'Unreal conditions (if I were …)', tip:'<b>Wenn ich … wäre / hätte / würde …, würde ich …</b>. Wunsch: <b>Ich wünschte, ich hätte mehr Zeit.</b>', items:[
+ ['If I had more time, I would learn more.','Wenn ich mehr Zeit hätte, würde ich mehr lernen.','Ich würde mehr lernen, wenn ich mehr Zeit hätte.','hätte … würde … lernen.'],
+ ['If I were rich, I would travel.','Wenn ich reich wäre, würde ich reisen.','Ich würde reisen, wenn ich reich wäre.','wäre … würde.'],
+ ['I wish I spoke better German.','Ich wünschte, ich würde besser Deutsch sprechen.','Ich wünschte, ich spräche besser Deutsch.|Ich wünschte, ich könnte besser Deutsch sprechen.','ich wünschte, …'],
+ ['If I were you, I would call the doctor.','An deiner Stelle würde ich den Arzt anrufen.','Wenn ich du wäre, würde ich den Arzt anrufen.|An deiner Stelle würde ich zum Arzt gehen.','an deiner Stelle.'],
+ ['If the weather were better, we would go hiking.','Wenn das Wetter besser wäre, würden wir wandern gehen.','Wenn das Wetter besser wäre, würden wir wandern.','wäre … würden.'],
+ ['I would buy a car if I had money.','Ich würde ein Auto kaufen, wenn ich Geld hätte.','Wenn ich Geld hätte, würde ich ein Auto kaufen.','hätte.'],
+ ['If only I had known that!','Wenn ich das nur gewusst hätte!','Hätte ich das nur gewusst!','Vergangenheit: hätte gewusst.'],
+ ['What would you do in my place?','Was würdest du an meiner Stelle machen?','Was würden Sie an meiner Stelle machen?|Was würdest du an meiner Stelle tun?','würdest.'],
+ ['It would be nice if you came.','Es wäre schön, wenn du kommen würdest.','Es wäre schön, wenn du kämest.|Es wäre schön, wenn Sie kommen würden.','wäre schön, wenn …'],
+ ['If I could, I would stay longer.','Wenn ich könnte, würde ich länger bleiben.','','könnte … würde.']]},
+{id:'zu', lv:'B1', t:'zu + Infinitiv, um … zu, damit', en:'Infinitive with zu', tip:'Nach <b>Lust haben, versuchen, vergessen, anfangen, es ist wichtig …</b>: <b>… zu + Infinitiv</b>. Ziel: <b>um … zu</b> (gleiches Subjekt), <b>damit</b> (anderes Subjekt).', items:[
+ ['I have no desire to cook today.','Ich habe heute keine Lust zu kochen.','Ich habe keine Lust, heute zu kochen.','Lust haben, … zu.'],
+ ['I am learning German in order to work in Germany.','Ich lerne Deutsch, um in Deutschland zu arbeiten.','','um … zu.'],
+ ['It is important to drink a lot of water.','Es ist wichtig, viel Wasser zu trinken.','','es ist wichtig, … zu.'],
+ ['I forgot to buy milk.','Ich habe vergessen, Milch zu kaufen.','','vergessen, … zu.'],
+ ['She is trying to find a flat.','Sie versucht, eine Wohnung zu finden.','','versuchen, … zu.'],
+ ['I am speaking slowly so that you understand me.','Ich spreche langsam, damit du mich verstehst.','Ich spreche langsam, damit Sie mich verstehen.','damit (anderes Subjekt).'],
+ ['It has started to rain.','Es hat angefangen zu regnen.','Es fängt an zu regnen.','anfangen zu.'],
+ ['We are planning to go to Berlin.','Wir haben vor, nach Berlin zu fahren.','Wir planen, nach Berlin zu fahren.','vorhaben, … zu.'],
+ ['I am going to the library to study.','Ich gehe in die Bibliothek, um zu lernen.','','um zu lernen.'],
+ ['Don’t forget to register.','Vergiss nicht, dich anzumelden.','Vergessen Sie nicht, sich anzumelden.','trennbar: anzumelden.']]},
+{id:'prae', lv:'B1', t:'Präteritum (erzählen und schreiben)', en:'Simple past (narrating, writing)', tip:'Im Schreiben und Erzählen benutzt man oft das Präteritum, bei sein/haben/Modalverben auch im Sprechen: <b>war, hatte, konnte, musste, ging, kam, sah</b>.', items:[
+ ['Yesterday I was ill.','Gestern war ich krank.','Ich war gestern krank.','sein → war.'],
+ ['We had no time.','Wir hatten keine Zeit.','','haben → hatten.'],
+ ['I had to work.','Ich musste arbeiten.','','müssen → musste.'],
+ ['He couldn’t come.','Er konnte nicht kommen.','','können → konnte.'],
+ ['When I was a child, I lived in Pune.','Als ich ein Kind war, wohnte ich in Pune.','Als ich ein Kind war, habe ich in Pune gewohnt.|Als ich Kind war, wohnte ich in Pune.','als + Vergangenheit.'],
+ ['She went home.','Sie ging nach Hause.','Sie ist nach Hause gegangen.','gehen → ging.'],
+ ['The train came late.','Der Zug kam zu spät.','Der Zug kam spät.|Der Zug ist zu spät gekommen.','kommen → kam.'],
+ ['I saw the film last week.','Ich sah den Film letzte Woche.','Ich habe den Film letzte Woche gesehen.|Letzte Woche sah ich den Film.','sehen → sah.'],
+ ['There was a big party.','Es gab eine große Party.','','es gibt → es gab.'],
+ ['We wanted to go to the sea.','Wir wollten ans Meer fahren.','','wollen → wollten.']]},
+{id:'gen', lv:'B1', t:'Genitiv und wegen, trotz, während', en:'Genitive', tip:'Besitz: <b>das Auto meines Vaters</b>, <b>die Hauptstadt Deutschlands</b>. <b>wegen, trotz, während, innerhalb</b> + Genitiv (im Sprechen oft Dativ).', items:[
+ ['That is my father’s car.','Das ist das Auto meines Vaters.','Das ist das Auto von meinem Vater.','meines Vaters.'],
+ ['Because of the rain we are staying at home.','Wegen des Regens bleiben wir zu Hause.','Wegen dem Regen bleiben wir zu Hause.','wegen + Gen.'],
+ ['Despite the cold we went for a walk.','Trotz der Kälte sind wir spazieren gegangen.','Trotz der Kälte gingen wir spazieren.','trotz der Kälte.'],
+ ['During the lecture you must not eat.','Während der Vorlesung darf man nicht essen.','','während der Vorlesung.'],
+ ['The capital of Germany is Berlin.','Die Hauptstadt Deutschlands ist Berlin.','Die Hauptstadt von Deutschland ist Berlin.','Deutschlands.'],
+ ['The end of the film was sad.','Das Ende des Films war traurig.','','des Films (-s).'],
+ ['Within a week you have to register.','Innerhalb einer Woche müssen Sie sich anmelden.','Innerhalb einer Woche musst du dich anmelden.','innerhalb + Gen.'],
+ ['The name of my teacher is Mr Klein.','Der Name meines Lehrers ist Herr Klein.','Der Name meiner Lehrerin ist Frau Klein.','meines Lehrers.'],
+ ['Because of the strike the trains aren’t running.','Wegen des Streiks fahren keine Züge.','Wegen des Streiks fahren die Züge nicht.','des Streiks.'],
+ ['The colour of the flat is nice.','Die Farbe der Wohnung ist schön.','','der Wohnung (Gen f).']]},
+{id:'vp', lv:'B1', t:'Verben mit Präpositionen', en:'Verbs with prepositions', tip:'Lerne Verb + Präposition + Kasus zusammen: <b>warten auf</b> + Akk, <b>sich freuen auf/über</b> + Akk, <b>Angst haben vor</b> + Dat, <b>sprechen über</b> + Akk. Frage: <b>Worauf? Darauf.</b>', items:[
+ ['I am waiting for the bus.','Ich warte auf den Bus.','','warten auf + Akk.'],
+ ['I am afraid of the exam.','Ich habe Angst vor der Prüfung.','','Angst vor + Dat.'],
+ ['We are talking about the film.','Wir sprechen über den Film.','Wir reden über den Film.','sprechen über + Akk.'],
+ ['I am happy about your present.','Ich freue mich über dein Geschenk.','Ich freue mich über Ihr Geschenk.','freuen über (jetzt/schon passiert).'],
+ ['She is thinking of her family.','Sie denkt an ihre Familie.','','denken an + Akk.'],
+ ['What are you waiting for?','Worauf wartest du?','Worauf warten Sie?','worauf.'],
+ ['I am interested in it.','Ich interessiere mich dafür.','','dafür.'],
+ ['He is applying for a job.','Er bewirbt sich um eine Stelle.','Er bewirbt sich für eine Stelle.','sich bewerben um.'],
+ ['I have to take care of my sister.','Ich muss mich um meine Schwester kümmern.','','sich kümmern um.'],
+ ['That depends on the weather.','Das hängt vom Wetter ab.','','abhängen von + Dat.'],
+ ['I am taking part in the course.','Ich nehme an dem Kurs teil.','Ich nehme am Kurs teil.','teilnehmen an + Dat.']]},
+{id:'tz', lv:'B1', t:'obwohl, als, wenn, bevor, nachdem, seit', en:'Time and concession clauses', tip:'<b>obwohl</b> = although, <b>als</b> = when (einmal in der Vergangenheit), <b>wenn</b> = whenever/if, <b>bevor</b>, <b>nachdem</b> (+ Plusquamperfekt), <b>seit</b>. Verb am Ende!', items:[
+ ['Although it is raining, I am cycling.','Obwohl es regnet, fahre ich Fahrrad.','Ich fahre Fahrrad, obwohl es regnet.|Obwohl es regnet, fahre ich mit dem Fahrrad.','obwohl → Verb am Ende; dann fahre ich.'],
+ ['When I came to Germany, I was very nervous.','Als ich nach Deutschland gekommen bin, war ich sehr nervös.','Als ich nach Deutschland kam, war ich sehr nervös.','als = einmal in der Vergangenheit.'],
+ ['Whenever I have time, I read.','Wenn ich Zeit habe, lese ich.','Immer wenn ich Zeit habe, lese ich.','wenn = immer wenn.'],
+ ['Before I go to bed, I brush my teeth.','Bevor ich ins Bett gehe, putze ich mir die Zähne.','','bevor.'],
+ ['After I had eaten, I went for a walk.','Nachdem ich gegessen hatte, bin ich spazieren gegangen.','Nachdem ich gegessen hatte, ging ich spazieren.','nachdem + Plusquamperfekt.'],
+ ['Since I have been living here, I speak more German.','Seit ich hier wohne, spreche ich mehr Deutsch.','Seitdem ich hier wohne, spreche ich mehr Deutsch.','seit + Präsens.'],
+ ['I passed the exam although I studied little.','Ich habe die Prüfung bestanden, obwohl ich wenig gelernt habe.','','obwohl … gelernt habe.'],
+ ['When I was young, I played cricket.','Als ich jung war, habe ich Cricket gespielt.','Als ich jung war, spielte ich Cricket.','als.'],
+ ['Call me when you arrive.','Ruf mich an, wenn du ankommst.','Rufen Sie mich an, wenn Sie ankommen.','wenn du ankommst.'],
+ ['While I cook, I listen to music.','Während ich koche, höre ich Musik.','','während (Nebensatz).']]},
+{id:'all', lv:'B1', t:'Alltag in Deutschland (gemischt)', en:'Everyday life in Germany (mixed)', tip:'Echte Sätze für Amt, Arzt, Wohnung, Uni und Arbeit. Achte auf alles: Verbposition, Kasus und Zeit.', items:[
+ ['I would like to register my address.','Ich möchte meine Adresse anmelden.','Ich möchte mich anmelden.|Ich möchte meinen Wohnsitz anmelden.','sich anmelden / die Adresse anmelden.'],
+ ['My residence permit expires in March.','Mein Aufenthaltstitel läuft im März ab.','Meine Aufenthaltserlaubnis läuft im März ab.','ablaufen.'],
+ ['I have had a headache since yesterday.','Ich habe seit gestern Kopfschmerzen.','Seit gestern habe ich Kopfschmerzen.','seit + Präsens; Kopfschmerzen (Plural).'],
+ ['I need a sick note for my employer.','Ich brauche eine Krankschreibung für meinen Arbeitgeber.','Ich brauche eine Krankmeldung für meinen Arbeitgeber.','für + Akk.'],
+ ['The heating in my room doesn’t work.','Die Heizung in meinem Zimmer funktioniert nicht.','Die Heizung in meinem Zimmer geht nicht.','in + Dat.'],
+ ['Is the rent including utilities?','Ist die Miete inklusive Nebenkosten?','Sind die Nebenkosten in der Miete enthalten?|Ist das die Warmmiete?','inklusive.'],
+ ['I am writing to you because I have a question about the exam.','Ich schreibe Ihnen, weil ich eine Frage zur Prüfung habe.','Ich schreibe Ihnen, weil ich eine Frage zu der Prüfung habe.|Ich schreibe Ihnen, weil ich eine Frage zur Klausur habe.','weil … habe.'],
+ ['Could you send me the documents by email?','Könnten Sie mir die Unterlagen per E-Mail schicken?','Können Sie mir die Unterlagen per E-Mail schicken?|Könnten Sie mir die Dokumente per E-Mail schicken?','mir (Dat) + die Unterlagen (Akk).'],
+ ['Unfortunately I can’t come to the appointment.','Leider kann ich nicht zum Termin kommen.','Leider kann ich den Termin nicht wahrnehmen.|Leider kann ich zum Termin nicht kommen.','zum Termin.'],
+ ['I have been working as a working student for three months.','Ich arbeite seit drei Monaten als Werkstudent.','Seit drei Monaten arbeite ich als Werkstudent.|Ich arbeite seit drei Monaten als Werkstudentin.','seit drei Monaten.'],
+ ['Where can I find the international office?','Wo finde ich das International Office?','Wo ist das International Office?|Wo finde ich das Akademische Auslandsamt?','wo finde ich …'],
+ ['The train was cancelled, so I took the bus.','Der Zug ist ausgefallen, deshalb habe ich den Bus genommen.','Der Zug fiel aus, deshalb nahm ich den Bus.|Der Zug ist ausgefallen, also habe ich den Bus genommen.','deshalb habe ich …']]}
+];
+
+// Satz umbauen: transform a sentence. [task, start sentence, answer, 'alternatives', hint]
+const TRANS = [
+ ['Verbinde mit „weil“.','Ich lerne viel. Ich habe morgen eine Prüfung.','Ich lerne viel, weil ich morgen eine Prüfung habe.','','weil → Verb ans Ende.','A2'],
+ ['Verbinde mit „dass“.','Ich glaube. Er kommt heute nicht.','Ich glaube, dass er heute nicht kommt.','','dass → Verb ans Ende.','A2'],
+ ['Verbinde mit „deshalb“.','Es ist kalt. Ich ziehe eine Jacke an.','Es ist kalt, deshalb ziehe ich eine Jacke an.','','deshalb + Verb + Subjekt.','A2'],
+ ['Verbinde mit „trotzdem“.','Ich bin müde. Ich gehe ins Fitnessstudio.','Ich bin müde, trotzdem gehe ich ins Fitnessstudio.','Ich bin müde. Trotzdem gehe ich ins Fitnessstudio.','trotzdem + Verb.','A2'],
+ ['Verbinde mit „obwohl“.','Es regnet. Wir gehen spazieren.','Obwohl es regnet, gehen wir spazieren.','Wir gehen spazieren, obwohl es regnet.','obwohl …, gehen wir …','B1'],
+ ['Beginne mit „Wenn“.','Ich habe Zeit. Ich besuche dich.','Wenn ich Zeit habe, besuche ich dich.','','Wenn …, Verb + Subjekt.','A2'],
+ ['Ins Perfekt.','Ich kaufe ein neues Handy.','Ich habe ein neues Handy gekauft.','','haben + gekauft.','A1'],
+ ['Ins Perfekt.','Wir fahren nach Dresden.','Wir sind nach Dresden gefahren.','','Bewegung → sein.','A1'],
+ ['Ins Perfekt.','Er steht um sechs Uhr auf.','Er ist um sechs Uhr aufgestanden.','','aufstehen → ist aufgestanden.','A1'],
+ ['Ins Perfekt.','Sie ruft ihre Mutter an.','Sie hat ihre Mutter angerufen.','','anrufen → angerufen.','A1'],
+ ['Ins Präteritum.','Ich bin krank und habe Fieber.','Ich war krank und hatte Fieber.','','war, hatte.','B1'],
+ ['Ins Präteritum.','Wir müssen lange warten.','Wir mussten lange warten.','','mussten.','B1'],
+ ['Ins Passiv.','Man baut eine neue Brücke.','Eine neue Brücke wird gebaut.','Es wird eine neue Brücke gebaut.','werden + Partizip.','B1'],
+ ['Ins Passiv.','Der Arzt untersucht den Patienten.','Der Patient wird vom Arzt untersucht.','Der Patient wird von dem Arzt untersucht.','von + Dativ.','B1'],
+ ['Ins Passiv (Präteritum).','Man hat das Paket gestern geliefert.','Das Paket wurde gestern geliefert.','Gestern wurde das Paket geliefert.','wurde geliefert.','B1'],
+ ['Mit Modalverb „müssen“.','Ich lerne heute.','Ich muss heute lernen.','Heute muss ich lernen.','Infinitiv ans Ende.','A1'],
+ ['Mit Modalverb „können“.','Er spricht gut Deutsch.','Er kann gut Deutsch sprechen.','','Infinitiv ans Ende.','A1'],
+ ['Verneine mit „kein“ oder „nicht“.','Ich habe ein Auto.','Ich habe kein Auto.','','ein → kein.','A1'],
+ ['Verneine mit „kein“ oder „nicht“.','Ich komme heute.','Ich komme heute nicht.','','nicht ans Ende.','A1'],
+ ['Höflicher (Konjunktiv II).','Gib mir das Salz!','Könntest du mir bitte das Salz geben?','Würdest du mir bitte das Salz geben?|Könntest du mir das Salz geben?','Könntest du … geben?','A2'],
+ ['Höflicher (Konjunktiv II).','Ich will einen Tee.','Ich hätte gern einen Tee.','Ich hätte gerne einen Tee.|Ich möchte einen Tee.','Ich hätte gern …','A2'],
+ ['Irreal: Beginne mit „Wenn ich …“.','Ich habe kein Geld. Ich kaufe kein Auto.','Wenn ich Geld hätte, würde ich ein Auto kaufen.','','hätte … würde.','B1'],
+ ['Irreal: Beginne mit „Wenn ich …“.','Ich bin nicht reich. Ich reise nicht um die Welt.','Wenn ich reich wäre, würde ich um die Welt reisen.','','wäre … würde.','B1'],
+ ['Relativsatz: Verbinde.','Das ist mein Freund. Er wohnt in Berlin.','Das ist mein Freund, der in Berlin wohnt.','','der (Nom) … wohnt.','B1'],
+ ['Relativsatz: Verbinde.','Das ist die Wohnung. Ich habe sie gemietet.','Das ist die Wohnung, die ich gemietet habe.','','die (Akk) … habe.','B1'],
+ ['Relativsatz: Verbinde.','Der Mann ist nett. Ich helfe ihm.','Der Mann, dem ich helfe, ist nett.','','dem (Dat).','B1'],
+ ['Mit „um … zu“.','Ich spare Geld. Ich will nach Indien fliegen.','Ich spare Geld, um nach Indien zu fliegen.','','um … zu + Infinitiv.','B1'],
+ ['Mit „damit“.','Ich erkläre es langsam. Du verstehst es.','Ich erkläre es langsam, damit du es verstehst.','','damit … verstehst.','B1'],
+ ['Indirekte Frage mit „ob“.','Kommt der Bus pünktlich?','Ich weiß nicht, ob der Bus pünktlich kommt.','Weißt du, ob der Bus pünktlich kommt?','ob … kommt.','A2'],
+ ['Indirekte Frage.','Wo ist der Bahnhof?','Können Sie mir sagen, wo der Bahnhof ist?','Wissen Sie, wo der Bahnhof ist?|Kannst du mir sagen, wo der Bahnhof ist?','wo … ist.','A2'],
+ ['Beginne mit der Zeitangabe.','Ich gehe morgen zum Arzt.','Morgen gehe ich zum Arzt.','','Zeit + Verb + Subjekt.','A1'],
+ ['Komparativ: Vergleiche.','Berlin ist groß. Chemnitz ist klein.','Berlin ist größer als Chemnitz.','Chemnitz ist kleiner als Berlin.','größer als.','A2'],
+ ['Genitiv statt „von“.','Das Auto von meinem Bruder ist neu.','Das Auto meines Bruders ist neu.','','meines Bruders.','B1'],
+ ['Mit „seit“.','Ich wohne in Chemnitz. Das war vor zwei Jahren der Anfang.','Ich wohne seit zwei Jahren in Chemnitz.','Seit zwei Jahren wohne ich in Chemnitz.','seit + Dativ + Präsens.','A2'],
+ ['Verbinde mit „als“.','Ich war ein Kind. Ich habe in Pune gewohnt.','Als ich ein Kind war, habe ich in Pune gewohnt.','Als ich ein Kind war, wohnte ich in Pune.','als … war, habe ich …','B1'],
+ ['Verbinde mit „nachdem“.','Ich hatte gegessen. Ich bin spazieren gegangen.','Nachdem ich gegessen hatte, bin ich spazieren gegangen.','Nachdem ich gegessen hatte, ging ich spazieren.','nachdem + Plusquamperfekt.','B1']
+];
+
+// Bildbeschreibung scenes (original illustrations made of emoji)
+// o: [emoji, x%, y%, size%, anim, 'Artikel Wort', 'english']
+const PIC = [
+{id:'b1', lv:'A1', topic:'familie', ti:'Familienfrühstück', en:'Family breakfast', bg:'kitchen', o:[
+ ['👨🏽',22,52,18,'','der Vater','father'],['👩🏽',45,52,18,'','die Mutter','mother'],['👧🏽',68,56,15,'bob','die Tochter','daughter'],['☕',30,72,8,'steam','der Kaffee','coffee'],['🥐',47,74,8,'','das Croissant','croissant'],['🥛',62,73,7,'','die Milch','milk'],['🍳',78,74,9,'','das Spiegelei','fried egg'],['🕖',85,20,9,'','die Uhr','clock']],
+ st:[['Die Familie frühstückt.',1],['Der Vater trinkt Tee.',0],['Es ist sieben Uhr.',1],['Das Kind trinkt Milch.',1],['Die Familie ist im Park.',0]],
+ qs:['Wer ist auf dem Bild?','Wo sind die Personen?','Was essen und trinken sie?','Wie spät ist es?','Wie ist die Stimmung?'],
+ m:{A1:'Auf dem Bild sehe ich eine Familie: den Vater, die Mutter und die Tochter. Sie sind in der Küche und frühstücken. Es gibt Kaffee, Milch, ein Croissant und ein Spiegelei. Es ist sieben Uhr. Die Familie ist fröhlich.', B1:'Das Bild zeigt eine Familie beim Frühstück in der Küche. Es ist sieben Uhr morgens, also frühstücken sie wahrscheinlich vor der Arbeit und der Schule. Der Vater trinkt Kaffee, die Tochter bekommt Milch. Die Stimmung wirkt entspannt. Bei uns in Indien frühstückt man oft warm, zum Beispiel Paratha oder Idli – in Deutschland gibt es eher Brot und Brötchen.'}},
+{id:'b2', lv:'A1', topic:'freizeit', ti:'Im Park', en:'In the park', bg:'park', o:[
+ ['🌳',15,38,24,'','der Baum','tree'],['🐕',35,72,11,'bounce','der Hund','dog'],['🧍🏽‍♂️',52,58,16,'','der Mann','man'],['🚴🏼‍♀️',78,62,15,'drive','die Radfahrerin','cyclist (f)'],['🦆',62,80,8,'bob','die Ente','duck'],['☀️',85,15,12,'spin','die Sonne','sun'],['🪑',28,62,10,'','die Bank','bench'],['🎈',45,25,8,'bob','der Luftballon','balloon']],
+ st:[['Die Sonne scheint.',1],['Der Hund schläft.',0],['Eine Frau fährt Fahrrad.',1],['Es regnet.',0],['Im Park gibt es eine Ente.',1]],
+ qs:['Wo ist das?','Wie ist das Wetter?','Was machen die Personen?','Welche Tiere siehst du?','Was machst du gern im Park?'],
+ m:{A1:'Das ist ein Park. Das Wetter ist schön, die Sonne scheint. Ein Mann geht spazieren und ein Hund spielt. Eine Frau fährt Fahrrad. Ich sehe auch eine Ente und einen Baum.', B1:'Auf dem Bild sieht man einen Park an einem sonnigen Tag, vielleicht am Wochenende. Ein Mann geht mit seinem Hund spazieren, während eine Frau mit dem Fahrrad vorbeifährt. Im Vordergrund schwimmt eine Ente. Ich glaube, die Leute genießen das gute Wetter. Ich gehe auch gern in den Park, weil ich dort nach der Uni entspannen kann.'}},
+{id:'b3', lv:'A2', topic:'reisen', ti:'Am Bahnhof', en:'At the station', bg:'station', o:[
+ ['🚆',70,58,28,'drive','der Zug','train'],['🧳',25,70,11,'','der Koffer','suitcase'],['👩🏻‍🦰',30,55,15,'','die Reisende','traveller (f)'],['🪧',45,28,12,'','die Anzeigetafel','display board'],['⏰',20,25,10,'shake','die Uhr','clock'],['🎫',40,70,8,'pop','die Fahrkarte','ticket'],['☕',55,72,7,'steam','der Kaffee','coffee']],
+ st:[['Die Frau hat einen Koffer.',1],['Der Zug ist schon weg.',0],['Die Frau hat eine Fahrkarte.',1],['Der Bahnhof ist leer, es gibt keine Züge.',0]],
+ qs:['Wo ist die Frau?','Was hat sie dabei?','Wohin fährt sie vielleicht?','Ist sie entspannt oder gestresst? Warum?','Wie reist du gern?'],
+ m:{A2:'Auf dem Bild ist eine Frau am Bahnhof. Sie hat einen Koffer und eine Fahrkarte. Der Zug kommt gerade an. Sie trinkt einen Kaffee. Vielleicht fährt sie in den Urlaub oder besucht ihre Familie.', B1:'Das Bild zeigt eine junge Frau am Bahnhof, die auf ihren Zug wartet. Neben ihr steht ein großer Koffer, deshalb vermute ich, dass sie länger wegfährt – vielleicht in den Urlaub. Die Uhr bewegt sich, vielleicht hat der Zug Verspätung und sie ist etwas gestresst. Ich fahre auch oft mit dem Zug, weil es umweltfreundlicher ist als das Auto.'}},
+{id:'b4', lv:'A1', topic:'einkauf', ti:'Im Supermarkt', en:'At the supermarket', bg:'shop', o:[
+ ['🛒',25,65,15,'drive','der Einkaufswagen','trolley'],['🍎',45,48,8,'','der Apfel','apple'],['🍌',55,48,8,'','die Banane','banana'],['🥖',68,48,9,'','das Brot','bread'],['🧀',80,48,8,'','der Käse','cheese'],['👨🏿',40,60,16,'','der Kunde','customer'],['💶',80,70,8,'pop','das Geld','money'],['🏷️',62,28,8,'','das Preisschild','price tag']],
+ st:[['Der Mann kauft ein.',1],['Er hat einen Einkaufswagen.',1],['Im Supermarkt gibt es kein Obst.',0],['Brot und Käse sind im Regal.',1]],
+ qs:['Wo ist der Mann?','Was kauft er?','Was kostet das vielleicht?','Wo kaufst du ein?'],
+ m:{A1:'Ein Mann ist im Supermarkt. Er hat einen Einkaufswagen. Er kauft Äpfel, Bananen, Brot und Käse. Er bezahlt mit Geld.', B1:'Hier sieht man einen Kunden im Supermarkt, der gerade seinen Wocheneinkauf macht. In den Regalen liegen Obst, Brot und Käse. Er schaut auf die Preisschilder – vielleicht sucht er Angebote. Ich kaufe meistens am Samstag ein, weil ich dann mehr Zeit habe.'}},
+{id:'b5', lv:'A2', topic:'arbeit', ti:'Im Büro', en:'At the office', bg:'office', o:[
+ ['👩🏾‍💼',25,55,17,'','die Kollegin','colleague (f)'],['🧑🏻‍💻',62,58,17,'','der Kollege','colleague (m)'],['💻',62,74,9,'','der Laptop','laptop'],['📞',30,74,8,'shake','das Telefon','phone'],['🗂️',82,55,10,'','der Ordner','folder'],['🖨️',85,72,10,'','der Drucker','printer'],['🪴',12,70,10,'','die Pflanze','plant'],['📅',45,25,10,'','der Kalender','calendar']],
+ st:[['Zwei Personen arbeiten im Büro.',1],['Das Telefon klingelt.',1],['Der Mann arbeitet am Laptop.',1],['Es ist ein Klassenzimmer.',0],['Im Büro gibt es keine Pflanzen.',0]],
+ qs:['Wo sind die Personen?','Was machen sie?','Was gibt es im Büro?','Wie ist die Arbeitsatmosphäre?','Möchtest du lieber im Büro oder zu Hause arbeiten? Warum?'],
+ m:{A2:'Das Bild zeigt ein Büro. Eine Frau telefoniert und ein Mann arbeitet am Laptop. Im Büro gibt es einen Drucker, Ordner, einen Kalender und eine Pflanze. Die beiden sind Kollegen.', B1:'Auf dem Bild sieht man zwei Kollegen in einem modernen Büro. Während die Frau gerade einen Anruf bekommt, konzentriert sich der Mann auf seinen Laptop. Der Kalender an der Wand zeigt, dass sie vielleicht viele Termine haben. Die Atmosphäre wirkt ruhig, aber beschäftigt. Ich persönlich arbeite lieber im Büro, weil ich dort Kontakt zu Kollegen habe – zu Hause bin ich schneller abgelenkt.'}},
+{id:'b6', lv:'A2', topic:'gesund', ti:'In der Arztpraxis', en:'At the doctor\'s', bg:'doctor', o:[
+ ['👩🏽‍⚕️',30,55,17,'','die Ärztin','doctor (f)'],['🤒',62,57,16,'bob','der Patient','patient'],['🩺',40,72,8,'','das Stethoskop','stethoscope'],['🌡️',75,72,7,'pulse','das Fieberthermometer','thermometer'],['💊',85,55,7,'','die Tablette','tablet'],['📋',18,72,8,'','das Formular','form'],['🪟',80,25,12,'','das Fenster','window']],
+ st:[['Der Patient ist krank.',1],['Die Ärztin untersucht ihn.',1],['Der Patient hat Fieber.',1],['Sie sind im Supermarkt.',0]],
+ qs:['Wo sind die Personen?','Was hat der Patient vielleicht?','Was macht die Ärztin?','Was macht man, wenn man krank ist?'],
+ m:{A2:'Auf dem Bild ist eine Arztpraxis. Ein Mann ist krank, er hat Fieber. Die Ärztin untersucht ihn mit dem Stethoskop. Vielleicht bekommt er Tabletten.', B1:'Das Bild zeigt eine Situation in einer Arztpraxis. Der Patient sieht krank aus – er hat vermutlich Fieber oder eine Grippe. Die Ärztin hört ihn mit dem Stethoskop ab. Wahrscheinlich bekommt er ein Rezept und eine Krankschreibung. Wenn ich krank bin, rufe ich zuerst in der Praxis an und mache einen Termin.'}},
+{id:'b7', lv:'A1', topic:'feste', ti:'Geburtstagsparty', en:'Birthday party', bg:'room', o:[
+ ['🎂',50,70,14,'','die Torte','cake'],['🎁',25,72,11,'bounce','das Geschenk','present'],['🎈',20,25,9,'bob','der Luftballon','balloon'],['🎉',80,25,10,'pop','die Party','party'],['👦🏻',40,52,15,'','der Junge','boy'],['👵🏼',70,52,15,'','die Oma','grandma'],['🕯️',50,55,6,'pulse','die Kerze','candle']],
+ st:[['Es ist eine Geburtstagsparty.',1],['Es gibt eine Torte.',1],['Der Junge hat kein Geschenk.',0],['Die Oma ist auch da.',1]],
+ qs:['Was feiern die Personen?','Wer ist da?','Was gibt es?','Wie feierst du deinen Geburtstag?'],
+ m:{A1:'Das ist eine Geburtstagsparty. Ein Junge hat Geburtstag. Es gibt eine Torte mit Kerzen, Geschenke und Luftballons. Die Oma ist auch da. Alle sind fröhlich.', B1:'Auf dem Bild feiert eine Familie den Geburtstag eines Jungen. Auf dem Tisch steht eine Torte mit einer Kerze und daneben liegt ein Geschenk. Die Oma ist auch gekommen, deshalb vermute ich, dass es ein Familienfest ist. In meiner Familie feiern wir Geburtstage auch groß, mit vielen Verwandten und indischen Süßigkeiten.'}},
+{id:'b8', lv:'A1', topic:'reisen', ti:'Am Strand', en:'At the beach', bg:'beach', o:[
+ ['☀️',85,15,12,'spin','die Sonne','sun'],['⛱️',25,60,18,'','der Sonnenschirm','beach umbrella'],['🏄🏽‍♂️',68,45,15,'bob','der Surfer','surfer'],['🏰',45,75,11,'','die Sandburg','sandcastle'],['🐚',58,82,6,'','die Muschel','shell'],['🕶️',30,80,7,'','die Sonnenbrille','sunglasses'],['🦀',80,80,7,'drive','die Krabbe','crab']],
+ st:[['Es ist heiß und sonnig.',1],['Ein Mann surft.',1],['Es schneit.',0],['Am Strand gibt es eine Sandburg.',1]],
+ qs:['Wo ist das?','Wie ist das Wetter?','Was machen die Leute?','Was machst du gern im Urlaub?'],
+ m:{A1:'Das ist ein Strand. Die Sonne scheint, es ist heiß. Ein Mann surft im Meer. Es gibt einen Sonnenschirm, eine Sandburg und eine Muschel.', B1:'Das Bild zeigt einen Strand im Sommer, vielleicht an der Ostsee. Das Wetter ist perfekt zum Baden. Ein Surfer ist im Wasser, und jemand hat eine Sandburg gebaut – vielleicht Kinder. Ich mag Strandurlaub, aber noch lieber mache ich Städtereisen, weil ich gern Museen besuche.'}},
+{id:'b9', lv:'A2', topic:'essen', ti:'Zusammen kochen', en:'Cooking together', bg:'kitchen', o:[
+ ['🧑🏽‍🍳',25,55,17,'','der Koch','cook'],['👩🏼',70,55,16,'','die Freundin','friend (f)'],['🍲',45,72,10,'steam','der Topf','pot'],['🔪',58,76,7,'','das Messer','knife'],['🧅',65,76,7,'','die Zwiebel','onion'],['🌶️',75,76,7,'','die Chili','chilli'],['📖',85,55,9,'','das Kochbuch','cookbook']],
+ st:[['Zwei Personen kochen zusammen.',1],['Im Topf kocht etwas.',1],['Sie schneiden Zwiebeln.',1],['Sie essen im Restaurant.',0]],
+ qs:['Was machen die Personen?','Was kochen sie vielleicht?','Welche Zutaten siehst du?','Was kochst du gern?'],
+ m:{A2:'Auf dem Bild kochen zwei Freunde zusammen in der Küche. Im Topf ist eine Suppe oder ein Curry. Sie schneiden Zwiebeln und Chili. Sie haben ein Kochbuch.', B1:'Das Bild zeigt zwei Freunde, die zusammen in einer WG-Küche kochen. Da ich Zwiebeln und Chili sehe, glaube ich, dass sie ein scharfes Gericht kochen, vielleicht ein Curry. Die Stimmung ist gut, sie lachen. Ich koche auch gern mit Freunden, weil man dabei viel redet und neue Rezepte lernt.'}},
+{id:'b10', lv:'B1', topic:'wohnen', ti:'Der Umzug', en:'Moving house', bg:'street', o:[
+ ['🚚',75,60,24,'drive','der Umzugswagen','removal van'],['📦',25,70,11,'','der Karton','box'],['📦',37,72,9,'','der Karton','box'],['🧑🏼',30,52,15,'','der Freund','friend'],['🛋️',55,68,13,'','das Sofa','sofa'],['🏢',15,30,20,'','das Haus','building'],['😅',48,40,8,'bob','die Anstrengung','effort']],
+ st:[['Jemand zieht um.',1],['Sie tragen Kartons.',1],['Der Umzugswagen ist leer.',0],['Das Sofa steht schon in der Wohnung.',0]],
+ qs:['Was passiert auf dem Bild?','Wer hilft?','Wie fühlen sich die Personen?','Was ist bei einem Umzug wichtig?','Bist du schon einmal umgezogen? Erzähl.'],
+ m:{A2:'Auf dem Bild zieht jemand um. Ein Mann trägt Kartons. Es gibt einen Umzugswagen und ein Sofa. Die Arbeit ist anstrengend.', B1:'Das Bild zeigt einen Umzug. Vor dem Haus steht ein Umzugswagen, und ein Mann trägt gerade Kartons, während das Sofa noch auf der Straße steht. Ich vermute, dass Freunde helfen, denn in Deutschland lädt man oft Freunde ein und bestellt danach Pizza. Ein Umzug ist anstrengend, aber auch ein Neuanfang. Wichtig ist, dass man sich innerhalb von zwei Wochen ummeldet.'}},
+{id:'b11', lv:'A2', topic:'uni', ti:'In der Bibliothek', en:'In the library', bg:'office', o:[
+ ['📚',18,40,16,'','das Bücherregal','bookshelf'],['🧑🏽‍🎓',42,58,16,'','der Student','student'],['👩🏻‍🎓',68,58,16,'','die Studentin','student (f)'],['💻',68,74,8,'','der Laptop','laptop'],['📝',42,75,8,'','die Notizen','notes'],['🤫',85,30,9,'pulse','die Ruhe','silence'],['🎧',55,40,7,'bob','der Kopfhörer','headphones']],
+ st:[['Zwei Studierende lernen.',1],['In der Bibliothek ist es laut.',0],['Die Studentin arbeitet am Laptop.',1],['Der Student schreibt Notizen.',1]],
+ qs:['Wo sind die Personen?','Was machen sie?','Warum lernen sie vielleicht?','Wo lernst du am liebsten?'],
+ m:{A2:'Das Bild zeigt eine Bibliothek. Zwei Studenten lernen. Der Mann schreibt Notizen, die Frau arbeitet am Laptop. In der Bibliothek muss man leise sein.', B1:'Auf dem Bild sieht man zwei Studierende in einer Bibliothek. Weil sie so konzentriert sind, glaube ich, dass bald Prüfungen sind. Der Student schreibt mit der Hand, die Studentin benutzt den Laptop. Ich lerne am liebsten in der Bibliothek, denn zu Hause lenkt mich mein Handy zu sehr ab.'}},
+{id:'b12', lv:'A2', topic:'einkauf', ti:'Auf dem Wochenmarkt', en:'At the weekly market', bg:'street', o:[
+ ['⛺',50,38,26,'','der Stand','stall'],['🍅',35,60,8,'','die Tomate','tomato'],['🥬',45,60,8,'','der Salat','lettuce'],['🍓',55,60,8,'','die Erdbeere','strawberry'],['👨🏻‍🌾',70,55,15,'','der Verkäufer','seller'],['👩🏽',22,58,15,'','die Kundin','customer (f)'],['🧺',22,76,9,'','der Korb','basket'],['💶',80,74,7,'pop','das Bargeld','cash']],
+ st:[['Die Frau kauft auf dem Markt ein.',1],['Der Verkäufer verkauft Obst und Gemüse.',1],['Die Frau bezahlt mit Karte.',0],['Sie hat einen Korb.',1]],
+ qs:['Wo ist das?','Was kann man dort kaufen?','Wie bezahlt man?','Warum kaufen Leute auf dem Markt ein?'],
+ m:{A2:'Das ist ein Wochenmarkt. Eine Frau kauft Tomaten, Salat und Erdbeeren. Der Verkäufer ist freundlich. Die Frau hat einen Korb und bezahlt bar.', B1:'Das Bild zeigt einen Wochenmarkt, auf dem eine Frau frisches Obst und Gemüse kauft. Sie bezahlt bar – das ist typisch, denn auf dem Markt kann man oft nicht mit Karte zahlen. Viele Leute kaufen hier ein, weil die Produkte regional und frisch sind. Allerdings ist es manchmal teurer als im Supermarkt.'}},
+{id:'b13', lv:'A1', topic:'essen', ti:'Im Restaurant', en:'In the restaurant', bg:'room', o:[
+ ['🧑🏻‍🍳',80,50,15,'','der Kellner','waiter'],['👫🏽',35,55,20,'','das Paar','couple'],['🍕',30,72,9,'','die Pizza','pizza'],['🍝',45,72,9,'','die Nudeln','pasta'],['🍷',55,68,7,'','das Glas Wein','glass of wine'],['🧾',70,72,8,'pop','die Rechnung','bill'],['🕯️',38,62,5,'pulse','die Kerze','candle']],
+ st:[['Zwei Personen essen im Restaurant.',1],['Sie essen Pizza und Nudeln.',1],['Der Kellner bringt die Rechnung.',1],['Sie kochen zu Hause.',0]],
+ qs:['Wo sind die Personen?','Was essen sie?','Wer ist der Mann rechts?','Was isst du gern im Restaurant?'],
+ m:{A1:'Ein Mann und eine Frau sind im Restaurant. Sie essen Pizza und Nudeln. Sie trinken Wein. Der Kellner bringt die Rechnung.', B1:'Auf dem Bild sieht man ein Paar beim Abendessen in einem italienischen Restaurant. Auf dem Tisch steht eine Kerze, deshalb denke ich, dass es ein romantischer Abend ist, vielleicht ein Jahrestag. Der Kellner bringt gerade die Rechnung. In Deutschland sagt man oft „zusammen oder getrennt?" – das hat mich am Anfang überrascht.'}},
+{id:'b14', lv:'A2', topic:'freizeit', ti:'Fußball im Verein', en:'Football at the club', bg:'park', o:[
+ ['⚽',50,68,9,'bounce','der Ball','ball'],['🏃🏽‍♂️',30,58,15,'','der Spieler','player'],['🏃🏻‍♀️',68,58,15,'','die Spielerin','player (f)'],['🥅',88,55,14,'','das Tor','goal'],['🧑🏼‍🏫',15,50,14,'','der Trainer','coach'],['🏆',50,25,10,'pulse','der Pokal','trophy'],['📣',25,30,9,'shake','das Megafon','megaphone']],
+ st:[['Die Leute spielen Fußball.',1],['Es gibt einen Trainer.',1],['Sie spielen Tennis.',0],['Es gibt ein Tor.',1]],
+ qs:['Welchen Sport machen die Personen?','Wer ist der Mann links?','Was ist ein Verein?','Machst du Sport? Wie oft?'],
+ m:{A2:'Auf dem Bild spielen Leute Fußball. Ein Mann und eine Frau laufen zum Ball. Links steht der Trainer. Rechts ist das Tor. Vielleicht gewinnen sie den Pokal.', B1:'Das Bild zeigt ein Fußballtraining in einem Verein. Die Spielerinnen und Spieler laufen dem Ball hinterher, während der Trainer Anweisungen ruft. In Deutschland sind Vereine sehr wichtig – man macht nicht nur Sport, sondern findet auch Freunde. Ich spiele zweimal pro Woche Badminton und finde, dass Sport gegen Stress hilft.'}},
+{id:'b15', lv:'A2', topic:'wetter', ti:'Ein Wintertag', en:'A winter day', bg:'snow', o:[
+ ['⛄',40,65,16,'','der Schneemann','snowman'],['❄️',25,20,7,'fall','die Schneeflocke','snowflake'],['🧒🏽',62,62,14,'','das Kind','child'],['🛷',78,74,11,'drive','der Schlitten','sledge'],['🧤',30,80,7,'','der Handschuh','glove'],['🧣',55,80,7,'','der Schal','scarf'],['🌲',12,50,16,'','der Tannenbaum','fir tree']],
+ st:[['Es schneit.',1],['Ein Kind baut einen Schneemann.',1],['Es ist sehr heiß.',0],['Es gibt einen Schlitten.',1]],
+ qs:['Welche Jahreszeit ist das?','Wie ist das Wetter?','Was machen die Kinder?','Was ziehst du im Winter an?','Magst du den Winter? Warum (nicht)?'],
+ m:{A2:'Es ist Winter. Es schneit und es ist kalt. Ein Kind hat einen Schneemann gebaut. Es gibt auch einen Schlitten. Man braucht Handschuhe und einen Schal.', B1:'Das Bild zeigt einen kalten Wintertag mit viel Schnee. Ein Kind hat gerade einen Schneemann gebaut und will danach vermutlich Schlitten fahren. Für viele Menschen aus Indien ist Schnee am Anfang etwas ganz Besonderes. Mir gefällt der Schnee, aber die kurzen, dunklen Tage finde ich schwierig.'}},
+{id:'b16', lv:'B1', topic:'kultur', ti:'Konzert beim Stadtfest', en:'Concert at the city festival', bg:'night', o:[
+ ['🎤',50,45,10,'pulse','das Mikrofon','microphone'],['👩🏽‍🎤',50,58,16,'','die Sängerin','singer'],['🎸',30,60,12,'bob','die Gitarre','guitar'],['🥁',72,62,12,'shake','das Schlagzeug','drums'],['🙌🏻',30,85,10,'bob','das Publikum','audience'],['🙌🏾',65,85,10,'bob','das Publikum','audience'],['🎆',80,18,12,'pop','das Feuerwerk','fireworks']],
+ st:[['Eine Band spielt ein Konzert.',1],['Das Konzert ist am Morgen.',0],['Es gibt viel Publikum.',1],['Am Himmel gibt es Feuerwerk.',1]],
+ qs:['Was für eine Veranstaltung ist das?','Wann findet sie statt?','Wie ist die Stimmung?','Welche Musik hörst du gern?','Gehst du gern auf Konzerte? Warum (nicht)?'],
+ m:{A2:'Das ist ein Konzert am Abend. Eine Sängerin singt, ein Mann spielt Gitarre. Es gibt auch ein Schlagzeug. Die Leute tanzen. Am Himmel ist ein Feuerwerk.', B1:'Auf dem Bild sieht man ein Open-Air-Konzert, wahrscheinlich bei einem Stadtfest im Sommer. Eine Sängerin steht auf der Bühne, begleitet von Gitarre und Schlagzeug. Das Publikum hebt die Hände, die Stimmung ist also super. Am Ende gibt es sogar ein Feuerwerk. Ich gehe gern auf Konzerte, obwohl die Tickets oft teuer sind – live ist die Musik einfach intensiver.'}},
+{id:'b17', lv:'B1', topic:'arbeit', ti:'Homeoffice', en:'Working from home', bg:'room', o:[
+ ['🧑🏻‍💻',45,58,17,'','die Person im Homeoffice','person working from home'],['🐈',75,72,10,'bob','die Katze','cat'],['☕',30,72,7,'steam','die Tasse Kaffee','cup of coffee'],['🖥️',45,40,12,'','der Bildschirm','screen'],['🛏️',85,55,14,'','das Bett','bed'],['🧺',15,70,10,'','die Wäsche','laundry'],['⏰',20,25,8,'shake','der Wecker','alarm clock']],
+ st:[['Die Person arbeitet zu Hause.',1],['Eine Katze ist im Zimmer.',1],['Der Schreibtisch steht im Büro der Firma.',0],['Im Zimmer gibt es auch ein Bett.',1]],
+ qs:['Wo arbeitet die Person?','Was siehst du im Zimmer?','Was sind Vorteile und Nachteile?','Würdest du gern im Homeoffice arbeiten?'],
+ m:{A2:'Eine Person arbeitet zu Hause am Computer. Sie trinkt Kaffee. Im Zimmer sind eine Katze, ein Bett und Wäsche.', B1:'Das Bild zeigt eine Person, die im Homeoffice arbeitet. Der Schreibtisch steht im Schlafzimmer, neben dem Bett und der Wäsche – daran sieht man schon ein Problem: Arbeit und Freizeit sind schwer zu trennen. Ein Vorteil ist, dass man keine Zeit für den Arbeitsweg braucht. Ein Nachteil ist, dass der Kontakt zu Kollegen fehlt. Ich würde am liebsten zwei Tage pro Woche zu Hause arbeiten.'}},
+{id:'b18', lv:'B1', topic:'umwelt', ti:'Umweltaktion im Park', en:'Environmental action in the park', bg:'park', o:[
+ ['🧑🏽',25,55,15,'','der Freiwillige','volunteer'],['👩🏼',55,55,15,'','die Freiwillige','volunteer (f)'],['🗑️',80,62,12,'','die Mülltonne','bin'],['🥤',35,78,7,'fall','der Becher','cup'],['🛍️',62,78,7,'fall','die Plastiktüte','plastic bag'],['🧤',42,72,6,'','der Handschuh','glove'],['🌳',12,35,18,'','der Baum','tree'],['🪧',85,30,11,'','das Schild','sign']],
+ st:[['Freiwillige sammeln Müll.',1],['Sie tragen Handschuhe.',1],['Im Park liegt kein Müll.',0],['Sie werfen den Müll in eine Mülltonne.',1]],
+ qs:['Was machen die Personen?','Warum machen sie das?','Wie findest du solche Aktionen?','Was tust du für die Umwelt?'],
+ m:{A2:'Auf dem Bild sammeln Leute Müll im Park. Sie tragen Handschuhe. Es gibt Becher und Plastiktüten. Sie werfen alles in die Mülltonne.', B1:'Das Bild zeigt eine Umweltaktion: Freiwillige sammeln im Park Müll wie Becher und Plastiktüten. Solche Aktionen werden oft von Vereinen oder der Stadt organisiert. Ich finde das sehr sinnvoll, denn Plastik ist schädlich für Tiere und Pflanzen. Allerdings wäre es noch besser, wenn die Leute ihren Müll gar nicht erst liegen lassen würden.'}},
+];
+// shared phrase bank for picture description (Goethe/telc speaking)
+const PHR = [
+ ['Einleitung','Auf dem Bild sehe ich …','In the picture I see …'],['Einleitung','Das Bild zeigt …','The picture shows …'],
+ ['Ort','Im Vordergrund / Im Hintergrund …','In the foreground / background …'],['Ort','Links / Rechts / In der Mitte …','On the left / right / in the middle …'],
+ ['Handlung','Die Frau … gerade …','The woman is … right now …'],['Handlung','Während der Mann …, …','While the man …, …'],
+ ['Vermutung','Ich glaube / vermute, dass …','I think / suspect that …'],['Vermutung','Vielleicht / Wahrscheinlich …','Maybe / Probably …'],['Vermutung','Es sieht so aus, als ob …','It looks as if …'],
+ ['Stimmung','Die Stimmung wirkt … (fröhlich, entspannt, stressig)','The mood seems … (cheerful, relaxed, stressful)'],
+ ['Eigene Erfahrung','Das erinnert mich an …','That reminds me of …'],['Eigene Erfahrung','Bei uns in Indien …','In India we …'],['Eigene Erfahrung','Ich persönlich …, weil …','Personally I …, because …'],
+];
+
+const BOOK=[{"d": "Ich wohne in Chemnitz.", "e": "I live in Chemnitz.", "t": "1 · Present tense: verb endings", "s": "A1"}, {"d": "Du arbeitest sehr viel.", "e": "You work a lot.", "t": "1 · Present tense: verb endings", "s": "A1"}, {"d": "Er studiert Informatik.", "e": "He studies computer science.", "t": "1 · Present tense: verb endings", "s": "A1"}, {"d": "Wir lernen zusammen Deutsch.", "e": "We learn German together.", "t": "1 · Present tense: verb endings", "s": "A1"}, {"d": "Ihr habt heute frei.", "e": "You (all) have the day off today.", "t": "1 · Present tense: verb endings", "s": "A1"}, {"d": "Sie kommen aus Indien.", "e": "They come from India.", "t": "1 · Present tense: verb endings", "s": "A1"}, {"d": "Sprichst du Englisch?", "e": "Do you speak English?", "t": "1 · Present tense: verb endings", "s": "A1"}, {"d": "Sie fährt jeden Tag mit dem Bus.", "e": "She takes the bus every day.", "t": "1 · Present tense: verb endings", "s": "A1"}, {"d": "Er isst gern Reis.", "e": "He likes eating rice.", "t": "1 · Present tense: verb endings", "s": "A1"}, {"d": "Wie heißt du?", "e": "What's your name?", "t": "1 · Present tense: verb endings", "s": "A1"}, {"d": "Man spricht hier Deutsch.", "e": "German is spoken here. (One speaks …)", "t": "1 · Present tense: verb endings", "s": "A1"}, {"d": "Weißt du, wo der Bahnhof ist?", "e": "Do you know where the station is?", "t": "1 · Present tense: verb endings", "s": "A1"}, {"d": "Ich trinke morgens Kaffee.", "e": "I drink coffee in the morning.", "t": "2 · Word order: the verb in position 2", "s": "A1"}, {"d": "Morgens trinke ich Kaffee.", "e": "In the morning I drink coffee.", "t": "2 · Word order: the verb in position 2", "s": "A1"}, {"d": "Am Wochenende arbeite ich in einem Restaurant.", "e": "At the weekend I work in a restaurant.", "t": "2 · Word order: the verb in position 2", "s": "A1"}, {"d": "In Chemnitz ist es oft kalt.", "e": "It's often cold in Chemnitz.", "t": "2 · Word order: the verb in position 2", "s": "A1"}, {"d": "Leider habe ich keine Zeit.", "e": "Unfortunately I have no time.", "t": "2 · Word order: the verb in position 2", "s": "A1"}, {"d": "Deutsch finde ich schwer.", "e": "I find German difficult.", "t": "2 · Word order: the verb in position 2", "s": "A1"}, {"d": "Jetzt wohne ich in Deutschland.", "e": "Now I live in Germany.", "t": "2 · Word order: the verb in position 2", "s": "A1"}, {"d": "Um 8 Uhr beginnt der Kurs.", "e": "The course begins at 8.", "t": "2 · Word order: the verb in position 2", "s": "A1"}, {"d": "Ja, ich komme mit.", "e": "Yes, I'm coming along.", "t": "2 · Word order: the verb in position 2", "s": "A1"}, {"d": "Mein Bruder studiert in Pune.", "e": "My brother studies in Pune.", "t": "2 · Word order: the verb in position 2", "s": "A1"}, {"d": "Kommst du heute Abend?", "e": "Are you coming this evening?", "t": "3 · Questions and answers", "s": "A1"}, {"d": "Haben Sie einen Termin?", "e": "Do you have an appointment?", "t": "3 · Questions and answers", "s": "A1"}, {"d": "Ist das Ihr Platz?", "e": "Is this your seat?", "t": "3 · Questions and answers", "s": "A1"}, {"d": "Wo wohnst du?", "e": "Where do you live?", "t": "3 · Questions and answers", "s": "A1"}, {"d": "Woher kommen Sie?", "e": "Where are you from?", "t": "3 · Questions and answers", "s": "A1"}, {"d": "Wohin fährt dieser Bus?", "e": "Where does this bus go?", "t": "3 · Questions and answers", "s": "A1"}, {"d": "Wie viel kostet das?", "e": "How much does it cost?", "t": "3 · Questions and answers", "s": "A1"}, {"d": "Wie lange dauert der Kurs?", "e": "How long does the course last?", "t": "3 · Questions and answers", "s": "A1"}, {"d": "Welcher Bus fährt zur Uni?", "e": "Which bus goes to the university?", "t": "3 · Questions and answers", "s": "A1"}, {"d": "Mit wem wohnst du zusammen?", "e": "Who do you live with?", "t": "3 · Questions and answers", "s": "A1"}, {"d": "Seit wann bist du in Deutschland?", "e": "Since when have you been in Germany?", "t": "3 · Questions and answers", "s": "A1"}, {"d": "Warum lernst du Deutsch?", "e": "Why are you learning German?", "t": "3 · Questions and answers", "s": "A1"}, {"d": "Der Bus kommt.", "e": "The bus is coming.", "t": "5 · Articles and Nominativ", "s": "A1"}, {"d": "Ein Mann wartet.", "e": "A man is waiting.", "t": "5 · Articles and Nominativ", "s": "A1"}, {"d": "Die Wohnung ist groß.", "e": "The flat is big.", "t": "5 · Articles and Nominativ", "s": "A1"}, {"d": "Das ist eine Tasche.", "e": "That is a bag.", "t": "5 · Articles and Nominativ", "s": "A1"}, {"d": "Das ist kein Problem.", "e": "That's no problem.", "t": "5 · Articles and Nominativ", "s": "A1"}, {"d": "Das Kind spielt.", "e": "The child is playing.", "t": "5 · Articles and Nominativ", "s": "A1"}, {"d": "Mein Laptop ist neu.", "e": "My laptop is new.", "t": "5 · Articles and Nominativ", "s": "A1"}, {"d": "Die Studenten sind müde.", "e": "The students are tired.", "t": "5 · Articles and Nominativ", "s": "A1"}, {"d": "Er ist ein guter Lehrer.", "e": "He is a good teacher.", "t": "5 · Articles and Nominativ", "s": "A1"}, {"d": "Das ist meine Freundin Anna.", "e": "This is my friend Anna.", "t": "5 · Articles and Nominativ", "s": "A1"}, {"d": "Ich habe einen Bruder.", "e": "I have a brother.", "t": "6 · Akkusativ", "s": "A1"}, {"d": "Wir brauchen eine Wohnung.", "e": "We need a flat.", "t": "6 · Akkusativ", "s": "A1"}, {"d": "Er kauft ein Fahrrad.", "e": "He's buying a bike.", "t": "6 · Akkusativ", "s": "A1"}, {"d": "Siehst du den Bus?", "e": "Do you see the bus?", "t": "6 · Akkusativ", "s": "A1"}, {"d": "Ich kenne ihn nicht.", "e": "I don't know him.", "t": "6 · Akkusativ", "s": "A1"}, {"d": "Hier gibt es keinen Supermarkt.", "e": "There's no supermarket here.", "t": "6 · Akkusativ", "s": "A1"}, {"d": "Das Geschenk ist für meinen Vater.", "e": "The present is for my father.", "t": "6 · Akkusativ", "s": "A1"}, {"d": "Ich trinke Kaffee ohne Zucker.", "e": "I drink coffee without sugar.", "t": "6 · Akkusativ", "s": "A1"}, {"d": "Den Film finde ich langweilig.", "e": "I find the film boring.", "t": "6 · Akkusativ", "s": "A1"}, {"d": "Besuchst du mich morgen?", "e": "Will you visit me tomorrow?", "t": "6 · Akkusativ", "s": "A1"}, {"d": "Das ist mein Bruder. Er heißt Rohan.", "e": "That's my brother. His name is Rohan.", "t": "7 · Personal and possessive pronouns", "s": "A1"}, {"d": "Der Kaffee ist kalt. Er schmeckt nicht.", "e": "The coffee is cold. It doesn't taste good.", "t": "7 · Personal and possessive pronouns", "s": "A1"}, {"d": "Ist das dein Handy?", "e": "Is that your phone?", "t": "7 · Personal and possessive pronouns", "s": "A1"}, {"d": "Anna besucht ihre Eltern.", "e": "Anna is visiting her parents.", "t": "7 · Personal and possessive pronouns", "s": "A1"}, {"d": "Raj ruft seine Mutter an.", "e": "Raj calls his mother.", "t": "7 · Personal and possessive pronouns", "s": "A1"}, {"d": "Wir lieben unsere Stadt.", "e": "We love our city.", "t": "7 · Personal and possessive pronouns", "s": "A1"}, {"d": "Wie ist Ihr Name?", "e": "What's your name? (formal)", "t": "7 · Personal and possessive pronouns", "s": "A1"}, {"d": "Ich vermisse dich.", "e": "I miss you.", "t": "7 · Personal and possessive pronouns", "s": "A1"}, {"d": "Kannst du mir helfen?", "e": "Can you help me?", "t": "7 · Personal and possessive pronouns", "s": "A1"}, {"d": "Ich habe keinen Hunger.", "e": "I'm not hungry.", "t": "8 · Negation: nicht and kein", "s": "A1"}, {"d": "Wir haben keine Kinder.", "e": "We don't have children.", "t": "8 · Negation: nicht and kein", "s": "A1"}, {"d": "Das ist kein Problem.", "e": "That's no problem.", "t": "8 · Negation: nicht and kein", "s": "A1"}, {"d": "Ich verstehe das nicht.", "e": "I don't understand that.", "t": "8 · Negation: nicht and kein", "s": "A1"}, {"d": "Er kommt heute nicht.", "e": "He isn't coming today.", "t": "8 · Negation: nicht and kein", "s": "A1"}, {"d": "Die Wohnung ist nicht groß.", "e": "The flat isn't big.", "t": "8 · Negation: nicht and kein", "s": "A1"}, {"d": "Ich wohne nicht in Berlin.", "e": "I don't live in Berlin.", "t": "8 · Negation: nicht and kein", "s": "A1"}, {"d": "Ich kann nicht schwimmen.", "e": "I can't swim.", "t": "8 · Negation: nicht and kein", "s": "A1"}, {"d": "Ich rauche nie.", "e": "I never smoke.", "t": "8 · Negation: nicht and kein", "s": "A1"}, {"d": "Ich habe nichts gesagt.", "e": "I didn't say anything.", "t": "8 · Negation: nicht and kein", "s": "A1"}, {"d": "Ich kann gut kochen.", "e": "I can cook well.", "t": "9 · Modal verbs", "s": "A1"}, {"d": "Wir müssen heute die Miete bezahlen.", "e": "We have to pay the rent today.", "t": "9 · Modal verbs", "s": "A1"}, {"d": "Ich will Ingenieur werden.", "e": "I want to become an engineer.", "t": "9 · Modal verbs", "s": "A1"}, {"d": "Ich möchte einen Termin machen.", "e": "I'd like to make an appointment.", "t": "9 · Modal verbs", "s": "A1"}, {"d": "Darf ich hier sitzen?", "e": "May I sit here?", "t": "9 · Modal verbs", "s": "A1"}, {"d": "Hier darf man nicht rauchen.", "e": "You're not allowed to smoke here.", "t": "9 · Modal verbs", "s": "A1"}, {"d": "Der Arzt sagt, ich soll mehr trinken.", "e": "The doctor says I should drink more.", "t": "9 · Modal verbs", "s": "A1"}, {"d": "Kannst du mir helfen?", "e": "Can you help me?", "t": "9 · Modal verbs", "s": "A1"}, {"d": "Du musst nicht kommen.", "e": "You don't have to come.", "t": "9 · Modal verbs", "s": "A1"}, {"d": "Was möchten Sie bestellen?", "e": "What would you like to order?", "t": "9 · Modal verbs", "s": "A1"}, {"d": "Ich stehe um 7 Uhr auf.", "e": "I get up at 7.", "t": "10 · Separable and inseparable verbs", "s": "A1"}, {"d": "Der Zug kommt um 10 Uhr an.", "e": "The train arrives at 10.", "t": "10 · Separable and inseparable verbs", "s": "A1"}, {"d": "Wir kaufen am Samstag ein.", "e": "We go shopping on Saturday.", "t": "10 · Separable and inseparable verbs", "s": "A1"}, {"d": "Kommst du mit?", "e": "Are you coming along?", "t": "10 · Separable and inseparable verbs", "s": "A1"}, {"d": "Der Film fängt um 20 Uhr an.", "e": "The film starts at 8 p.m.", "t": "10 · Separable and inseparable verbs", "s": "A1"}, {"d": "Mach bitte das Fenster zu.", "e": "Please close the window.", "t": "10 · Separable and inseparable verbs", "s": "A1"}, {"d": "Ich rufe dich später zurück.", "e": "I'll call you back later.", "t": "10 · Separable and inseparable verbs", "s": "A1"}, {"d": "Er sieht jeden Abend fern.", "e": "He watches TV every evening.", "t": "10 · Separable and inseparable verbs", "s": "A1"}, {"d": "Ich verstehe die Frage nicht.", "e": "I don't understand the question.", "t": "10 · Separable and inseparable verbs", "s": "A1"}, {"d": "Ich besuche meine Freunde.", "e": "I'm visiting my friends.", "t": "10 · Separable and inseparable verbs", "s": "A1"}, {"d": "Ich muss morgen früh aufstehen.", "e": "I have to get up early tomorrow.", "t": "10 · Separable and inseparable verbs", "s": "A1"}, {"d": "Komm bitte her!", "e": "Please come here!", "t": "11 · The imperative", "s": "A1"}, {"d": "Gib mir bitte das Salz.", "e": "Please give me the salt.", "t": "11 · The imperative", "s": "A1"}, {"d": "Hilf mir mal!", "e": "Help me, will you?", "t": "11 · The imperative", "s": "A1"}, {"d": "Ruf mich morgen an!", "e": "Call me tomorrow!", "t": "11 · The imperative", "s": "A1"}, {"d": "Seid bitte leise!", "e": "Please be quiet! (to a group)", "t": "11 · The imperative", "s": "A1"}, {"d": "Warten Sie bitte einen Moment.", "e": "Please wait a moment.", "t": "11 · The imperative", "s": "A1"}, {"d": "Füllen Sie das Formular aus.", "e": "Fill in the form.", "t": "11 · The imperative", "s": "A1"}, {"d": "Steigen Sie in Leipzig um.", "e": "Change trains in Leipzig.", "t": "11 · The imperative", "s": "A1"}, {"d": "Hab keine Angst!", "e": "Don't be afraid!", "t": "11 · The imperative", "s": "A1"}, {"d": "Gehen wir ins Kino!", "e": "Let's go to the cinema!", "t": "11 · The imperative", "s": "A1"}, {"d": "Der Kurs beginnt um 8:30 Uhr.", "e": "The course starts at 8:30.", "t": "12 · Prepositions of time and place (basics)", "s": "A1"}, {"d": "Am Wochenende arbeite ich.", "e": "I work at the weekend.", "t": "12 · Prepositions of time and place (basics)", "s": "A1"}, {"d": "Im Sommer fliege ich nach Indien.", "e": "In summer I'm flying to India.", "t": "12 · Prepositions of time and place (basics)", "s": "A1"}, {"d": "Ich wohne seit einem Jahr hier.", "e": "I've been living here for a year.", "t": "12 · Prepositions of time and place (basics)", "s": "A1"}, {"d": "Ich bin vor drei Monaten gekommen.", "e": "I came three months ago.", "t": "12 · Prepositions of time and place (basics)", "s": "A1"}, {"d": "Ich bin im Supermarkt.", "e": "I'm at the supermarket.", "t": "12 · Prepositions of time and place (basics)", "s": "A1"}, {"d": "Ich gehe in den Supermarkt.", "e": "I'm going into the supermarket.", "t": "12 · Prepositions of time and place (basics)", "s": "A1"}, {"d": "Ich gehe zum Arzt.", "e": "I'm going to the doctor.", "t": "12 · Prepositions of time and place (basics)", "s": "A1"}, {"d": "Ich bin beim Arzt.", "e": "I'm at the doctor's.", "t": "12 · Prepositions of time and place (basics)", "s": "A1"}, {"d": "Ich komme gerade von der Uni.", "e": "I'm just coming from the university.", "t": "12 · Prepositions of time and place (basics)", "s": "A1"}, {"d": "Ich fahre nach Hause.", "e": "I'm going home.", "t": "12 · Prepositions of time and place (basics)", "s": "A1"}, {"d": "Ich bin zu Hause.", "e": "I'm at home.", "t": "12 · Prepositions of time and place (basics)", "s": "A1"}, {"d": "Ich habe gestern Deutsch gelernt.", "e": "I studied German yesterday.", "t": "13 · Perfekt: talking about the past (A1)", "s": "A1"}, {"d": "Wir haben Pizza gegessen.", "e": "We ate pizza.", "t": "13 · Perfekt: talking about the past (A1)", "s": "A1"}, {"d": "Er hat lange geschlafen.", "e": "He slept for a long time.", "t": "13 · Perfekt: talking about the past (A1)", "s": "A1"}, {"d": "Ich bin nach Berlin gefahren.", "e": "I went to Berlin.", "t": "13 · Perfekt: talking about the past (A1)", "s": "A1"}, {"d": "Sie ist um 7 Uhr aufgestanden.", "e": "She got up at 7.", "t": "13 · Perfekt: talking about the past (A1)", "s": "A1"}, {"d": "Was hast du am Wochenende gemacht?", "e": "What did you do at the weekend?", "t": "13 · Perfekt: talking about the past (A1)", "s": "A1"}, {"d": "Ich habe meine Mutter angerufen.", "e": "I called my mother.", "t": "13 · Perfekt: talking about the past (A1)", "s": "A1"}, {"d": "Wir sind zu Hause geblieben.", "e": "We stayed at home.", "t": "13 · Perfekt: talking about the past (A1)", "s": "A1"}, {"d": "Gestern war ich krank.", "e": "Yesterday I was ill.", "t": "13 · Perfekt: talking about the past (A1)", "s": "A1"}, {"d": "Ich hatte keine Zeit.", "e": "I had no time.", "t": "13 · Perfekt: talking about the past (A1)", "s": "A1"}, {"d": "Ich fahre mit dem Bus.", "e": "I go by bus.", "t": "1 · The Dativ", "s": "A2"}, {"d": "Ich wohne bei meiner Tante.", "e": "I live at my aunt's.", "t": "1 · The Dativ", "s": "A2"}, {"d": "Das Buch gehört meinem Bruder.", "e": "The book belongs to my brother.", "t": "1 · The Dativ", "s": "A2"}, {"d": "Kannst du mir helfen?", "e": "Can you help me?", "t": "1 · The Dativ", "s": "A2"}, {"d": "Die Wohnung gefällt mir.", "e": "I like the flat.", "t": "1 · The Dativ", "s": "A2"}, {"d": "Das Essen schmeckt den Kindern.", "e": "The children like the food.", "t": "1 · The Dativ", "s": "A2"}, {"d": "Ich danke Ihnen.", "e": "Thank you. (formal)", "t": "1 · The Dativ", "s": "A2"}, {"d": "Mein Kopf tut mir weh.", "e": "My head hurts.", "t": "1 · The Dativ", "s": "A2"}, {"d": "Nach dem Kurs gehe ich nach Hause.", "e": "After the course I go home.", "t": "1 · The Dativ", "s": "A2"}, {"d": "Ich komme gerade von der Arbeit.", "e": "I'm just coming from work.", "t": "1 · The Dativ", "s": "A2"}, {"d": "Seit einem Monat wohne ich hier.", "e": "I've been living here for a month.", "t": "1 · The Dativ", "s": "A2"}, {"d": "Ich schenke meiner Mutter einen Schal.", "e": "I'm giving my mother a scarf.", "t": "2 · Two objects and their order", "s": "A2"}, {"d": "Ich schenke ihr einen Schal.", "e": "I'm giving her a scarf.", "t": "2 · Two objects and their order", "s": "A2"}, {"d": "Ich schenke ihn ihr.", "e": "I'm giving it to her.", "t": "2 · Two objects and their order", "s": "A2"}, {"d": "Kannst du mir den Weg zeigen?", "e": "Can you show me the way?", "t": "2 · Two objects and their order", "s": "A2"}, {"d": "Der Lehrer erklärt den Studenten die Aufgabe.", "e": "The teacher explains the task to the students.", "t": "2 · Two objects and their order", "s": "A2"}, {"d": "Er erklärt sie ihnen.", "e": "He explains it to them.", "t": "2 · Two objects and their order", "s": "A2"}, {"d": "Bringen Sie mir bitte die Rechnung.", "e": "Please bring me the bill.", "t": "2 · Two objects and their order", "s": "A2"}, {"d": "Ich schicke dir die Datei.", "e": "I'll send you the file.", "t": "2 · Two objects and their order", "s": "A2"}, {"d": "Kannst du sie mir schicken?", "e": "Can you send it to me?", "t": "2 · Two objects and their order", "s": "A2"}, {"d": "Der Arzt empfiehlt mir eine Salbe.", "e": "The doctor recommends an ointment to me.", "t": "2 · Two objects and their order", "s": "A2"}, {"d": "Ich komme aus der Bibliothek.", "e": "I'm coming from the library.", "t": "3 · Prepositions: Dativ, Akkusativ and two-way", "s": "A2"}, {"d": "Wir fahren mit dem Zug.", "e": "We go by train.", "t": "3 · Prepositions: Dativ, Akkusativ and two-way", "s": "A2"}, {"d": "Das ist für dich.", "e": "This is for you.", "t": "3 · Prepositions: Dativ, Akkusativ and two-way", "s": "A2"}, {"d": "Wir gehen durch den Park.", "e": "We walk through the park.", "t": "3 · Prepositions: Dativ, Akkusativ and two-way", "s": "A2"}, {"d": "Ich trinke Tee ohne Zucker.", "e": "I drink tea without sugar.", "t": "3 · Prepositions: Dativ, Akkusativ and two-way", "s": "A2"}, {"d": "Der Laptop liegt auf dem Schreibtisch.", "e": "The laptop is on the desk.", "t": "3 · Prepositions: Dativ, Akkusativ and two-way", "s": "A2"}, {"d": "Leg den Laptop auf den Schreibtisch!", "e": "Put the laptop on the desk!", "t": "3 · Prepositions: Dativ, Akkusativ and two-way", "s": "A2"}, {"d": "Das Restaurant ist neben der Post.", "e": "The restaurant is next to the post office.", "t": "3 · Prepositions: Dativ, Akkusativ and two-way", "s": "A2"}, {"d": "Die Katze läuft unter das Bett.", "e": "The cat runs under the bed.", "t": "3 · Prepositions: Dativ, Akkusativ and two-way", "s": "A2"}, {"d": "Die Katze schläft unter dem Bett.", "e": "The cat is sleeping under the bed.", "t": "3 · Prepositions: Dativ, Akkusativ and two-way", "s": "A2"}, {"d": "Zwischen den Häusern ist ein Garten.", "e": "There's a garden between the houses.", "t": "3 · Prepositions: Dativ, Akkusativ and two-way", "s": "A2"}, {"d": "Ich warte vor dem Kino.", "e": "I'm waiting in front of the cinema.", "t": "3 · Prepositions: Dativ, Akkusativ and two-way", "s": "A2"}, {"d": "Ich freue mich auf das Wochenende.", "e": "I'm looking forward to the weekend.", "t": "4 · Reflexive verbs", "s": "A2"}, {"d": "Wie fühlst du dich?", "e": "How do you feel?", "t": "4 · Reflexive verbs", "s": "A2"}, {"d": "Wir treffen uns um 18 Uhr.", "e": "We're meeting at 6 p.m.", "t": "4 · Reflexive verbs", "s": "A2"}, {"d": "Ich habe mich erkältet.", "e": "I've caught a cold.", "t": "4 · Reflexive verbs", "s": "A2"}, {"d": "Darf ich mich vorstellen?", "e": "May I introduce myself?", "t": "4 · Reflexive verbs", "s": "A2"}, {"d": "Er interessiert sich für Politik.", "e": "He's interested in politics.", "t": "4 · Reflexive verbs", "s": "A2"}, {"d": "Ich wasche mir die Hände.", "e": "I'm washing my hands.", "t": "4 · Reflexive verbs", "s": "A2"}, {"d": "Sie zieht sich an.", "e": "She's getting dressed.", "t": "4 · Reflexive verbs", "s": "A2"}, {"d": "Setzen Sie sich bitte.", "e": "Please sit down.", "t": "4 · Reflexive verbs", "s": "A2"}, {"d": "Ich habe gestern lange gearbeitet.", "e": "I worked late yesterday.", "t": "5 · Perfekt and Präteritum", "s": "A2"}, {"d": "Wir sind am Wochenende nach Prag gefahren.", "e": "We went to Prague at the weekend.", "t": "5 · Perfekt and Präteritum", "s": "A2"}, {"d": "Was hast du gemacht?", "e": "What did you do?", "t": "5 · Perfekt and Präteritum", "s": "A2"}, {"d": "Ich habe den Text nicht verstanden.", "e": "I didn't understand the text.", "t": "5 · Perfekt and Präteritum", "s": "A2"}, {"d": "Er hat in Indien studiert.", "e": "He studied in India.", "t": "5 · Perfekt and Präteritum", "s": "A2"}, {"d": "Bist du schon mal in München gewesen?", "e": "Have you ever been to Munich?", "t": "5 · Perfekt and Präteritum", "s": "A2"}, {"d": "Gestern war ich sehr müde.", "e": "Yesterday I was very tired.", "t": "5 · Perfekt and Präteritum", "s": "A2"}, {"d": "Ich hatte Kopfschmerzen.", "e": "I had a headache.", "t": "5 · Perfekt and Präteritum", "s": "A2"}, {"d": "Ich musste zum Arzt gehen.", "e": "I had to go to the doctor.", "t": "5 · Perfekt and Präteritum", "s": "A2"}, {"d": "Früher gab es hier keinen Supermarkt.", "e": "There used to be no supermarket here.", "t": "5 · Perfekt and Präteritum", "s": "A2"}, {"d": "Ich konnte nicht schlafen.", "e": "I couldn't sleep.", "t": "5 · Perfekt and Präteritum", "s": "A2"}, {"d": "Sie ist Ärztin geworden.", "e": "She became a doctor.", "t": "5 · Perfekt and Präteritum", "s": "A2"}, {"d": "Ich bin müde, aber ich lerne noch.", "e": "I'm tired, but I'm still studying.", "t": "6 · Joining main clauses: und, aber, denn, deshalb, trotzdem", "s": "A2"}, {"d": "Ich bleibe zu Hause, denn ich bin krank.", "e": "I'm staying at home because I'm ill.", "t": "6 · Joining main clauses: und, aber, denn, deshalb, trotzdem", "s": "A2"}, {"d": "Wir gehen ins Kino oder wir kochen.", "e": "We'll go to the cinema or we'll cook.", "t": "6 · Joining main clauses: und, aber, denn, deshalb, trotzdem", "s": "A2"}, {"d": "Das ist nicht mein Handy, sondern deins.", "e": "That's not my phone, it's yours.", "t": "6 · Joining main clauses: und, aber, denn, deshalb, trotzdem", "s": "A2"}, {"d": "Es regnet, deshalb nehme ich den Bus.", "e": "It's raining, so I'm taking the bus.", "t": "6 · Joining main clauses: und, aber, denn, deshalb, trotzdem", "s": "A2"}, {"d": "Der Kurs ist schwer, trotzdem macht er Spaß.", "e": "The course is hard, but it's still fun.", "t": "6 · Joining main clauses: und, aber, denn, deshalb, trotzdem", "s": "A2"}, {"d": "Zuerst koche ich, dann esse ich.", "e": "First I cook, then I eat.", "t": "6 · Joining main clauses: und, aber, denn, deshalb, trotzdem", "s": "A2"}, {"d": "Die Wohnung ist hell. Außerdem ist sie günstig.", "e": "The flat is bright. Besides, it's cheap.", "t": "6 · Joining main clauses: und, aber, denn, deshalb, trotzdem", "s": "A2"}, {"d": "Beeil dich, sonst verpassen wir den Zug.", "e": "Hurry up, otherwise we'll miss the train.", "t": "6 · Joining main clauses: und, aber, denn, deshalb, trotzdem", "s": "A2"}, {"d": "Ich habe keine Zeit, also komme ich später.", "e": "I have no time, so I'll come later.", "t": "6 · Joining main clauses: und, aber, denn, deshalb, trotzdem", "s": "A2"}, {"d": "Ich lerne Deutsch, weil ich hier studiere.", "e": "I'm learning German because I study here.", "t": "7 · Subordinate clauses: weil, dass, wenn, ob", "s": "A2"}, {"d": "Ich bin müde, weil ich schlecht geschlafen habe.", "e": "I'm tired because I slept badly.", "t": "7 · Subordinate clauses: weil, dass, wenn, ob", "s": "A2"}, {"d": "Ich finde, dass Chemnitz schön ist.", "e": "I think that Chemnitz is nice.", "t": "7 · Subordinate clauses: weil, dass, wenn, ob", "s": "A2"}, {"d": "Es ist wichtig, dass du pünktlich kommst.", "e": "It's important that you come on time.", "t": "7 · Subordinate clauses: weil, dass, wenn, ob", "s": "A2"}, {"d": "Wenn es regnet, nehme ich den Bus.", "e": "If it rains, I take the bus.", "t": "7 · Subordinate clauses: weil, dass, wenn, ob", "s": "A2"}, {"d": "Ich rufe dich an, wenn ich ankomme.", "e": "I'll call you when I arrive.", "t": "7 · Subordinate clauses: weil, dass, wenn, ob", "s": "A2"}, {"d": "Weißt du, ob die Bibliothek heute offen ist?", "e": "Do you know if the library is open today?", "t": "7 · Subordinate clauses: weil, dass, wenn, ob", "s": "A2"}, {"d": "Können Sie mir sagen, wann der Zug fährt?", "e": "Can you tell me when the train leaves?", "t": "7 · Subordinate clauses: weil, dass, wenn, ob", "s": "A2"}, {"d": "Ich weiß nicht, wie das funktioniert.", "e": "I don't know how that works.", "t": "7 · Subordinate clauses: weil, dass, wenn, ob", "s": "A2"}, {"d": "Weil ich krank bin, bleibe ich zu Hause.", "e": "Because I'm ill, I'm staying at home.", "t": "7 · Subordinate clauses: weil, dass, wenn, ob", "s": "A2"}, {"d": "Ich hoffe, dass du bald gesund wirst.", "e": "I hope you get well soon.", "t": "7 · Subordinate clauses: weil, dass, wenn, ob", "s": "A2"}, {"d": "Wofür interessierst du dich?", "e": "What are you interested in?", "t": "8 · Verbs with prepositions, da- and wo- words", "s": "A2"}, {"d": "Ich interessiere mich für Musik. Du auch dafür?", "e": "I'm interested in music. You too?", "t": "8 · Verbs with prepositions, da- and wo- words", "s": "A2"}, {"d": "Ich denke oft daran.", "e": "I often think about it.", "t": "8 · Verbs with prepositions, da- and wo- words", "s": "A2"}, {"d": "Mit wem sprichst du?", "e": "Who are you talking to?", "t": "8 · Verbs with prepositions, da- and wo- words", "s": "A2"}, {"d": "Worüber habt ihr gesprochen?", "e": "What did you talk about?", "t": "8 · Verbs with prepositions, da- and wo- words", "s": "A2"}, {"d": "Ich freue mich darauf, dich zu sehen.", "e": "I'm looking forward to seeing you.", "t": "8 · Verbs with prepositions, da- and wo- words", "s": "A2"}, {"d": "Es hängt davon ab, ob ich Zeit habe.", "e": "It depends on whether I have time.", "t": "8 · Verbs with prepositions, da- and wo- words", "s": "A2"}, {"d": "Der Zug ist schneller als der Bus.", "e": "The train is faster than the bus.", "t": "9 · Comparative and superlative", "s": "A2"}, {"d": "Mein Zimmer ist nicht so groß wie deins.", "e": "My room isn't as big as yours.", "t": "9 · Comparative and superlative", "s": "A2"}, {"d": "Tee trinke ich lieber als Kaffee.", "e": "I prefer tea to coffee.", "t": "9 · Comparative and superlative", "s": "A2"}, {"d": "Am liebsten esse ich Biryani.", "e": "I like eating biryani best.", "t": "9 · Comparative and superlative", "s": "A2"}, {"d": "Das ist das beste Restaurant in der Stadt.", "e": "That's the best restaurant in town.", "t": "9 · Comparative and superlative", "s": "A2"}, {"d": "Im Juli ist es am wärmsten.", "e": "July is the warmest.", "t": "9 · Comparative and superlative", "s": "A2"}, {"d": "Heute ist es kälter als gestern.", "e": "Today is colder than yesterday.", "t": "9 · Comparative and superlative", "s": "A2"}, {"d": "Ich brauche mehr Zeit.", "e": "I need more time.", "t": "9 · Comparative and superlative", "s": "A2"}, {"d": "Er ist der älteste Student im Kurs.", "e": "He's the oldest student in the course.", "t": "9 · Comparative and superlative", "s": "A2"}, {"d": "Je mehr ich übe, desto sicherer werde ich.", "e": "The more I practise, the more confident I get.", "t": "9 · Comparative and superlative", "s": "A2"}, {"d": "Das ist ein schönes Zimmer.", "e": "That's a nice room.", "t": "10 · Adjective endings — the A2 essentials", "s": "A2"}, {"d": "Ich suche eine günstige Wohnung.", "e": "I'm looking for a cheap flat.", "t": "10 · Adjective endings — the A2 essentials", "s": "A2"}, {"d": "Er hat einen neuen Job.", "e": "He has a new job.", "t": "10 · Adjective endings — the A2 essentials", "s": "A2"}, {"d": "Der kleine Supermarkt ist teuer.", "e": "The small supermarket is expensive.", "t": "10 · Adjective endings — the A2 essentials", "s": "A2"}, {"d": "Ich wohne in einer großen WG.", "e": "I live in a big shared flat.", "t": "10 · Adjective endings — the A2 essentials", "s": "A2"}, {"d": "Mit dem neuen Laptop arbeite ich schneller.", "e": "With the new laptop I work faster.", "t": "10 · Adjective endings — the A2 essentials", "s": "A2"}, {"d": "Ich trinke gern heißen Tee.", "e": "I like drinking hot tea.", "t": "10 · Adjective endings — the A2 essentials", "s": "A2"}, {"d": "Das sind meine besten Freunde.", "e": "These are my best friends.", "t": "10 · Adjective endings — the A2 essentials", "s": "A2"}, {"d": "Ein guter Freund hilft immer.", "e": "A good friend always helps.", "t": "10 · Adjective endings — the A2 essentials", "s": "A2"}, {"d": "Die Wohnung ist hell und ruhig.", "e": "The flat is bright and quiet.", "t": "10 · Adjective endings — the A2 essentials", "s": "A2"}, {"d": "Könnten Sie mir bitte helfen?", "e": "Could you help me, please?", "t": "11 · Polite German: Konjunktiv II (würde, könnte, hätte)", "s": "A2"}, {"d": "Würden Sie das bitte wiederholen?", "e": "Would you repeat that, please?", "t": "11 · Polite German: Konjunktiv II (würde, könnte, hätte)", "s": "A2"}, {"d": "Ich hätte gern ein Brötchen.", "e": "I'd like a bread roll.", "t": "11 · Polite German: Konjunktiv II (würde, könnte, hätte)", "s": "A2"}, {"d": "Ich würde gern einen Termin machen.", "e": "I'd like to make an appointment.", "t": "11 · Polite German: Konjunktiv II (würde, könnte, hätte)", "s": "A2"}, {"d": "Wäre es möglich, morgen zu kommen?", "e": "Would it be possible to come tomorrow?", "t": "11 · Polite German: Konjunktiv II (würde, könnte, hätte)", "s": "A2"}, {"d": "Hätten Sie kurz Zeit?", "e": "Do you have a moment?", "t": "11 · Polite German: Konjunktiv II (würde, könnte, hätte)", "s": "A2"}, {"d": "Könntest du mir die Datei schicken?", "e": "Could you send me the file?", "t": "11 · Polite German: Konjunktiv II (würde, könnte, hätte)", "s": "A2"}, {"d": "Ich würde lieber zu Hause bleiben.", "e": "I'd rather stay at home.", "t": "11 · Polite German: Konjunktiv II (würde, könnte, hätte)", "s": "A2"}, {"d": "Das wäre super!", "e": "That would be great!", "t": "11 · Polite German: Konjunktiv II (würde, könnte, hätte)", "s": "A2"}, {"d": "Du solltest mehr schlafen.", "e": "You should sleep more.", "t": "11 · Polite German: Konjunktiv II (würde, könnte, hätte)", "s": "A2"}, {"d": "Dieser Zug fährt nach Leipzig.", "e": "This train goes to Leipzig.", "t": "12 · Useful pronouns: dieser, jeder, welcher, man, einer, etwas", "s": "A2"}, {"d": "Ich nehme diesen Pullover.", "e": "I'll take this jumper.", "t": "12 · Useful pronouns: dieser, jeder, welcher, man, einer, etwas", "s": "A2"}, {"d": "Ich lerne jeden Tag.", "e": "I study every day.", "t": "12 · Useful pronouns: dieser, jeder, welcher, man, einer, etwas", "s": "A2"}, {"d": "Welche Linie fährt zum Bahnhof?", "e": "Which line goes to the station?", "t": "12 · Useful pronouns: dieser, jeder, welcher, man, einer, etwas", "s": "A2"}, {"d": "Wie sagt man das auf Deutsch?", "e": "How do you say that in German?", "t": "12 · Useful pronouns: dieser, jeder, welcher, man, einer, etwas", "s": "A2"}, {"d": "Hat jemand meinen Schlüssel gesehen?", "e": "Has anyone seen my key?", "t": "12 · Useful pronouns: dieser, jeder, welcher, man, einer, etwas", "s": "A2"}, {"d": "Ich habe nichts verstanden.", "e": "I didn't understand anything.", "t": "12 · Useful pronouns: dieser, jeder, welcher, man, einer, etwas", "s": "A2"}, {"d": "Einige Studenten wohnen im Wohnheim.", "e": "Some students live in the dorm.", "t": "12 · Useful pronouns: dieser, jeder, welcher, man, einer, etwas", "s": "A2"}, {"d": "Wir laufen durch die Stadt.", "e": "We walk through the city.", "t": "2 · Akkusativ prepositions", "s": "Präpositionen"}, {"d": "Ich habe ein Geschenk für meine Mutter.", "e": "I have a present for my mother.", "t": "2 · Akkusativ prepositions", "s": "Präpositionen"}, {"d": "Viele sind gegen die neue Regel.", "e": "Many people are against the new rule.", "t": "2 · Akkusativ prepositions", "s": "Präpositionen"}, {"d": "Ich gehe nie ohne mein Handy aus dem Haus.", "e": "I never leave the house without my phone.", "t": "2 · Akkusativ prepositions", "s": "Präpositionen"}, {"d": "Die Bäckerei ist gleich um die Ecke.", "e": "The bakery is just around the corner.", "t": "2 · Akkusativ prepositions", "s": "Präpositionen"}, {"d": "Der Laden hat bis 20 Uhr geöffnet.", "e": "The shop is open until 8 p.m.", "t": "2 · Akkusativ prepositions", "s": "Präpositionen"}, {"d": "Es geht um deine Bewerbung.", "e": "It's about your application.", "t": "2 · Akkusativ prepositions", "s": "Präpositionen"}, {"d": "Ich komme aus Mumbai.", "e": "I come from Mumbai.", "t": "3 · Dativ prepositions", "s": "Präpositionen"}, {"d": "Ich arbeite bei einer Softwarefirma.", "e": "I work for a software company.", "t": "3 · Dativ prepositions", "s": "Präpositionen"}, {"d": "Beim Kochen höre ich Musik.", "e": "I listen to music while cooking.", "t": "3 · Dativ prepositions", "s": "Präpositionen"}, {"d": "Ich fahre mit dem Fahrrad zur Uni.", "e": "I cycle to the university.", "t": "3 · Dativ prepositions", "s": "Präpositionen"}, {"d": "Nach dem Essen gehen wir spazieren.", "e": "After the meal we go for a walk.", "t": "3 · Dativ prepositions", "s": "Präpositionen"}, {"d": "Ich wohne seit drei Jahren in Deutschland.", "e": "I've lived in Germany for three years.", "t": "3 · Dativ prepositions", "s": "Präpositionen"}, {"d": "Das ist ein Geschenk von meiner Oma.", "e": "That's a present from my grandma.", "t": "3 · Dativ prepositions", "s": "Präpositionen"}, {"d": "Ich gehe zu Fuß.", "e": "I'm walking.", "t": "3 · Dativ prepositions", "s": "Präpositionen"}, {"d": "Ab nächster Woche habe ich Urlaub.", "e": "From next week I'm on holiday.", "t": "3 · Dativ prepositions", "s": "Präpositionen"}, {"d": "Die Apotheke ist gegenüber der Kirche.", "e": "The pharmacy is opposite the church.", "t": "3 · Dativ prepositions", "s": "Präpositionen"}, {"d": "Ich stelle die Milch in den Kühlschrank.", "e": "I put the milk in the fridge.", "t": "4 · Two-way prepositions: Wo? or Wohin?", "s": "Präpositionen"}, {"d": "Die Milch steht im Kühlschrank.", "e": "The milk is in the fridge.", "t": "4 · Two-way prepositions: Wo? or Wohin?", "s": "Präpositionen"}, {"d": "Leg den Schlüssel bitte auf den Schrank.", "e": "Please put the key on the cupboard.", "t": "4 · Two-way prepositions: Wo? or Wohin?", "s": "Präpositionen"}, {"d": "Mein Schlüssel liegt auf dem Schrank.", "e": "My key is on the cupboard.", "t": "4 · Two-way prepositions: Wo? or Wohin?", "s": "Präpositionen"}, {"d": "Wir fahren an den See.", "e": "We're going to the lake.", "t": "4 · Two-way prepositions: Wo? or Wohin?", "s": "Präpositionen"}, {"d": "Wir sind am See.", "e": "We're at the lake.", "t": "4 · Two-way prepositions: Wo? or Wohin?", "s": "Präpositionen"}, {"d": "Er setzt sich neben mich.", "e": "He sits down next to me.", "t": "4 · Two-way prepositions: Wo? or Wohin?", "s": "Präpositionen"}, {"d": "Er sitzt neben mir.", "e": "He is sitting next to me.", "t": "4 · Two-way prepositions: Wo? or Wohin?", "s": "Präpositionen"}, {"d": "Ich hänge den Mantel an den Haken.", "e": "I hang the coat on the hook.", "t": "4 · Two-way prepositions: Wo? or Wohin?", "s": "Präpositionen"}, {"d": "Der Mantel hängt am Haken.", "e": "The coat is hanging on the hook.", "t": "4 · Two-way prepositions: Wo? or Wohin?", "s": "Präpositionen"}, {"d": "Am Wochenende fahre ich nach Leipzig.", "e": "At the weekend I'm going to Leipzig.", "t": "5 · Going somewhere: nach, zu, in, an, auf, bei", "s": "Präpositionen"}, {"d": "Meine Eltern fliegen in die USA.", "e": "My parents are flying to the USA.", "t": "5 · Going somewhere: nach, zu, in, an, auf, bei", "s": "Präpositionen"}, {"d": "Ich gehe zum Bürgeramt.", "e": "I'm going to the citizens' office.", "t": "5 · Going somewhere: nach, zu, in, an, auf, bei", "s": "Präpositionen"}, {"d": "Ich war heute beim Bürgeramt.", "e": "I was at the citizens' office today.", "t": "5 · Going somewhere: nach, zu, in, an, auf, bei", "s": "Präpositionen"}, {"d": "Wir gehen auf eine Party.", "e": "We're going to a party.", "t": "5 · Going somewhere: nach, zu, in, an, auf, bei", "s": "Präpositionen"}, {"d": "Im Sommer fahren wir ans Meer.", "e": "In summer we go to the seaside.", "t": "5 · Going somewhere: nach, zu, in, an, auf, bei", "s": "Präpositionen"}, {"d": "Gehen Sie hier nach rechts.", "e": "Turn right here.", "t": "5 · Going somewhere: nach, zu, in, an, auf, bei", "s": "Präpositionen"}, {"d": "Wegen des Streiks fährt heute keine Bahn.", "e": "Because of the strike there are no trains today.", "t": "7 · Genitiv prepositions (B1)", "s": "Präpositionen"}, {"d": "Trotz des Regens sind wir gewandert.", "e": "Despite the rain we went hiking.", "t": "7 · Genitiv prepositions (B1)", "s": "Präpositionen"}, {"d": "Während der Prüfung darf man nicht sprechen.", "e": "You're not allowed to talk during the exam.", "t": "7 · Genitiv prepositions (B1)", "s": "Präpositionen"}, {"d": "Statt eines Autos habe ich ein Fahrrad gekauft.", "e": "Instead of a car I bought a bike.", "t": "7 · Genitiv prepositions (B1)", "s": "Präpositionen"}, {"d": "Sie müssen innerhalb eines Monats antworten.", "e": "You must reply within a month.", "t": "7 · Genitiv prepositions (B1)", "s": "Präpositionen"}, {"d": "der neue Laptop", "e": "the new laptop (der shows: masculine Nom)", "t": "1 · When does an adjective need an ending?", "s": "Adjektive"}, {"d": "ein neuer Laptop", "e": "a new laptop (ein shows nothing → adjective -er)", "t": "1 · When does an adjective need an ending?", "s": "Adjektive"}, {"d": "das kleine Zimmer", "e": "the small room", "t": "1 · When does an adjective need an ending?", "s": "Adjektive"}, {"d": "ein kleines Zimmer", "e": "a small room (ein shows nothing → -es)", "t": "1 · When does an adjective need an ending?", "s": "Adjektive"}, {"d": "dem alten Mann", "e": "the old man (Dat)", "t": "1 · When does an adjective need an ending?", "s": "Adjektive"}, {"d": "mit kaltem Wasser", "e": "with cold water (no article → -em)", "t": "1 · When does an adjective need an ending?", "s": "Adjektive"}, {"d": "Der neue Kollege ist nett.", "e": "The new colleague is nice.", "t": "3 · Type 1: after der, die, das (and dieser, jeder, welcher, alle)", "s": "Adjektive"}, {"d": "Ich nehme den roten Pullover.", "e": "I'll take the red jumper.", "t": "3 · Type 1: after der, die, das (and dieser, jeder, welcher, alle)", "s": "Adjektive"}, {"d": "Die kleine Wohnung ist teuer.", "e": "The small flat is expensive.", "t": "3 · Type 1: after der, die, das (and dieser, jeder, welcher, alle)", "s": "Adjektive"}, {"d": "Mit dem neuen Handy mache ich gute Fotos.", "e": "I take good photos with the new phone.", "t": "3 · Type 1: after der, die, das (and dieser, jeder, welcher, alle)", "s": "Adjektive"}, {"d": "Wir sprechen mit der freundlichen Nachbarin.", "e": "We're talking to the friendly neighbour.", "t": "3 · Type 1: after der, die, das (and dieser, jeder, welcher, alle)", "s": "Adjektive"}, {"d": "Ich mag dieses alte Café.", "e": "I like this old café.", "t": "3 · Type 1: after der, die, das (and dieser, jeder, welcher, alle)", "s": "Adjektive"}, {"d": "Jeder neue Student bekommt eine Karte.", "e": "Every new student gets a card.", "t": "3 · Type 1: after der, die, das (and dieser, jeder, welcher, alle)", "s": "Adjektive"}, {"d": "Alle internationalen Studenten sind eingeladen.", "e": "All international students are invited.", "t": "3 · Type 1: after der, die, das (and dieser, jeder, welcher, alle)", "s": "Adjektive"}, {"d": "Ein guter Freund hilft dir.", "e": "A good friend helps you.", "t": "4 · Type 2: after ein, kein, mein, dein, sein, ihr, unser …", "s": "Adjektive"}, {"d": "Ich habe einen neuen Job.", "e": "I have a new job.", "t": "4 · Type 2: after ein, kein, mein, dein, sein, ihr, unser …", "s": "Adjektive"}, {"d": "Das ist ein schönes Zimmer.", "e": "That's a nice room.", "t": "4 · Type 2: after ein, kein, mein, dein, sein, ihr, unser …", "s": "Adjektive"}, {"d": "Ich suche eine günstige Wohnung.", "e": "I'm looking for a cheap flat.", "t": "4 · Type 2: after ein, kein, mein, dein, sein, ihr, unser …", "s": "Adjektive"}, {"d": "Er wohnt in einem kleinen Dorf.", "e": "He lives in a small village.", "t": "4 · Type 2: after ein, kein, mein, dein, sein, ihr, unser …", "s": "Adjektive"}, {"d": "Mein bester Freund wohnt in Pune.", "e": "My best friend lives in Pune.", "t": "4 · Type 2: after ein, kein, mein, dein, sein, ihr, unser …", "s": "Adjektive"}, {"d": "Ich habe kein großes Auto.", "e": "I don't have a big car.", "t": "4 · Type 2: after ein, kein, mein, dein, sein, ihr, unser …", "s": "Adjektive"}, {"d": "Unsere neuen Nachbarn sind laut.", "e": "Our new neighbours are loud.", "t": "4 · Type 2: after ein, kein, mein, dein, sein, ihr, unser …", "s": "Adjektive"}, {"d": "Ich trinke gern grünen Tee.", "e": "I like drinking green tea.", "t": "5 · Type 3: no article (and after numbers, viele, einige, wenige, mehrere)", "s": "Adjektive"}, {"d": "Kalte Milch schmeckt mir nicht.", "e": "I don't like cold milk.", "t": "5 · Type 3: no article (and after numbers, viele, einige, wenige, mehrere)", "s": "Adjektive"}, {"d": "Frisches Obst ist gesund.", "e": "Fresh fruit is healthy.", "t": "5 · Type 3: no article (and after numbers, viele, einige, wenige, mehrere)", "s": "Adjektive"}, {"d": "Mit freundlichen Grüßen", "e": "Kind regards (letter ending)", "t": "5 · Type 3: no article (and after numbers, viele, einige, wenige, mehrere)", "s": "Adjektive"}, {"d": "Liebe Anna, lieber Tom, liebes Team", "e": "Dear Anna, dear Tom, dear team", "t": "5 · Type 3: no article (and after numbers, viele, einige, wenige, mehrere)", "s": "Adjektive"}, {"d": "Ich habe zwei neue Kollegen.", "e": "I have two new colleagues.", "t": "5 · Type 3: no article (and after numbers, viele, einige, wenige, mehrere)", "s": "Adjektive"}, {"d": "Viele internationale Studenten wohnen hier.", "e": "Many international students live here.", "t": "5 · Type 3: no article (and after numbers, viele, einige, wenige, mehrere)", "s": "Adjektive"}, {"d": "Ich esse Reis mit scharfem Curry.", "e": "I eat rice with spicy curry.", "t": "5 · Type 3: no article (and after numbers, viele, einige, wenige, mehrere)", "s": "Adjektive"}, {"d": "Er hat ein kleines, ruhiges Zimmer.", "e": "He has a small, quiet room.", "t": "6 · Special cases", "s": "Adjektive"}, {"d": "Gibt es etwas Neues?", "e": "Is there anything new?", "t": "6 · Special cases", "s": "Adjektive"}, {"d": "Mein Nachbar ist ein Deutscher.", "e": "My neighbour is a German (man).", "t": "6 · Special cases", "s": "Adjektive"}, {"d": "Am ersten Tag war ich nervös.", "e": "On the first day I was nervous.", "t": "6 · Special cases", "s": "Adjektive"}, {"d": "Ich suche eine größere Wohnung.", "e": "I'm looking for a bigger flat.", "t": "6 · Special cases", "s": "Adjektive"}, {"d": "Das ist ein teures Hotel.", "e": "That's an expensive hotel.", "t": "6 · Special cases", "s": "Adjektive"}, {"d": "Ich arbeite jeden Tag.", "e": "I work every day. (Präsens)", "t": "1 · All tenses on one page", "s": "Verben"}, {"d": "Morgen fahre ich nach Leipzig.", "e": "Tomorrow I'm going to Leipzig. (Präsens = future)", "t": "1 · All tenses on one page", "s": "Verben"}, {"d": "Ich habe gestern Pizza gegessen.", "e": "I ate pizza yesterday. (Perfekt)", "t": "1 · All tenses on one page", "s": "Verben"}, {"d": "Gestern war ich krank.", "e": "Yesterday I was ill. (Präteritum)", "t": "1 · All tenses on one page", "s": "Verben"}, {"d": "Nachdem ich gegessen hatte, ging ich spazieren.", "e": "After I had eaten, I went for a walk. (Plusquamperfekt)", "t": "1 · All tenses on one page", "s": "Verben"}, {"d": "Ich werde dich morgen anrufen.", "e": "I'll call you tomorrow. (Futur I)", "t": "1 · All tenses on one page", "s": "Verben"}, {"d": "Ich würde gern mehr reisen.", "e": "I'd like to travel more. (Konjunktiv II)", "t": "1 · All tenses on one page", "s": "Verben"}, {"d": "Wenn ich das gewusst hätte, wäre ich gekommen.", "e": "If I had known, I would have come. (Konj. II past)", "t": "1 · All tenses on one page", "s": "Verben"}, {"d": "Das Haus wird renoviert.", "e": "The house is being renovated. (Passiv)", "t": "1 · All tenses on one page", "s": "Verben"}, {"d": "Die Brücke wurde 1990 gebaut.", "e": "The bridge was built in 1990. (Passiv Präteritum)", "t": "1 · All tenses on one page", "s": "Verben"}, {"d": "Das Kleid steht dir gut.", "e": "The dress suits you.", "t": "9 · Verbs with Dativ, and verbs with Dativ + Akkusativ", "s": "Verben"}, {"d": "Was ist dir passiert?", "e": "What happened to you?", "t": "9 · Verbs with Dativ, and verbs with Dativ + Akkusativ", "s": "Verben"}, {"d": "Es tut mir leid.", "e": "I'm sorry.", "t": "9 · Verbs with Dativ, and verbs with Dativ + Akkusativ", "s": "Verben"}, {"d": "Ich stimme dir zu.", "e": "I agree with you.", "t": "9 · Verbs with Dativ, and verbs with Dativ + Akkusativ", "s": "Verben"}, {"d": "Der Arzt rät mir, mehr zu schlafen.", "e": "The doctor advises me to sleep more.", "t": "9 · Verbs with Dativ, and verbs with Dativ + Akkusativ", "s": "Verben"}, {"d": "Kannst du mir dein Auto leihen?", "e": "Can you lend me your car?", "t": "9 · Verbs with Dativ, and verbs with Dativ + Akkusativ", "s": "Verben"}, {"d": "Ich wünsche dir viel Erfolg!", "e": "I wish you lots of success!", "t": "9 · Verbs with Dativ, and verbs with Dativ + Akkusativ", "s": "Verben"}, {"d": "Er hat mir versprochen, pünktlich zu sein.", "e": "He promised me to be on time.", "t": "9 · Verbs with Dativ, and verbs with Dativ + Akkusativ", "s": "Verben"}];
+const VEX={"People & Family": [["Meine Eltern wohnen in Pune, mein Bruder in Bangalore.", "My parents live in Pune, my brother in Bangalore."], ["Hast du Geschwister? – Ja, eine Schwester.", "Do you have siblings? – Yes, a sister."], ["Unser Nachbar ist sehr hilfsbereit.", "Our neighbour is very helpful."], ["Am Wochenende besuche ich meine Tante.", "At the weekend I visit my aunt."], ["Die Hochzeit meiner Cousine ist im Dezember.", "My cousin's wedding is in December."]], "Body": [["Mir tut der Rücken weh.", "My back hurts."], ["Ich habe mir die Hand verletzt.", "I've hurt my hand."], ["Er hat blaue Augen und kurze Haare.", "He has blue eyes and short hair."], ["Putz dir die Zähne!", "Brush your teeth!"], ["Mein Knie tut beim Laufen weh.", "My knee hurts when I run."]], "Health": [["Ich habe seit gestern Fieber und Husten.", "I've had a fever and a cough since yesterday."], ["Die Apotheke hat bis 20 Uhr geöffnet.", "The pharmacy is open until 8 pm."], ["Der Arzt hat mir ein Rezept gegeben.", "The doctor gave me a prescription."], ["Ich brauche eine Krankschreibung für die Arbeit.", "I need a sick note for work."], ["Im Notfall rufen Sie 112 an.", "In an emergency call 112."]], "Home & Rooms": [["Die Wohnung hat zwei Zimmer, eine Küche und ein Bad.", "The flat has two rooms, a kitchen and a bathroom."], ["Ich wohne im dritten Stock, aber es gibt keinen Aufzug.", "I live on the third floor, but there's no lift."], ["Die Miete beträgt 400 Euro plus Nebenkosten.", "The rent is 400 euros plus utilities."], ["Wer bringt heute den Müll raus?", "Who is taking the rubbish out today?"], ["Ich habe meinen Schlüssel vergessen!", "I've forgotten my key!"]], "Furniture & Household": [["Das Bett steht neben dem Fenster.", "The bed is next to the window."], ["Stell die Lampe bitte auf den Schreibtisch.", "Please put the lamp on the desk."], ["Die Waschmaschine ist im Keller.", "The washing machine is in the basement."], ["Ich brauche ein neues Regal für meine Bücher.", "I need a new shelf for my books."], ["Wo ist die Steckdose? Mein Handy ist leer.", "Where is the socket? My phone is dead."]], "Kitchen": [["Die Milch ist im Kühlschrank.", "The milk is in the fridge."], ["Kannst du bitte die Spülmaschine ausräumen?", "Can you please empty the dishwasher?"], ["Ich brauche einen großen Topf für den Reis.", "I need a big pot for the rice."], ["Die Gläser stehen im Schrank über der Spüle.", "The glasses are in the cupboard above the sink."], ["Wer hat meine Pfanne benutzt?", "Who used my pan?"]], "Food": [["Zum Frühstück esse ich Brötchen mit Käse.", "For breakfast I eat rolls with cheese."], ["Ich esse kein Schweinefleisch.", "I don't eat pork."], ["Die Suppe braucht noch etwas Salz.", "The soup needs a little more salt."], ["Was gibt es heute zum Mittagessen?", "What's for lunch today?"], ["Ich habe großen Hunger!", "I'm very hungry!"]], "Fruit & Vegetables": [["Ein Kilo Kartoffeln, bitte.", "A kilo of potatoes, please."], ["Ich schneide die Zwiebeln und den Knoblauch.", "I chop the onions and the garlic."], ["Obst und Gemüse sind auf dem Markt frischer.", "Fruit and vegetables are fresher at the market."], ["Für das Dal brauche ich rote Linsen.", "For the dal I need red lentils."], ["Indische Mangos sind die besten!", "Indian mangoes are the best!"]], "Drinks": [["Ich trinke morgens immer einen Tee mit Milch.", "In the morning I always drink tea with milk."], ["Möchtest du etwas trinken? – Ein Wasser, bitte.", "Would you like something to drink? – A water, please."], ["Ich habe Durst.", "I'm thirsty."], ["Auf die Flasche gibt es 25 Cent Pfand.", "There is a 25-cent deposit on the bottle."], ["Ein Glas Apfelsaft, bitte.", "A glass of apple juice, please."]], "Clothes": [["Im Winter brauchst du eine warme Jacke.", "In winter you need a warm jacket."], ["Welche Größe haben Sie? – M.", "What size are you? – M."], ["Ich ziehe meine Schuhe aus.", "I take my shoes off."], ["Die Hose ist zu lang.", "The trousers are too long."], ["Vergiss deinen Regenschirm nicht!", "Don't forget your umbrella!"]], "City & Places": [["Die Post ist an der Ecke neben der Bank.", "The post office is on the corner next to the bank."], ["Gehen Sie an der Ampel links.", "Turn left at the traffic lights."], ["Wir treffen uns vor dem Rathaus.", "We'll meet in front of the town hall."], ["In der Innenstadt gibt es viele Geschäfte.", "There are many shops in the city centre."], ["Wie ist Ihre Adresse?", "What is your address?"]], "Transport & Travel": [["Der Zug hat zehn Minuten Verspätung.", "The train is ten minutes late."], ["An welcher Haltestelle muss ich aussteigen?", "At which stop do I have to get off?"], ["Ich fahre mit dem Fahrrad zur Uni.", "I cycle to university."], ["Hast du schon eine Fahrkarte gekauft?", "Have you already bought a ticket?"], ["Im Urlaub fliege ich nach Indien.", "For the holidays I'm flying to India."]], "Shopping & Money": [["Kann ich mit Karte zahlen?", "Can I pay by card?"], ["Ich habe kein Bargeld dabei.", "I don't have any cash on me."], ["Heute gibt es 20 % Rabatt auf alle Schuhe.", "Today there is 20% off all shoes."], ["Ich möchte Geld auf mein Konto überweisen.", "I want to transfer money to my account."], ["Brauchen Sie eine Quittung?", "Do you need a receipt?"]], "School & University": [["Die Vorlesung beginnt um 9:15 Uhr im Hörsaal.", "The lecture starts at 9:15 in the lecture hall."], ["Ich habe morgen eine Klausur in Mathe.", "I have an exam in maths tomorrow."], ["Wir lernen zusammen in der Bibliothek.", "We study together in the library."], ["Welche Note hast du bekommen?", "What grade did you get?"], ["In welchem Semester bist du?", "Which semester are you in?"]], "Work & Jobs": [["Ich habe eine Bewerbung für einen Nebenjob geschrieben.", "I've written an application for a part-time job."], ["Mein Chef ist diese Woche im Urlaub.", "My boss is on holiday this week."], ["Wie hoch ist das Gehalt?", "How high is the salary?"], ["Nach der Schicht habe ich Feierabend.", "After the shift I'm off work."], ["Das Vorstellungsgespräch ist am Montag.", "The job interview is on Monday."]], "Office & Technology": [["Mein Laptop ist kaputt.", "My laptop is broken."], ["Wie ist das WLAN-Passwort?", "What's the Wi-Fi password?"], ["Ich schicke dir die Datei per E-Mail.", "I'll send you the file by email."], ["Der Akku ist fast leer.", "The battery is almost empty."], ["Ich trage den Termin in meinen Kalender ein.", "I'll put the appointment in my calendar."]], "Time": [["Am Wochenende schlafe ich lange.", "At the weekend I sleep in."], ["Wir treffen uns am Montagnachmittag.", "We'll meet on Monday afternoon."], ["Im Winter wird es früh dunkel.", "In winter it gets dark early."], ["Ich lerne seit einem Jahr Deutsch.", "I've been learning German for a year."], ["Wann hast du Geburtstag? – Im März.", "When is your birthday? – In March."]], "Weather & Nature": [["Heute scheint die Sonne, aber es ist kalt.", "Today the sun is shining, but it's cold."], ["Morgen soll es regnen.", "It is supposed to rain tomorrow."], ["Es sind minus fünf Grad.", "It's minus five degrees."], ["Am Sonntag wandern wir im Wald.", "On Sunday we're going hiking in the forest."], ["Wir müssen die Umwelt schützen.", "We must protect the environment."]], "Animals": [["Hast du ein Haustier? – Ja, eine Katze.", "Do you have a pet? – Yes, a cat."], ["Der Hund bellt die ganze Nacht.", "The dog barks all night."], ["In Indien gibt es Elefanten und Affen.", "In India there are elephants and monkeys."], ["Ich habe Angst vor Spinnen.", "I'm afraid of spiders."], ["Die Kühe stehen auf der Wiese.", "The cows are standing in the meadow."]], "Free Time & Hobbies": [["In meiner Freizeit spiele ich Cricket.", "In my free time I play cricket."], ["Ich gehe dreimal pro Woche ins Fitnessstudio.", "I go to the gym three times a week."], ["Hast du Lust auf einen Spaziergang?", "Do you feel like going for a walk?"], ["Danke für die Einladung zu deiner Party!", "Thanks for the invitation to your party!"], ["Ich bin Mitglied in einem Laufverein.", "I'm a member of a running club."]], "Feelings & Character": [["Ich mache mir Sorgen um die Prüfung.", "I'm worried about the exam."], ["Hab keine Angst vor Fehlern!", "Don't be afraid of mistakes!"], ["Sie hat heute gute Laune.", "She's in a good mood today."], ["Deutsch lernen braucht Geduld.", "Learning German takes patience."], ["Viel Glück und viel Spaß!", "Good luck and have fun!"]], "Offices & Documents": [["Ich muss das Formular ausfüllen und unterschreiben.", "I have to fill in and sign the form."], ["Mein Aufenthaltstitel läuft im März ab.", "My residence permit expires in March."], ["Die Frist für den Antrag ist der 31. Januar.", "The deadline for the application is 31 January."], ["Ziehen Sie bitte eine Wartenummer.", "Please take a waiting number."], ["Ich brauche eine Bescheinigung von der Uni.", "I need a certificate from the university."]], "Communication & Media": [["Meiner Meinung nach ist das eine gute Idee.", "In my opinion that is a good idea."], ["Können Sie mir ein Beispiel geben?", "Can you give me an example?"], ["Was ist die Bedeutung von diesem Wort?", "What is the meaning of this word?"], ["Ich habe einen interessanten Artikel gelesen.", "I read an interesting article."], ["Danke für deinen Anruf!", "Thanks for your call!"]], "Everyday Abstract Words": [["Das ist kein Problem, wir finden eine Lösung.", "That's no problem, we'll find a solution."], ["Aus welchem Grund bist du nach Deutschland gekommen?", "For what reason did you come to Germany?"], ["Ein Vorteil von Chemnitz sind die niedrigen Mieten.", "One advantage of Chemnitz is the low rents."], ["Fehler sind ein normaler Teil vom Lernen.", "Mistakes are a normal part of learning."], ["Ich habe eine Entscheidung getroffen.", "I've made a decision."]]};
+const TOPIC_DE={"People & Family": "Menschen & Familie", "Body": "Körper", "Health": "Gesundheit", "Home & Rooms": "Wohnen", "Furniture & Household": "Möbel & Haushalt", "Kitchen": "Küche", "Food": "Essen", "Fruit & Vegetables": "Obst & Gemüse", "Drinks": "Getränke", "Clothes": "Kleidung", "City & Places": "Stadt & Orte", "Transport & Travel": "Verkehr & Reisen", "Shopping & Money": "Einkaufen & Geld", "School & University": "Schule & Uni", "Work & Jobs": "Arbeit & Beruf", "Office & Technology": "Büro & Technik", "Time": "Zeit", "Weather & Nature": "Wetter & Natur", "Animals": "Tiere", "Free Time & Hobbies": "Freizeit & Hobbys", "Feelings & Character": "Gefühle & Charakter", "Offices & Documents": "Ämter & Dokumente", "Communication & Media": "Kommunikation & Medien", "Everyday Abstract Words": "Wichtige allgemeine Wörter"};
+const WS=["Morgen gehe ich ins Kino.", "Um 12 Uhr essen wir in der Mensa.", "Leider habe ich heute keine Zeit.", "Kaffee trinke ich nicht gern.", "Am Wochenende arbeitet mein Bruder in einem Restaurant.", "In Deutschland ist das Wetter oft kalt.", "Ich lerne jeden Tag Deutsch.", "Meine Schwester wohnt seit 2023 in Leipzig.", "Heute habe ich einen Termin.", "Am Montag haben wir einen Test.", "Hast du heute Abend Zeit?", "Kommen Sie aus Indien?", "Wie viel kostet das?", "Mit wem gehst du ins Kino?", "Doch, ich habe Hunger.", "Nein, ich komme nicht mit.", "Ich habe kein Fahrrad.", "Wir haben heute keinen Unterricht.", "Er kommt morgen nicht.", "Die Wohnung ist nicht teuer.", "Ich kann heute nicht kommen.", "Sie wohnt nicht in Berlin.", "Ich kenne den Mann nicht.", "Ich rufe dich heute nicht an.", "Ich brauche keine Hilfe.", "Ich habe das Buch nicht gelesen.", "Ich kann gut kochen.", "Wir müssen heute die Miete bezahlen.", "Du darfst hier nicht rauchen.", "Ich möchte einen Termin machen.", "Morgen will ich früh aufstehen.", "Können Sie mir helfen?", "Was möchtest du trinken?", "Der Arzt sagt, ich soll mehr schlafen.", "Du musst nicht kommen.", "Du darfst hier nicht parken.", "Ich stehe jeden Tag um 6 Uhr auf.", "Der Zug kommt um 10 Uhr an.", "Wir kaufen am Samstag ein.", "Ich rufe dich morgen an.", "Wann fängt der Film an?", "Er sieht jeden Abend fern.", "Ich muss das Formular ausfüllen.", "Ich verstehe die Frage nicht.", "Mach die Tür zu!", "Sprechen Sie bitte langsamer!", "Gib mir das Salz!", "Gehen wir ins Kino!", "Ruf mich heute Abend an!", "Ich fahre am Samstag nach Leipzig.", "Ich schenke es ihm.", "Sie zeigt sie ihr.", "Er gibt es ihnen.", "Ich gebe meinem Freund das Buch.", "Er erklärt ihr die Aufgabe.", "Ich habe Reis gekocht.", "Wir sind nach Hamburg gefahren.", "Er ist um 6 Uhr aufgestanden.", "Ich habe die Frage nicht verstanden.", "Sie ist zu Hause geblieben.", "Was hast du am Wochenende gemacht?", "Ich habe meine Mutter angerufen.", "Wir haben in Indien studiert.", "Er hat einen Kaffee getrunken.", "Ich habe im Supermarkt eingekauft.", "Der Bus ist zu spät gekommen.", "Ich habe eine E-Mail geschrieben.", "Wir hatten keine Zeit.", "Ich musste lange warten.", "Er konnte nicht kommen.", "Es gab keinen Platz.", "Gestern war ich sehr müde. Ich hatte viele Termine.", "Ich fahre morgen mit dem Zug nach München.", "Wir haben gestern zusammen in der Bibliothek gelernt.", "Er kommt heute wegen des Streiks zu spät.", "Sie geht jeden Tag zu Fuß zur Arbeit.", "Ich habe den Film gestern nicht gesehen.", "Wir fahren am Wochenende nicht nach Berlin.", "Ich war gestern nicht in der Uni.", "Ich habe Hunger, deshalb esse ich jetzt.", "Es ist kalt, trotzdem gehe ich schwimmen.", "Ich komme nicht, denn ich bin krank.", "Er spricht nicht Französisch, sondern Spanisch.", "Ich bin müde, aber ich muss noch lernen.", "Wir müssen uns beeilen, sonst verpassen wir den Zug.", "Zuerst frühstücke ich, dann fahre ich zur Uni.", "Die Wohnung ist groß. Außerdem ist sie billig.", "Ich gehe zum Arzt, weil ich Kopfschmerzen habe.", "Ich hoffe, dass du morgen Zeit hast.", "Wenn es regnet, nehme ich den Bus.", "Ich weiß nicht, ob er heute kommt.", "Ich bin müde, weil ich schlecht geschlafen habe.", "Ich lerne viel, weil ich die Prüfung bestehen will.", "Er sagt, dass er später ankommt.", "Wenn ich Zeit habe, helfe ich dir.", "Können Sie mir sagen, wo der Bahnhof ist?", "Wissen Sie, wann der Kurs beginnt?", "Ich möchte wissen, ob das Büro heute offen ist.", "Morgen treffen wir uns im Café.", "Auf wen wartest du?", "Mit wem sprichst du?", "Ich freue mich darauf.", "Könnten Sie mir bitte das Salz geben?", "Ich hätte gern einen Kaffee.", "Wäre es möglich, morgen zu kommen?", "Bevor ich zur Uni gehe, frühstücke ich.", "Während ich koche, höre ich Musik.", "Nachdem er die Prüfung bestanden hatte, feierte er.", "Seit ich in Deutschland wohne, fahre ich viel Fahrrad.", "Warte hier, bis ich zurückkomme!", "Sobald ich die Ergebnisse habe, rufe ich dich an.", "Ich lerne Deutsch, um in Deutschland zu arbeiten.", "Ich spare Geld, um ein Auto zu kaufen.", "Ich spreche langsam, damit du mich verstehst.", "Ich stehe früh auf, um den Bus nicht zu verpassen.", "Die Lehrerin erklärt es noch einmal, damit die Studenten es verstehen.", "Ich gehe zum Bürgeramt, um mich anzumelden.", "Wir gehen schwimmen, obwohl es kalt ist.", "Es ist kalt, trotzdem gehen wir schwimmen.", "Obwohl er viel gelernt hat, hat er die Prüfung nicht bestanden.", "Wegen des Regens bleibe ich zu Hause.", "Es war so laut, dass ich nicht schlafen konnte.", "Ich hatte keine Zeit, sodass ich nicht kommen konnte.", "Er ist gegangen, ohne Tschüss zu sagen.", "Statt zu lernen, sieht er fern.", "Falls du Hilfe brauchst, ruf mich an!", "Ich habe vor, einen Deutschkurs zu machen.", "Es ist schwer, eine Wohnung in München zu finden.", "Vergiss nicht, Milch einzukaufen!", "Ich habe keine Lust, heute zu kochen.", "Er hat aufgehört zu rauchen.", "Ich versuche, jeden Tag Deutsch zu sprechen.", "Sie brauchen nicht zu warten.", "Ich habe einen Freund, der in Berlin wohnt.", "Das ist die Kollegin, der ich eine E-Mail geschrieben habe.", "Der Laptop, den ich gekauft habe, war teuer.", "Das ist das Thema, über das wir gesprochen haben.", "In Deutschland wird viel Kaffee getrunken.", "Der Patient wird vom Arzt untersucht.", "Die Straße wird repariert.", "Die Brücke wurde 1990 gebaut.", "Das Auto wurde von der Polizei gefunden.", "Die Miete muss pünktlich bezahlt werden.", "Das Problem kann gelöst werden.", "Das Paket ist geliefert worden.", "Hier wird nicht geraucht.", "Wenn ich ein Auto hätte, würde ich nach Italien fahren.", "Wenn ich nicht müde wäre, könnte ich mitkommen.", "Wenn ich Zeit hätte, würde ich mehr lernen.", "Ich hätte gern ein großes Zimmer.", "Du solltest früher ins Bett gehen.", "An deiner Stelle würde ich zum Arzt gehen.", "Wenn ich es gewusst hätte, wäre ich gekommen.", "Ich werde dir morgen helfen.", "Es wird morgen regnen.", "Ich lasse mein Fahrrad reparieren.", "Ich bin nach Deutschland gekommen, weil ich Informatik studieren wollte.", "Ich habe eine Wohnung gefunden, die nicht weit von der Uni ist.", "Als ich meinen ersten Job bekommen habe, habe ich mich sehr gefreut.", "Ich glaube, dass das Formular bis Freitag abgegeben werden muss.", "Um besser zu sprechen, suche ich einen Tandempartner.", "Morgen gehe ich zum Arzt.", "Ich lerne Deutsch, weil ich in Deutschland studieren will.", "Ich habe keine Zeit.", "Wenn ich Zeit habe, komme ich.", "Ich habe gestern viel gearbeitet.", "Er ist um 7 Uhr aufgestanden.", "Wenn ich nach Hause komme, koche ich immer.", "Das ist der Mann, der mir geholfen hat.", "Berlin ist größer als Chemnitz.", "Ich muss arbeiten, deshalb habe ich keine Zeit.", "Ich wohne seit 2 Jahren in Deutschland.", "Ich gebe es ihm.", "Ich freue mich über das Geschenk, das du mir gestern gegeben hast."];
+</script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1900); };
+const KEY = 'satz-trainer-v1';
+let S; try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
+S = Object.assign({ res: {}, miss: {}, pics: {}, notes: {}, lv: 'all', rate: 0.9, days: {} }, S || {});
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const today = () => new Date().toISOString().slice(0, 10);
+const de = s => `<span lang="de">${s}</span>`;
+const sayBtn = t => `<button class="say" data-say="${esc(t)}" aria-label="Anhören">🔊</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); e.stopPropagation(); TTS.speak(b.dataset.say, { rate: S.rate }); } }, true);
+
+/* ---------- build the item sets ---------- */
+const SETS = [];
+TR.forEach(t => SETS.push({ id: t.id, lv: t.lv, t: t.t, en: t.en, tip: t.tip, src: 'neu', items: t.items.map((x, i) => ({ id: t.id + ':' + i, en: x[0], de: x[1], alt: x[2] ? x[2].split('|') : [], hint: x[3] || '' })) }));
+const BOOKLV = { A1: 'A1', A2: 'A2', 'Präpositionen': 'A2', 'Adjektive': 'A2', 'Verben': 'B1' };
+const BOOKNAME = { A1: 'A1 Grammar Handbook', A2: 'A2 Grammar Handbook', 'Präpositionen': 'Prepositions Handbook', 'Adjektive': 'Adjective Endings Handbook', 'Verben': 'German Verbs Handbook' };
+const groups = {};
+BOOK.forEach(x => { const k = x.s + '|' + x.t; (groups[k] = groups[k] || []).push(x); });
+Object.entries(groups).forEach(([k, xs], gi) => { const [s, t] = k.split('|'); if (xs.length < 4) return; SETS.push({ id: 'b' + gi, lv: BOOKLV[s] || 'A2', t: t.replace(/^\d+ · /, ''), en: BOOKNAME[s] || s, tip: '', src: 'buch', items: xs.map((x, i) => ({ id: 'b' + gi + ':' + i, en: x.e, de: x.d, alt: [], hint: '' })) }); });
+Object.entries(VEX).forEach(([t, xs], gi) => SETS.push({ id: 'v' + gi, lv: 'A2', t: TOPIC_DE[t] || t, en: 'Vocabulary Masterbook · ' + t, tip: '', src: 'wort', items: xs.map(([d, e], i) => ({ id: 'v' + gi + ':' + i, en: e, de: d, alt: [], hint: '' })) }));
+const ALLITEMS = SETS.flatMap(s => s.items.map(it => Object.assign(it, { set: s })));
+{ const byEn = {}; ALLITEMS.forEach(it => { const k = it.en.trim().toLowerCase(); (byEn[k] = byEn[k] || []).push(it); });
+  Object.values(byEn).forEach(g => { if (g.length < 2) return; const all = [...new Set(g.flatMap(it => [it.de, ...it.alt]))]; g.forEach(it => { it.alt = all.filter(x => x !== it.de); }); }); }
+const byItem = id => ALLITEMS.find(x => x.id === id);
+const SRC = { neu: '✍️ Grammatik-Training', buch: '📘 Aus deinen Grammatik-Büchern', wort: '📚 Sätze zu Wortschatz-Themen' };
+const inLv = x => S.lv === 'all' || x.lv === S.lv;
+
+/* ---------- sentence checker ---------- */
+const norm = s => String(s).toLowerCase().replace(/[„“”"‚‘’'«»]/g, '').replace(/[.!?;:]+/g, ' ').replace(/\s*,\s*/g, ' , ').replace(/\s+/g, ' ').trim();
+const fold = s => norm(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+const toks = s => fold(s).split(' ').filter(w => w && w !== ',');
+function lcs(a, b) { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0)); for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) d[i][j] = a[i] === b[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]); return d; }
+function wordDiff(input, target) {
+  const A = input.trim().split(/\s+/), B = target.trim().split(/\s+/);
+  const a = A.map(w => toks(w)[0] || ''), b = B.map(w => toks(w)[0] || '');
+  const d = lcs(a, b); let i = 0, j = 0; const ua = [], ub = [];
+  const inB = new Set(b), inA = new Set(a);
+  while (i < a.length || j < b.length) {
+    if (i < a.length && j < b.length && a[i] === b[j]) { ua.push(esc(A[i])); ub.push(esc(B[j])); i++; j++; }
+    else if (j < b.length && (i >= a.length || d[i][j + 1] >= d[i + 1][j])) { ub.push(`<mark class="${inA.has(b[j]) ? 'w-ord' : 'w-miss'}">${esc(B[j])}</mark>`); j++; }
+    else { ua.push(`<mark class="${inB.has(a[i]) ? 'w-ord' : 'w-bad'}">${esc(A[i])}</mark>`); i++; }
+  }
+  return { you: ua.join(' '), sol: ub.join(' ') };
+}
+function charDist(a, b) { const m = a.length, n = b.length; let p = Array.from({ length: n + 1 }, (_, j) => j); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+function checkSentence(input, item) {
+  const vars = [item.de, ...item.alt].filter(Boolean);
+  const fi = fold(input), ti = toks(input);
+  if (!fi) return { ok: false, kind: 'empty', best: item.de };
+  const F = x => fold(x).replace(/ , /g, ' '), fin = fi.replace(/ , /g, ' ');
+  let best = vars[0], bestD = 1e9;
+  for (const v of vars) {
+    if (F(v) === fin) return { ok: true, kind: norm(v).replace(/ , /g, ' ') === norm(input).replace(/ , /g, ' ') ? 'exact' : 'fold', best: v };
+    const dd = charDist(fin, F(v)); if (dd < bestD) { bestD = dd; best = v; }
+  }
+  for (const v of vars) { const tv = toks(v); if (ti.length === tv.length && [...ti].sort().join(' ') === [...tv].sort().join(' ')) return { ok: false, kind: 'order', best: v }; }
+  const tb = toks(best);
+  const sameBag = false;
+  const dist = bestD;
+  if (sameBag) return { ok: false, kind: 'order', best };
+  if (dist <= Math.max(1, Math.floor(fold(best).length / 25))) return { ok: false, kind: 'typo', best };
+  return { ok: false, kind: 'wrong', best };
+}
+function sentenceFeedback(input, item, en) {
+  const r = checkSentence(input, item);
+  const enLine = en ? `<div class="lab" style="margin-top:4px">= ${esc(en)}</div>` : '';
+  if (r.ok) return { r, cls: 'ok', html: `${r.kind === 'exact' ? '✅ Perfekt!' : '✅ Richtig! (Achte auf ä, ö, ü, ß)'} ${de('<b>' + esc(r.best) + '</b>')}${sayBtn(r.best)}` };
+  if (r.kind === 'empty') return { r, cls: 'no', html: `Lösung: ${de('<span class="sol">' + esc(r.best) + '</span>')} ${sayBtn(r.best)}${enLine}` };
+  const df = wordDiff(input, r.best);
+  const cmp = `<div style="margin-top:8px"><div><span class="lab">Deine Antwort:</span> ${de(df.you)}</div><div><span class="lab">Richtig:</span> ${de('<span class="sol">' + df.sol + '</span>')} ${sayBtn(r.best)}</div></div>`;
+  const legend = `<div class="lab" style="margin-top:6px"><mark class="w-bad">falsch/zu viel</mark> <mark class="w-miss">fehlt</mark> <mark class="w-ord">falsche Stelle</mark></div>`;
+  if (r.kind === 'order') return { r, cls: 'mid', html: `🔀 <b>Alle Wörter sind richtig – nur die Reihenfolge stimmt nicht.</b> Denk an die Verbposition!${cmp}${legend}` };
+  if (r.kind === 'typo') return { r, cls: 'mid', html: `✏️ <b>Fast! Nur ein kleiner Schreibfehler.</b>${cmp}` };
+  return { r, cls: 'no', html: `❌ <b>Noch nicht richtig.</b>${cmp}${legend}` };
+}
+
+/* ---------- routing ---------- */
+const TABS = [['start', '🏠', 'Start'], ['ueb', '✍️', 'Übersetzen'], ['bau', '🧩', 'Satzbau'], ['bild', '🖼️', 'Bilder'], ['um', '🔁', 'Umbauen']];
+let route = 'start', arg = '', run = null;
+function nav() { const h = location.hash.slice(1).split('/'); route = TABS.some(t => t[0] === h[0]) ? h[0] : 'start'; arg = decodeURIComponent(h.slice(1).join('/')); run = null; render(); scrollTo(0, 0); }
+addEventListener('hashchange', nav);
+function render() {
+  TTS.stop();
+  $('#tabs').innerHTML = TABS.map(([k, ic, l]) => `<a href="#${k}" class="${route === k ? 'on' : ''}" ${route === k ? 'aria-current="page"' : ''}><span>${ic}</span>${l}</a>`).join('');
+  $('#lv').innerHTML = ['all', 'A1', 'A2', 'B1'].map(l => `<button class="${S.lv === l ? 'on' : ''}" data-lv="${l}" aria-pressed="${S.lv === l}">${l === 'all' ? 'Alle' : l}</button>`).join('');
+  const v = $('#view'); v.onclick = null; v.onsubmit = null; v.oninput = null; V[route](v);
+}
+$('#lv').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; S.lv = b.dataset.lv; save(); run = null; render(); });
+const V = {};
+function mark(id, ok) { const r = S.res[id] = S.res[id] || [0, 0]; r[1]++; if (ok) { r[0]++; delete S.miss[id]; } else S.miss[id] = 1; S.days[today()] = (S.days[today()] || 0) + 1; save(); }
+const setPct = s => { let a = 0, t = 0; s.items.forEach(it => { const r = S.res[it.id]; if (r) { t++; if (r[0] && S.miss[it.id] !== 1) a++; } }); return [a, t, s.items.length]; };
+
+/* ---------- start ---------- */
+V.start = v => {
+  const done = Object.keys(S.res).length, right = Object.values(S.res).reduce((a, r) => a + (r[0] ? 1 : 0), 0), miss = Object.keys(S.miss).length;
+  v.innerHTML = `<div class="hero"><h2>Sätze bauen wie ein Profi</h2><p class="mut" style="margin:0">Übersetze, baue, beschreibe – mit sofortiger Korrektur. ${ALLITEMS.length} Sätze, ${TRANS.length} Umbau-Aufgaben und ${PIC.length} Bilder.</p>
+   <div class="stats"><div class="stat"><b>${done}</b><span>Sätze geübt</span></div><div class="stat"><b>${done ? Math.round(right / done * 100) + '%' : '–'}</b><span>richtig</span></div><div class="stat"><b>${S.days[today()] || 0}</b><span>heute</span></div></div>
+   <div class="row"><a class="btn" href="#ueb/mix" style="flex:1">▶ 10 gemischte Sätze</a>${miss ? `<a class="btn sec" href="#ueb/fehler" style="flex:1">🎯 ${miss} Fehler wiederholen</a>` : ''}</div></div>
+  <div class="grid2">
+   <a class="mode" href="#ueb"><span class="ic">✍️</span><span><h4>Übersetzen</h4><p>Englischer Satz → du schreibst Deutsch. Die App erkennt falsche Wortstellung und Tippfehler.</p></span></a>
+   <a class="mode" href="#bau"><span class="ic">🧩</span><span><h4>Satzbau</h4><p>Baue den Satz aus Wortkarten – mit Fallen wie den/dem. Perfekt gegen „Übersetzen im Kopf“.</p></span></a>
+   <a class="mode" href="#bau/stellung"><span class="ic">🔀</span><span><h4>Wortstellung</h4><p>Deutsche Sätze ohne Englisch in die richtige Reihenfolge bringen: Verb auf Position 2 oder ans Ende.</p></span></a>
+   <a class="mode" href="#bild"><span class="ic">🖼️</span><span><h4>Bilder beschreiben</h4><p>${PIC.length} Szenen: Wörter entdecken, Richtig/Falsch, selbst beschreiben – mit Musterlösung A1 und B1.</p></span></a>
+   <a class="mode" href="#um"><span class="ic">🔁</span><span><h4>Sätze umbauen</h4><p>weil, dass, obwohl, Perfekt, Passiv, Konjunktiv II, Relativsätze – ${TRANS.length} Aufgaben.</p></span></a>
+  </div>
+  <div class="card" style="margin-top:12px"><b>So wirst du sicherer beim Sprechen</b><ol style="margin:8px 0 0;padding-left:20px"><li>Lies den englischen Satz und denk an die <b>Struktur</b>: Wo steht das Verb?</li><li>Sprich den Satz zuerst <b>laut</b>, dann schreib ihn.</li><li>Bei Fehlern: Lies die Lösung laut mit 🔊 und schreib sie einmal ab.</li><li>Wiederhole deine Fehler am nächsten Tag (🎯 Fehler wiederholen).</li></ol></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><span>Sprechtempo</span><span class="row">${[[0.75, '🐢'], [0.9, 'normal'], [1, 'schnell']].map(([r, l]) => `<button class="chip ${S.rate === r ? 'on' : ''}" data-rate="${r}">${l}</button>`).join('')}</span></div></div>`;
+  v.onclick = e => { const r = e.target.closest('[data-rate]'); if (r) { S.rate = +r.dataset.rate; save(); render(); TTS.speak('So spreche ich jetzt.', { rate: S.rate }); } };
+};
+
+/* ---------- set list ---------- */
+function setList(mode) {
+  const lst = SETS.filter(inLv);
+  return Object.keys(SRC).map(src => { const xs = lst.filter(s => s.src === src); if (!xs.length) return ''; return `<h3>${SRC[src]}</h3><div class="grid2">${xs.map(s => { const [a, t, n] = setPct(s); return `<a class="set" href="#${mode}/${s.id}"><span class="ic">${s.lv}</span><span><h4>${esc(s.t)}</h4><p>${esc(s.en)} · ${n} Sätze</p></span><span class="pct">${t ? a + '/' + n : ''}</span></a>`; }).join('')}</div>`; }).join('');
+}
+function pickItems(key, n = 10) {
+  if (key === 'mix') return shuffle(ALLITEMS.filter(x => inLv(x.set))).slice(0, n);
+  if (key === 'fehler') return shuffle(Object.keys(S.miss).map(byItem).filter(Boolean)).slice(0, 15);
+  const s = SETS.find(x => x.id === key); if (!s) return [];
+  const fresh = s.items.filter(it => !S.res[it.id] || S.miss[it.id]);
+  return shuffle(fresh.length >= 5 ? fresh : s.items).slice(0, n);
+}
+
+/* ---------- ÜBERSETZEN ---------- */
+V.ueb = v => {
+  if (!arg) { v.innerHTML = `<h2>✍️ Übersetzen</h2><p class="mut small" style="margin-top:-6px">Wähle ein Thema. Jede Runde hat 10 Sätze.</p><div class="row" style="margin-bottom:6px"><a class="btn" href="#ueb/mix">▶ 10 gemischte Sätze</a>${Object.keys(S.miss).length ? `<a class="btn sec" href="#ueb/fehler">🎯 Fehler (${Object.keys(S.miss).length})</a>` : ''}</div>${setList('ueb')}`; return; }
+  if (!run) { const items = pickItems(arg); if (!items.length) { toast('Keine Sätze hier'); location.hash = '#ueb'; return; } run = { items, i: 0, ok: 0, ans: null, hint: 0, mode: 'type' }; }
+  drawUeb(v);
+};
+function drawUeb(v) {
+  const it = run.items[run.i];
+  if (!it) return endRun(v, '#ueb');
+  const s = it.set, answered = run.ans != null;
+  const hintHtml = [s.tip && run.hint >= 1 ? `<div class="tip">📘 ${s.tip}</div>` : '', it.hint && run.hint >= 1 ? `<div class="tip">💡 ${esc(it.hint)}</div>` : '', run.hint >= 2 ? `<div class="tip">Anfang: ${de('<b>' + esc(it.de.split(' ').slice(0, Math.ceil(it.de.split(' ').length / 3)).join(' ')) + ' …</b>')}</div>` : ''].join('');
+  v.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:6px"><a class="btn ghost" href="#ueb" style="padding-left:0">← Themen</a><span class="badge">${s.lv} · ${esc(s.t)}</span></div>
+  <div class="prog"><span>${run.i + 1}/${run.items.length}</span><div class="bar"><i style="width:${run.i / run.items.length * 100}%"></i></div><span>✓ ${run.ok}</span></div>
+  <div class="task"><div class="p">Übersetze ins Deutsche:</div><div class="en" lang="en">${esc(it.en)}</div>${hintHtml}</div>
+  ${run.mode === 'tiles' ? tilesHtml(it, answered) : `<form id="f"><input type="text" id="in" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Schreib den deutschen Satz …" ${answered ? 'disabled' : ''} value="${esc(run.typed || '')}" aria-label="Deine Übersetzung"><div class="chars">${['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map(c => `<button type="button" class="chip" data-ch="${c}" ${answered ? 'disabled' : ''}>${c}</button>`).join('')}</div>
+   <div class="row" style="margin-top:10px">${answered ? '' : `<button type="button" class="btn sec" data-hint>💡 Hilfe${run.hint ? ' +' : ''}</button><button type="button" class="btn sec" data-tiles>🧩 Wortkarten</button><button class="btn" style="flex:1">Prüfen</button>`}</div></form>`}
+  ${answered ? `<div class="fb ${run.fbCls}">${run.fbHtml}</div><div class="row" style="margin-top:10px">${!run.ansOk && run.mode !== 'tiles' ? '<button class="btn sec" data-self>Meins ist auch richtig ✓</button>' : ''}<button class="btn" data-next style="flex:1">Weiter →</button></div>` : ''}`;
+  const f = $('#f'); if (f && !answered) setTimeout(() => $('#in')?.focus(), 30);
+  v.onsubmit = e => { e.preventDefault(); if (run.ans != null) return; const val = $('#in').value; if (!val.trim()) { toast('Schreib zuerst etwas – oder nimm 🧩 Wortkarten.'); return; } run.typed = val; const fb = sentenceFeedback(val, it, ''); run.ans = val; run.ansOk = fb.r.ok; run.fbCls = fb.cls; run.fbHtml = fb.html + (s.tip && !fb.r.ok ? `<div class="tip" style="margin-top:8px">📘 ${s.tip}</div>` : ''); if (fb.r.ok) run.ok++; mark(it.id, fb.r.ok); drawUeb(v); if (fb.r.ok) TTS.speak(fb.r.best, { rate: S.rate }); setTimeout(() => $('[data-next]')?.focus(), 30); };
+  v.onclick = e => {
+    const ch = e.target.closest('[data-ch]'); if (ch) { const i = $('#in'); const p = i.selectionStart ?? i.value.length; i.value = i.value.slice(0, p) + ch.dataset.ch + i.value.slice(i.selectionEnd ?? p); i.focus(); i.setSelectionRange(p + 1, p + 1); return; }
+    if (e.target.closest('[data-hint]')) { run.typed = $('#in').value; run.hint = Math.min(2, run.hint + 1); drawUeb(v); return; }
+    if (e.target.closest('[data-tiles]')) { run.mode = 'tiles'; run.tiles = makeTiles(it); drawUeb(v); return; }
+    if (e.target.closest('[data-self]')) { if (!run.ansOk) { run.ansOk = true; run.ok++; const r = S.res[it.id]; if (r) r[0]++; delete S.miss[it.id]; save(); toast('Gezählt als richtig ✓'); } run.i++; resetQ(); drawUeb(v); return; }
+    if (e.target.closest('[data-next]')) { run.i++; resetQ(); drawUeb(v); return; }
+    if (tileClick(e, it, v, drawUeb)) return;
+  };
+}
+const resetQ = () => { run.ans = null; run.typed = ''; run.hint = 0; run.mode = run.baseMode || 'type'; run.tiles = null; };
+function endRun(v, back) {
+  const n = run.items.length, k = run.ok;
+  v.innerHTML = `<div class="card" style="text-align:center;padding:26px"><div style="font-size:48px">${k / n >= .9 ? '🏆' : k / n >= .6 ? '👏' : '💪'}</div><div style="font-size:48px;font-weight:800;color:var(--acc2)">${k}/${n}</div><p>${k / n >= .9 ? 'Ausgezeichnet!' : k / n >= .6 ? 'Gut gemacht!' : 'Weiter so – Fehler sind der beste Lehrer.'}</p><div class="row" style="justify-content:center"><button class="btn" data-again>Nochmal</button><a class="btn sec" href="${back}">Andere Themen</a>${Object.keys(S.miss).length ? '<a class="btn sec" href="#ueb/fehler">🎯 Fehler wiederholen</a>' : ''}</div></div>`;
+  v.onclick = e => { if (e.target.closest('[data-again]')) { run = null; render(); } };
+}
+
+/* ---------- tiles ---------- */
+const SWAP = { der: ['den', 'dem'], den: ['der', 'dem'], dem: ['den', 'der'], die: ['der', 'den'], das: ['dem', 'die'], ein: ['einen', 'einem'], einen: ['ein', 'einem'], einem: ['einen', 'einer'], eine: ['einer', 'einen'], einer: ['eine', 'einem'], mein: ['meinen', 'meinem'], meinen: ['meinem', 'mein'], meinem: ['meinen', 'meiner'], meine: ['meiner', 'meinen'], ist: ['hat'], hat: ['ist'], bin: ['habe'], habe: ['bin'], sind: ['haben'], haben: ['sind'], weil: ['denn'], denn: ['weil'], wenn: ['als'], als: ['wenn'], kein: ['nicht'], nicht: ['kein'], keine: ['nicht'] };
+function makeTiles(it, distract = true) {
+  const words = it.de.replace(/([,.!?])/g, ' $1').split(/\s+/).filter(w => w && !/^[,.!?]$/.test(w));
+  const extra = []; if (distract) { const cand = shuffle(words.map(w => w.toLowerCase()).filter(w => SWAP[w])); cand.slice(0, 2).forEach(w => { const s = SWAP[w].find(x => !words.map(y => y.toLowerCase()).includes(x)); if (s) extra.push(s); }); }
+  return { target: words, pool: shuffle([...words.map((w, i) => ({ w, i })), ...extra.map((w, i) => ({ w, i: 'x' + i }))]), chosen: [] };
+}
+function tilesHtml(it, answered) {
+  const T = run.tiles;
+  return `<div class="p mut small" style="margin-bottom:6px">Tippe die Wörter in der richtigen Reihenfolge an${T.pool.some(p => String(p.i)[0] === 'x') ? ' (Achtung: 1–2 Wörter sind zu viel!)' : ''}:</div>
+  <div class="tiles" id="ans">${T.chosen.map((p, k) => `<button class="tile ${answered ? (run.tileRes[k] ? 'ok' : 'no') : ''}" data-out="${k}" ${answered ? 'disabled' : ''}>${esc(p.w)}</button>`).join('') || '<span class="mut small" style="padding:10px">Hier entsteht dein Satz …</span>'}</div>
+  <div class="tiles pool">${T.pool.filter(p => !T.chosen.includes(p)).map(p => `<button class="tile" data-in="${esc(String(p.i))}" ${answered ? 'disabled' : ''}>${esc(p.w)}</button>`).join('')}</div>
+  ${answered ? '' : `<div class="row" style="margin-top:10px"><button class="btn sec" data-clear>↺ Neu</button><button class="btn" data-checkt style="flex:1" ${T.chosen.length ? '' : 'disabled'}>Prüfen</button></div>`}`;
+}
+function tileClick(e, it, v, redraw) {
+  if (!run.tiles) return false; const T = run.tiles;
+  const a = e.target.closest('[data-in]'); if (a) { const p = T.pool.find(x => String(x.i) === a.dataset.in); if (p && !T.chosen.includes(p)) T.chosen.push(p); redraw(v); return true; }
+  const o = e.target.closest('[data-out]'); if (o) { T.chosen.splice(+o.dataset.out, 1); redraw(v); return true; }
+  if (e.target.closest('[data-clear]')) { T.chosen = []; redraw(v); return true; }
+  if (e.target.closest('[data-checkt]')) {
+    const built = T.chosen.map(p => p.w).join(' ');
+    const fb = sentenceFeedback(built + (/[?!]$/.test(it.de) ? '' : '.'), it, it.en);
+    run.tileRes = T.chosen.map((p, k) => fold(p.w) === fold(T.target[k] || ''));
+    run.ans = built; run.ansOk = fb.r.ok; run.fbCls = fb.cls; run.fbHtml = fb.html; if (fb.r.ok) run.ok++; mark(it.id, fb.r.ok);
+    redraw(v); if (fb.r.ok) TTS.speak(it.de, { rate: S.rate }); return true;
+  }
+  return false;
+}
+
+/* ---------- SATZBAU (tiles from English) + WORTSTELLUNG ---------- */
+const ORDER = [...new Set(WS)].map((d, i) => ({ id: 'w:' + i, de: d, en: '', alt: [], set: { id: 'ws', lv: /\b(weil|dass|wenn|obwohl|würde|hätte|wäre|wurde|wird .*t$)\b/.test(d) ? 'B1' : d.split(' ').length > 7 ? 'A2' : 'A1', t: 'Wortstellung', tip: 'Verb auf Position 2. Nach weil/dass/wenn/obwohl: Verb ans Ende. Zeit vor Ort.' } }));
+V.bau = v => {
+  if (!arg) { v.innerHTML = `<h2>🧩 Satzbau</h2><p class="mut small" style="margin-top:-6px">Baue den deutschen Satz aus Wortkarten. Manchmal sind Fallen dabei (den/dem, ist/hat …).</p>
+   <a class="set" href="#bau/stellung" style="margin-bottom:10px"><span class="ic">🔀</span><span><h4>Wortstellung (ohne Englisch)</h4><p>${ORDER.length} deutsche Sätze in die richtige Reihenfolge bringen</p></span></a>
+   <a class="set" href="#bau/mix" style="margin-bottom:6px"><span class="ic">🎲</span><span><h4>10 gemischte Sätze</h4><p>aus allen Themen${S.lv !== 'all' ? ' (' + S.lv + ')' : ''}</p></span></a>${setList('bau')}`; return; }
+  if (!run) {
+    const items = arg === 'stellung' ? shuffle(ORDER.filter(x => inLv(x.set))).slice(0, 10) : pickItems(arg);
+    if (!items.length) { location.hash = '#bau'; return; }
+    run = { items, i: 0, ok: 0, ans: null, mode: 'tiles', baseMode: 'tiles', stellung: arg === 'stellung' };
+    run.tiles = makeTiles(items[0], !run.stellung);
+  }
+  drawBau(v);
+};
+function drawBau(v) {
+  const it = run.items[run.i];
+  if (!it) return endRun(v, '#bau');
+  if (!run.tiles) run.tiles = makeTiles(it, !run.stellung);
+  const answered = run.ans != null;
+  v.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:6px"><a class="btn ghost" href="#bau" style="padding-left:0">← Satzbau</a><span class="badge">${it.set.lv} · ${esc(it.set.t)}</span></div>
+  <div class="prog"><span>${run.i + 1}/${run.items.length}</span><div class="bar"><i style="width:${run.i / run.items.length * 100}%"></i></div><span>✓ ${run.ok}</span></div>
+  <div class="task">${run.stellung ? `<div class="p">Bring die Wörter in die richtige Reihenfolge:</div><div class="en" style="font-size:18px;font-weight:500">🔀 Deutscher Satz ohne Übersetzung</div>` : `<div class="p">Baue den Satz auf Deutsch:</div><div class="en" lang="en">${esc(it.en)}</div>`}${it.set.tip ? `<details style="margin-top:8px"><summary class="small" style="cursor:pointer;color:var(--acc2);font-weight:600">📘 Regel anzeigen</summary><div class="tip">${it.set.tip}</div></details>` : ''}</div>
+  ${tilesHtml(it, answered)}
+  ${answered ? `<div class="fb ${run.fbCls}">${run.fbHtml}</div><div class="row" style="margin-top:10px"><button class="btn" data-next style="flex:1">Weiter →</button></div>` : ''}`;
+  v.onclick = e => { if (e.target.closest('[data-next]')) { run.i++; run.ans = null; run.tiles = null; drawBau(v); return; } tileClick(e, it, v, drawBau); };
+}
+
+/* ---------- BILDER ---------- */
+const ART = s => (s.match(/^(der|die|das)\s/) || [])[1];
+const sceneHtml = (p, labels) => `<div class="stage bg-${p.bg}">${p.o.map((o, i) => `<span class="o ${o[4] ? 'a-' + o[4] : ''}" data-oi="${i}" style="left:${o[1]}%;top:${o[2]}%;font-size:${o[3]}cqw" role="button" aria-label="${esc(o[5])}">${o[0]}${labels ? `<span class="lbl">${esc(o[5])}</span>` : ''}</span>`).join('')}</div>`;
+V.bild = v => {
+  const p = PIC.find(x => x.id === arg);
+  if (!p) { v.innerHTML = `<h2>🖼️ Bilder beschreiben</h2><p class="mut small" style="margin-top:-6px">Tippe auf die Dinge im Bild, mach das Richtig/Falsch-Quiz und beschreibe das Bild selbst. Danach siehst du, welche Wörter du benutzt hast, und eine Musterlösung.</p><div class="grid2">${PIC.filter(inLv).map(x => `<a class="set" href="#bild/${x.id}"><span class="ic bg-${x.bg}" style="font-size:24px">${x.o[0][0]}</span><span><h4>${esc(x.ti)}</h4><p>${esc(x.en)} · ${x.o.length} Wörter</p></span><span class="pct">${x.lv}${S.pics[x.id] ? '<br>✓' : ''}</span></a>`).join('')}</div>`; return; }
+  const st = run = run || { labels: false, tf: {}, checked: false };
+  const note = S.notes[p.id] || '';
+  v.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:6px"><a class="btn ghost" href="#bild" style="padding-left:0">← Bilder</a><span class="badge">${p.lv}</span></div>
+  <h2 style="margin-bottom:2px">${esc(p.ti)}</h2><div class="mut" style="margin-bottom:10px">${esc(p.en)}</div>
+  ${sceneHtml(p, st.labels)}
+  <div class="row" style="margin:10px 0"><button class="chip ${st.labels ? 'on' : ''}" data-labels>🏷️ Wörter zeigen</button><span class="mut small">Tippe auf ein Ding, um das Wort zu hören.</span></div>
+  <div class="card"><b>1 · Richtig oder falsch?</b>${p.st.map(([t, ok], i) => { const a = st.tf[i]; return `<div class="st"><span>${esc(t)}</span>${sayBtn(t)}<button data-tf="${i}:1" class="${a ? (ok ? 'ok' : a === 1 ? 'no' : '') : ''}">R</button><button data-tf="${i}:0" class="${a ? (!ok ? 'ok' : a === 2 ? 'no' : '') : ''}">F</button></div>`; }).join('')}</div>
+  <div class="card"><b>2 · Beschreibe das Bild (3–6 Sätze)</b><p class="mut small" style="margin:4px 0 8px">Diese Fragen helfen: ${p.qs.map(esc).join(' · ')}</p>
+   <textarea id="desc" placeholder="Auf dem Bild sehe ich …">${esc(note)}</textarea>
+   <div class="row" style="margin-top:10px"><button class="btn" data-checkd style="flex:1">Prüfen</button></div>
+   <div id="dres">${st.checked ? descResult(p, note) : ''}</div></div>
+  <div class="card"><b>3 · Musterlösungen</b>${['A1', 'B1'].map(l => p.m[l] ? `<details ${st.checked ? 'open' : ''}><summary style="cursor:pointer;color:var(--acc2);font-weight:600;min-height:36px;display:flex;align-items:center">${l}-Beschreibung anzeigen</summary><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><p style="margin:4px 0;flex:1">${esc(p.m[l])}</p>${sayBtn(p.m[l])}</div></details>` : '').join('')}</div>`;
+  v.onclick = e => {
+    const o = e.target.closest('[data-oi]'); if (o) { const ob = p.o[+o.dataset.oi]; TTS.speak(ob[5], { rate: S.rate }); toast(ob[5] + ' = ' + ob[6]); return; }
+    if (e.target.closest('[data-labels]')) { st.labels = !st.labels; V.bild(v); return; }
+    const tf = e.target.closest('[data-tf]'); if (tf) { const [i, a] = tf.dataset.tf.split(':').map(Number); if (st.tf[i]) return; st.tf[i] = a ? 1 : 2; const ok = (a === 1) === !!p.st[i][1]; toast(ok ? 'Richtig ✓' : 'Leider falsch'); V.bild(v); return; }
+    if (e.target.closest('[data-checkd]')) { S.notes[p.id] = $('#desc').value; save(); if ($('#desc').value.trim().split(/\s+/).length < 5) { toast('Schreib mindestens einen ganzen Satz.'); return; } st.checked = true; S.pics[p.id] = 1; save(); V.bild(v); $('#dres')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+  };
+  v.oninput = e => { if (e.target.id === 'desc') { S.notes[p.id] = e.target.value; save(); } };
+};
+function descResult(p, text) {
+  const low = ' ' + text.toLowerCase().replace(/[.,!?;:]/g, ' ').replace(/\s+/g, ' ') + ' ';
+  const sentences = text.split(/[.!?]+/).filter(s => s.trim().split(/\s+/).length >= 2).length;
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  const chips = p.o.map(o => {
+    const a = ART(o[5]), noun = o[5].replace(/^(der|die|das)\s+/, ''), n = noun.toLowerCase();
+    const used = low.includes(' ' + n + ' ') || low.includes(' ' + n + 'n ') || low.includes(' ' + n + 'e ') || low.includes(' ' + n + 's ');
+    let wrongArt = false;
+    if (used && a) { const m = low.match(new RegExp(' (der|die|das) ' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' ')); if (m && m[1] !== a && !(a === 'die' && m[1] === 'der') && !(a === 'der' && m[1] === 'den') && !(a === 'das' && m[1] === 'dem')) wrongArt = true; }
+    return `<span class="${used ? (wrongArt ? 'wrongart' : 'used') : ''}">${used ? (wrongArt ? '⚠️ ' : '✓ ') : ''}${esc(o[5])}</span>`;
+  });
+  const usedN = chips.filter(c => c.includes('✓') || c.includes('⚠️')).length;
+  const con = ['weil', 'dass', 'deshalb', 'aber', 'und', 'denn', 'wenn', 'obwohl', 'während', 'vielleicht', 'glaube', 'links', 'rechts', 'neben', 'vor', 'hinter'].filter(w => low.includes(' ' + w + ' '));
+  return `<div class="fb ${usedN >= 3 && sentences >= 3 ? 'ok' : 'mid'}" style="margin-top:12px"><b>${sentences} Sätze · ${words} Wörter · ${usedN} von ${p.o.length} Bild-Wörtern benutzt</b>
+   <div class="wordchips" style="margin:8px 0">${chips.join('')}</div>
+   <div class="lab">✓ benutzt · ⚠️ Artikel prüfen (Nominativ: ${p.o.filter(o => ART(o[5])).slice(0, 3).map(o => esc(o[5])).join(', ')} …)</div>
+   ${con.length ? `<div style="margin-top:6px">👍 Gute Wörter für Struktur: ${con.map(esc).join(', ')}</div>` : `<div style="margin-top:6px">💡 Tipp: Benutze Wörter wie <b>links, rechts, neben, vor</b> (Ort) und <b>weil, aber, vielleicht</b> (B1).</div>`}
+   ${sentences < 3 ? '<div style="margin-top:6px">✏️ Schreib mindestens 3 Sätze.</div>' : ''}
+   <div class="lab" style="margin-top:6px">Vergleiche jetzt mit der Musterlösung unten und lies sie laut 🔊.</div></div>`;
+}
+
+/* ---------- UMBAUEN ---------- */
+const TRI = TRANS.map(([task, start, ans, alt, hint, lv], i) => ({ id: 't:' + i, task, start, de: ans, alt: alt ? alt.split('|') : [], hint, set: { id: 'trans', lv, t: 'Umbauen', tip: '' } }));
+V.um = v => {
+  if (!arg) { const kinds = [...new Set(TRI.map(x => x.task.replace(/[„“].*?[“”]/g, '…').replace(/\(.*?\)/, '').trim()))];
+    v.innerHTML = `<h2>🔁 Sätze umbauen</h2><p class="mut small" style="margin-top:-6px">Du bekommst einen Satz und eine Aufgabe (z. B. „Verbinde mit weil“ oder „Ins Passiv“). Schreib den neuen Satz.</p><a class="btn" href="#um/alle" style="width:100%;margin-bottom:10px">▶ 10 Aufgaben${S.lv !== 'all' ? ' (' + S.lv + ')' : ''}</a><div class="card"><b>Aufgabentypen</b><div class="wordchips" style="margin-top:8px">${kinds.map(k => `<span>${esc(k)}</span>`).join('')}</div></div>`; return; }
+  if (!run) { const pool = TRI.filter(x => inLv(x.set)); run = { items: shuffle(pool.length ? pool : TRI).slice(0, 10), i: 0, ok: 0, ans: null }; }
+  drawUm(v);
+};
+function drawUm(v) {
+  const it = run.items[run.i]; if (!it) return endRun(v, '#um');
+  const answered = run.ans != null;
+  v.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:6px"><a class="btn ghost" href="#um" style="padding-left:0">← Umbauen</a><span class="badge">${it.set.lv}</span></div>
+  <div class="prog"><span>${run.i + 1}/${run.items.length}</span><div class="bar"><i style="width:${run.i / run.items.length * 100}%"></i></div><span>✓ ${run.ok}</span></div>
+  <div class="task"><div class="p">Aufgabe:</div><div class="en">${esc(it.task)}</div><div class="start">${de(esc(it.start))}</div>${run.hint ? `<div class="tip">💡 ${esc(it.hint)}</div>` : ''}</div>
+  <form id="f"><input type="text" id="in" autocomplete="off" spellcheck="false" placeholder="Neuer Satz …" ${answered ? 'disabled' : ''} value="${esc(run.typed || '')}" aria-label="Neuer Satz"><div class="chars">${['ä', 'ö', 'ü', 'ß'].map(c => `<button type="button" class="chip" data-ch="${c}" ${answered ? 'disabled' : ''}>${c}</button>`).join('')}</div>
+  ${answered ? '' : `<div class="row" style="margin-top:10px"><button type="button" class="btn sec" data-hint>💡 Hilfe</button><button class="btn" style="flex:1">Prüfen</button></div>`}</form>
+  ${answered ? `<div class="fb ${run.fbCls}">${run.fbHtml}</div><div class="row" style="margin-top:10px">${!run.ansOk ? '<button class="btn sec" data-self>Meins ist auch richtig ✓</button>' : ''}<button class="btn" data-next style="flex:1">Weiter →</button></div>` : ''}`;
+  if (!answered) setTimeout(() => $('#in')?.focus(), 30);
+  v.onsubmit = e => { e.preventDefault(); if (run.ans != null) return; const val = $('#in').value; if (!val.trim()) return; run.typed = val; const fb = sentenceFeedback(val, it, ''); run.ans = val; run.ansOk = fb.r.ok; run.fbCls = fb.cls; run.fbHtml = fb.html + (!fb.r.ok ? `<div class="tip" style="margin-top:8px">💡 ${esc(it.hint)}</div>` : ''); if (fb.r.ok) run.ok++; mark(it.id, fb.r.ok); drawUm(v); };
+  v.onclick = e => {
+    const ch = e.target.closest('[data-ch]'); if (ch) { const i = $('#in'); const p = i.selectionStart ?? i.value.length; i.value = i.value.slice(0, p) + ch.dataset.ch + i.value.slice(i.selectionEnd ?? p); i.focus(); i.setSelectionRange(p + 1, p + 1); return; }
+    if (e.target.closest('[data-hint]')) { run.typed = $('#in').value; run.hint = 1; drawUm(v); return; }
+    if (e.target.closest('[data-self]')) { if (!run.ansOk) { run.ok++; const r = S.res[it.id]; if (r) r[0]++; delete S.miss[it.id]; save(); } run.i++; run.ans = null; run.typed = ''; run.hint = 0; drawUm(v); return; }
+    if (e.target.closest('[data-next]')) { run.i++; run.ans = null; run.typed = ''; run.hint = 0; drawUm(v); }
+  };
+}
+
+if (location.protocol === 'file:') $('.home').style.display = 'none';
+nav();
+if ('serviceWorker' in navigator && location.protocol === 'https:' && /\/satz-trainer\//.test(location.pathname)) navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
+})();
+</script>
+</body>
+</html>
