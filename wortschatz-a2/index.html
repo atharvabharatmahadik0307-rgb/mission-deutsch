@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed"><title>Wortschatz A2 Trainer</title>
+<style>
+:root{--c:#7c3aed;--bg:#f6f5f2;--card:#fff;--ink:#1f2937;--mut:#64748b;--line:#e5e7eb;--der:#2563eb;--die:#dc2626;--das:#16a34a;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:78px;-webkit-tap-highlight-color:transparent}
+header{background:var(--c);color:#fff;padding:16px 16px 14px;position:sticky;top:0;z-index:5}header h1{margin:0;font-size:19px}header p{margin:2px 0 0;font-size:13px;opacity:.85}
+main{max-width:720px;margin:0 auto;padding:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:8px 2px 9px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px}
+nav button b{font-size:20px;font-weight:400}nav button[aria-current=true]{color:var(--c);font-weight:700}
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.07);margin-bottom:12px}
+h2{font-size:18px;margin:4px 0 10px}h3{font-size:15px;margin:14px 0 6px}.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px}
+button.pri{background:var(--c);color:#fff;border-color:var(--c);font-weight:600}button:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.deck{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:8px;padding:12px}
+.deck .t{flex:1}.deck .t b{display:block}.deck small{color:var(--mut)}
+.bar{height:6px;background:#eef0f2;border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--c)}
+.pill{font-size:12px;background:#f1f5f9;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;text-align:left;min-height:92px}.tile .ic{font-size:26px}.tile small{color:var(--mut)}
+.flash{min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;user-select:none}
+.big{font-size:30px;font-weight:700;line-height:1.25;word-break:break-word}.mid{font-size:20px}.mut{color:var(--mut)}
+.der{color:var(--der)}.die{color:var(--die)}.das{color:var(--das)}
+.opts{display:grid;gap:8px;margin-top:12px}.opts button{text-align:left;padding:12px 14px}
+.opts button.ok{background:#dcfce7;border-color:var(--ok)}.opts button.no{background:#fee2e2;border-color:var(--bad)}
+.art3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}.art3 button{font-size:20px;font-weight:700;padding:16px 4px}
+input[type=text]{font:inherit;font-size:20px;width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;margin-top:10px}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:15px}.fb.ok{background:#dcfce7}.fb.no{background:#fee2e2}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;color:var(--mut)}
+.list .w{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 2px;border-bottom:1px solid #f1f2f4}.list .w .e{color:var(--mut);font-size:14px}
+.say{border:0;background:none;font-size:18px;padding:4px;min-height:auto}
+.note{background:#f8fafc;border-left:4px solid var(--c);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.5}
+.note table{border-collapse:collapse;width:100%;margin:6px 0}.note td,.note th{border:1px solid #e2e8f0;padding:4px 6px;font-size:13px;text-align:left}
+.ph{padding:10px 0;border-bottom:1px solid #f1f2f4}.ph .en{color:var(--mut);font-size:14px}
+select{font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);width:100%;background:#fff;min-height:44px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stat div{background:#f8fafc;border-radius:12px;padding:10px}.stat b{display:block;font-size:22px;color:var(--c)}
+.chip{display:inline-block;margin:3px 4px 0 0}
+</style><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"></head><body>
+<header><h1>Wortschatz A2 Trainer</h1><p id="hsub"></p></header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<script>/* Robust German speech for Mission Deutsch apps.
+   Fixes Chrome problems: speak() right after cancel() is dropped, long texts stop after ~15 s,
+   voices load late, utterances garbage-collected. Uses Claude voices when the page runs inside Claude. */
+const TTS = (() => {
+  const hasWeb = typeof window !== 'undefined' && 'speechSynthesis' in window;
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  let de = [], tok = 0, keep = null, held = [], claudeT = null, useClaude = true, curLine = null;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const load = () => {
+    if (!hasWeb) return;
+    try {
+      const v = speechSynthesis.getVoices();
+      de = v.filter(x => /^de([-_]|$)/i.test(x.lang));
+      de.sort((a, b) => (/de[-_]DE/i.test(b.lang) - /de[-_]DE/i.test(a.lang)) || (b.localService - a.localService));
+    } catch (e) {}
+  };
+  const ready = new Promise(res => {
+    if (!hasWeb) return res();
+    load(); if (de.length) return res();
+    try { speechSynthesis.addEventListener('voiceschanged', () => { load(); res(); }); } catch (e) {}
+    setTimeout(() => { load(); res(); }, 1500);
+  });
+  if (hasWeb) try { speechSynthesis.addEventListener('voiceschanged', load); } catch (e) {}
+  (async () => { try { if (window.claude && claude.use) { const t = await claude.use('tts'); if (t) { claudeT = t; t.onLine(({ id }) => curLine && curLine(id)); } } } catch (e) {} })();
+
+  function chunks(text) {
+    const out = [];
+    String(text).replace(/\s+/g, ' ').trim().split(/(?<=[.!?…:;])\s+/).forEach(s => {
+      if (s.length <= 180) { if (s) out.push(s); return; }
+      let cur = '';
+      s.split(/(?<=,)\s+|\s+/).forEach(w => { if ((cur + ' ' + w).trim().length > 180) { if (cur) out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
+      if (cur) out.push(cur);
+    });
+    return out;
+  }
+  const VO = { f: ['airy', 'glassy'], m: ['buttery', 'rounded'], n: ['rounded', 'rounded'] };
+
+  /* items: [{text, g:'f'|'m'|'n', k:'A'|'B'|…, onstart}] ; opts: {rate, onend(ok)} */
+  async function speak(items, opts = {}) {
+    if (typeof items === 'string') items = [{ text: items }];
+    const my = ++tok; const rate = opts.rate || 1; const onend = opts.onend;
+    clearInterval(keep);
+    if (claudeT && useClaude) {
+      try { claudeT.stop(); } catch (e) {}
+      const lines = items.map((it, i) => ({ text: it.text, voice: VO[it.g || 'n'][((it.k || 'A').charCodeAt(0)) % 2], language: 'de', rate: Math.max(0.7, Math.min(1.5, rate)), id: String(i) }));
+      curLine = id => { if (my !== tok) return; const it = items[+id]; it && it.onstart && it.onstart(); };
+      try { await claudeT.speak(lines); if (my === tok) onend && onend(true); return; }
+      catch (e) { if (my !== tok) return; if (e && e.code === 'not_granted') claudeT = null; if (!hasWeb) { onend && onend(false); return; } }
+    }
+    if (!hasWeb) { onend && onend(false); return; }
+    try { speechSynthesis.cancel(); } catch (e) {}
+    await sleep(90); await ready; if (my !== tok) return;
+    const keys = [...new Set(items.map(i => i.k || 'A'))];
+    const utts = [];
+    items.forEach(it => chunks(it.text).forEach((c, j) => {
+      const u = new SpeechSynthesisUtterance(c); u.lang = 'de-DE'; u.rate = rate;
+      if (de.length) u.voice = de[keys.indexOf(it.k || 'A') % de.length];
+      u.pitch = it.g === 'f' ? 1.12 : it.g === 'm' ? 0.85 : 1;
+      if (j === 0 && it.onstart) u.onstart = () => { if (my === tok) it.onstart(); };
+      utts.push(u);
+    }));
+    held = utts;
+    if (!utts.length) { onend && onend(true); return; }
+    let done = false; const fin = ok => { if (done) return; done = true; clearInterval(keep); if (my === tok) onend && onend(ok); };
+    const last = utts[utts.length - 1];
+    last.onend = () => fin(true);
+    utts.forEach(u => u.onerror = e => { if (u === last || (e && e.error === 'synthesis-failed')) fin(false); });
+    utts.forEach(u => speechSynthesis.speak(u));
+    if (!isAndroid) keep = setInterval(() => { try { if (!speechSynthesis.speaking) { clearInterval(keep); return; } if (!speechSynthesis.paused) { speechSynthesis.pause(); speechSynthesis.resume(); } } catch (e) {} }, 9000);
+  }
+  function stop() { tok++; clearInterval(keep); held = []; try { claudeT && claudeT.stop(); } catch (e) {} try { hasWeb && speechSynthesis.cancel(); } catch (e) {} }
+  function pause() { try { claudeT && useClaude ? claudeT.pause() : speechSynthesis.pause(); } catch (e) {} }
+  function resume() { try { claudeT && useClaude ? claudeT.resume() : speechSynthesis.resume(); } catch (e) {} }
+  return { speak, stop, pause, resume, ready, setClaude: v => { useClaude = v; }, get claude() { return !!claudeT; }, get german() { return de.length > 0; }, get available() { return hasWeb || !!claudeT; }, get speaking() { try { return speechSynthesis.speaking; } catch (e) { return false; } } };
+})();
+</script>
+<script id="data" type="application/json">{"key": "wortschatz_a2", "subtitle": "Wortschatz A2 · Gauri Ma'am", "decks": [{"id": "t0", "name": "Gefühle", "sub": "feeling", "words": [{"d": "Angst", "a": "die", "p": "", "e": "fear"}, {"d": "Angst haben", "a": "", "p": "", "e": "be scared"}, {"d": "ängstlich", "a": "", "p": "", "e": "scared"}, {"d": "Glück", "a": "das", "p": "", "e": "happiness, luck"}, {"d": "glücklich", "a": "", "p": "", "e": "Happy, lucky"}, {"d": "unglücklich", "a": "", "p": "", "e": "unhappy, unlucky"}, {"d": "Liebe", "a": "die", "p": "", "e": "love"}, {"d": "liebevoll", "a": "", "p": "", "e": "lovingly"}, {"d": "Pech", "a": "das", "p": "", "e": "bad luck"}, {"d": "So ein Pech!", "a": "", "p": "", "e": "Bad luck!"}, {"d": "Ärger", "a": "der", "p": "", "e": "anger"}, {"d": "ärgerlich", "a": "", "p": "", "e": "annoying"}, {"d": "aufregend", "a": "", "p": "", "e": "exciting"}, {"d": "böse", "a": "", "p": "", "e": "angry"}, {"d": "fröhlich", "a": "", "p": "", "e": "cheerful"}, {"d": "gestresst", "a": "", "p": "", "e": "stressed out"}, {"d": "Stress", "a": "der", "p": "", "e": "stress"}, {"d": "nervös", "a": "", "p": "", "e": "nervous"}, {"d": "peinlich", "a": "", "p": "", "e": "embarrassing"}, {"d": "schade", "a": "", "p": "", "e": "a pity"}, {"d": "wütend", "a": "", "p": "", "e": "angry"}, {"d": "traurig", "a": "", "p": "", "e": "sad"}, {"d": "zufrieden", "a": "", "p": "", "e": "satisfied"}, {"d": "unzufrieden", "a": "", "p": "", "e": "dissatisfied"}, {"d": "enttäuscht", "a": "", "p": "", "e": "disappointed"}]}, {"id": "t1", "name": "Kochen", "sub": "Cook", "words": [{"d": "Durst haben", "a": "", "p": "", "e": "to be thirsty"}, {"d": "Hunger haben", "a": "", "p": "", "e": "to be hungry"}, {"d": "Geschirr", "a": "das", "p": "—", "e": "dishes, crockery"}, {"d": "Kochbuch", "a": "das", "p": "Kochbücher", "e": "cookbook"}, {"d": "Pfanne", "a": "die", "p": "Pfannen", "e": "pan"}, {"d": "Sieb", "a": "das", "p": "Siebe", "e": "sieve"}, {"d": "Topf", "a": "der", "p": "Töpfe", "e": "pot"}, {"d": "schälen", "a": "", "p": "", "e": "peel"}, {"d": "schneiden", "a": "", "p": "", "e": "to cut"}, {"d": "spülen", "a": "", "p": "", "e": "do the washing up"}, {"d": "waschen", "a": "", "p": "", "e": "to wash"}, {"d": "essen", "a": "", "p": "", "e": "eat"}, {"d": "Essen", "a": "das", "p": "", "e": "food"}, {"d": "Getränk", "a": "das", "p": "Getränke", "e": "drink"}, {"d": "trinken", "a": "", "p": "", "e": "to drink"}, {"d": "Bohne", "a": "die", "p": "Bohnen", "e": "bean"}, {"d": "Currywurst", "a": "die", "p": "Currywürste", "e": "currywurst"}, {"d": "Kantine", "a": "die", "p": "Kantinen", "e": "canteen"}, {"d": "Rindfleisch", "a": "das", "p": "—", "e": "beef (no plural)"}, {"d": "Fleisch", "a": "das", "p": "—", "e": "meat"}, {"d": "Schweinefleisch", "a": "das", "p": "—", "e": "pork"}, {"d": "bitter", "a": "", "p": "", "e": "bitter"}, {"d": "süß", "a": "", "p": "", "e": "sweet"}, {"d": "scharf", "a": "", "p": "", "e": "spicy"}, {"d": "salzig", "a": "", "p": "", "e": "salty"}, {"d": "sauer", "a": "", "p": "", "e": "sour"}, {"d": "fett", "a": "", "p": "", "e": "fat"}, {"d": "lecker", "a": "", "p": "", "e": "delicious"}, {"d": "schmecken", "a": "", "p": "", "e": "taste"}, {"d": "Speise", "a": "die", "p": "Speisen", "e": "dish, food"}, {"d": "Speisekarte", "a": "die", "p": "Speisekarten", "e": "menu"}, {"d": "Besteck", "a": "das", "p": "", "e": "cutlery"}, {"d": "Löffel", "a": "der", "p": "Löffel", "e": "spoon"}, {"d": "Gabel", "a": "die", "p": "Gabeln", "e": "fork"}, {"d": "Serviette", "a": "die", "p": "Servietten", "e": "napkin"}, {"d": "Messer", "a": "das", "p": "Messer", "e": "knife (same plural)"}, {"d": "Glas", "a": "das", "p": "Gläser", "e": "glass"}, {"d": "Teller", "a": "der", "p": "Teller", "e": "plate"}]}, {"id": "t2", "name": "Feste", "sub": "Festival", "words": [{"d": "Blume", "a": "die", "p": "Blumen", "e": "flower"}, {"d": "Blumenstrauß", "a": "der", "p": "Blumensträuße", "e": "bouquet of flowers"}, {"d": "Ereignis", "a": "das", "p": "Ereignisse", "e": "event"}, {"d": "Feier", "a": "die", "p": "Feiern", "e": "celebration"}, {"d": "Führerscheinprüfung", "a": "die", "p": "Führerscheinprüfungen", "e": "driver's license test"}, {"d": "Geburt", "a": "die", "p": "", "e": "birth"}, {"d": "Hochzeit", "a": "die", "p": "", "e": "wedding"}, {"d": "Ring", "a": "der", "p": "", "e": "ring"}, {"d": "Geschenk", "a": "das", "p": "Geschenke", "e": "gift"}, {"d": "an|bieten", "a": "", "p": "", "e": "to offer"}, {"d": "Ein Geschenk bekommen", "a": "", "p": "", "e": "get a gift"}, {"d": "heiraten", "a": "", "p": "", "e": "marry"}, {"d": "Verlobung", "a": "die", "p": "", "e": "engagement"}, {"d": "Gast", "a": "der", "p": "Gäste", "e": "guest"}]}, {"id": "t3", "name": "Glückwünsche", "sub": "Congratulations", "words": [{"d": "Herzlichen Glückwunsch!", "a": "", "p": "", "e": "Congratulations!"}, {"d": "Viel Glück!", "a": "", "p": "", "e": "Good luck!"}, {"d": "Gute Reise!", "a": "", "p": "", "e": "Happy journey!"}, {"d": "gratulieren", "a": "", "p": "", "e": "to congratulate"}, {"d": "wünschen", "a": "", "p": "", "e": "to wish"}, {"d": "danken", "a": "", "p": "", "e": "to thank"}, {"d": "Danke schön", "a": "", "p": "", "e": "Thank you very much"}, {"d": "Herzlichen Dank", "a": "", "p": "", "e": "thank you very much"}, {"d": "Vielen Dank", "a": "", "p": "", "e": "Many Thanks"}, {"d": "Veranstaltung", "a": "die", "p": "Veranstaltungen", "e": "event"}, {"d": "Fest", "a": "das", "p": "Feste", "e": "feast, celebration"}, {"d": "Stadtfest", "a": "das", "p": "Stadtfeste", "e": "city festival"}, {"d": "Kinderfest", "a": "das", "p": "Kinderfeste", "e": "children's party"}, {"d": "Feuerwerk", "a": "das", "p": "Feuerwerke", "e": "fireworks"}, {"d": "Nationalfeiertag", "a": "der", "p": "Nationalfeiertage", "e": "national holiday"}, {"d": "Feiertag", "a": "der", "p": "Feiertage", "e": "holiday"}, {"d": "statt|finden", "a": "", "p": "", "e": "occur, take place"}, {"d": "teil|nehmen", "a": "", "p": "", "e": "take part"}, {"d": "historisch", "a": "", "p": "", "e": "historical"}]}, {"id": "t4", "name": "Reisen", "sub": "to travel", "words": [{"d": "mobil sein", "a": "", "p": "", "e": "to be mobile"}, {"d": "Abflug", "a": "der", "p": "Abflüge", "e": "departure"}, {"d": "Ampel", "a": "die", "p": "Ampeln", "e": "traffic signal"}, {"d": "Anschluss", "a": "der", "p": "Anschlüsse", "e": "connection"}, {"d": "Baustelle", "a": "die", "p": "Baustellen", "e": "construction site"}, {"d": "Richtung", "a": "die", "p": "Richtungen", "e": "direction"}, {"d": "links ↔ rechts", "a": "", "p": "", "e": "left ↔ right"}, {"d": "Verkehr", "a": "der", "p": "", "e": "traffic"}, {"d": "Verspätung", "a": "die", "p": "", "e": "delay"}, {"d": "Ankunft", "a": "die", "p": "", "e": "arrival"}, {"d": "Abfahrt", "a": "die", "p": "", "e": "departure"}, {"d": "ab|fliegen", "a": "", "p": "", "e": "to take off, depart (plane)"}, {"d": "dauern", "a": "", "p": "", "e": "to last, take (time)"}, {"d": "erreichen", "a": "", "p": "", "e": "to reach"}, {"d": "landen", "a": "", "p": "", "e": "land"}, {"d": "parken", "a": "", "p": "", "e": "park"}, {"d": "verpassen", "a": "", "p": "", "e": "miss"}, {"d": "besetzt", "a": "", "p": "", "e": "occupied"}, {"d": "Hier ist schon besetzt.", "a": "", "p": "", "e": "Here is already occupied."}, {"d": "Reisepass", "a": "der", "p": "", "e": "passport"}, {"d": "Visum", "a": "das", "p": "", "e": "visa"}, {"d": "Fahrradtour", "a": "die", "p": "Fahrradtouren", "e": "bike tour"}, {"d": "Landkarte", "a": "die", "p": "Landkarten", "e": "map"}, {"d": "im Durchschnitt", "a": "", "p": "", "e": "on average"}, {"d": "Kamera", "a": "die", "p": "", "e": "camera"}, {"d": "Schlüssel", "a": "der", "p": "Schlüssel", "e": "key"}, {"d": "Versicherung", "a": "die", "p": "", "e": "insurance"}, {"d": "Benzin", "a": "das", "p": "", "e": "gasoline"}, {"d": "Garage", "a": "die", "p": "", "e": "garage"}, {"d": "Stau", "a": "der", "p": "", "e": "traffic jam"}, {"d": "im Stau stehen", "a": "", "p": "", "e": "standing in a traffic jam"}, {"d": "bremsen", "a": "", "p": "", "e": "to brake"}, {"d": "rückwärts/vorwärts fahren", "a": "", "p": "", "e": "drive backwards / forwards"}, {"d": "tanken", "a": "", "p": "", "e": "refuel"}, {"d": "Reparatur", "a": "die", "p": "Reparaturen", "e": "repair"}, {"d": "Mitglied", "a": "das", "p": "Mitglieder", "e": "member"}, {"d": "Ausgang", "a": "der", "p": "", "e": "exit"}, {"d": "Eingang", "a": "der", "p": "", "e": "entrance"}, {"d": "Kreuzung", "a": "die", "p": "Kreuzungen", "e": "crossing"}, {"d": "Weg", "a": "der", "p": "Wege", "e": "way"}, {"d": "beschreiben", "a": "", "p": "", "e": "describe"}, {"d": "ab|holen", "a": "", "p": "", "e": "pick up"}, {"d": "vorbei|gehen", "a": "", "p": "", "e": "to go past"}, {"d": "bis zu....gehen", "a": "", "p": "", "e": "go up to ...."}, {"d": "mieten", "a": "", "p": "", "e": "rent"}]}, {"id": "t5", "name": "Wohnen", "sub": "Live", "words": [{"d": "Wohnformen", "a": "die", "p": "", "e": "forms of living"}, {"d": "Haus", "a": "das", "p": "Häuser", "e": "house"}, {"d": "Apartment", "a": "das", "p": "Apartments", "e": "apartment"}, {"d": "Bauernhof", "a": "der", "p": "Bauernhöfe", "e": "farm house"}, {"d": "Wohnung", "a": "die", "p": "Wohnungen", "e": "flat, apartment"}, {"d": "Ferienwohnung", "a": "die", "p": "", "e": "holiday home"}, {"d": "Wohngemeinschaft/WG", "a": "die", "p": "", "e": "shared flat"}, {"d": "Reihenhaus", "a": "das", "p": "", "e": "row house"}, {"d": "Altbau", "a": "der", "p": "Altbauten", "e": "old building"}, {"d": "Treppenhaus", "a": "das", "p": "", "e": "stairwell"}, {"d": "Dorf", "a": "das", "p": "Dörfer", "e": "village"}, {"d": "Einwohner", "a": "der", "p": "Einwohner", "e": "resident"}, {"d": "Miete", "a": "die", "p": "", "e": "rent"}, {"d": "mieten", "a": "", "p": "", "e": "take on rent"}, {"d": "vermieten", "a": "", "p": "", "e": "give on rent"}, {"d": "bewohnt", "a": "", "p": "", "e": "inhabited"}, {"d": "entfernt", "a": "", "p": "", "e": "away, distant"}, {"d": "bauen", "a": "", "p": "", "e": "to build"}, {"d": "Aufzug", "a": "der", "p": "Aufzüge", "e": "elevator"}, {"d": "Dach", "a": "das", "p": "Dächer", "e": "roof"}, {"d": "Keller", "a": "der", "p": "Keller", "e": "cellar"}, {"d": "Quadratmeter", "a": "der", "p": "Quadratmeter", "e": "square metre"}, {"d": "renovieren", "a": "", "p": "", "e": "renovate"}, {"d": "möbliert", "a": "", "p": "", "e": "furnished"}, {"d": "Möbel", "a": "das", "p": "Möbel", "e": "furniture"}, {"d": "Nachbar", "a": "der", "p": "Nachbarn", "e": "neighbor"}, {"d": "Nachbarin", "a": "die", "p": "Nachbarinnen", "e": "neighbor"}, {"d": "um|ziehen", "a": "", "p": "", "e": "move"}, {"d": "Das Haus putzen", "a": "", "p": "", "e": "to clean the house"}, {"d": "an|melden", "a": "", "p": "", "e": "to register"}, {"d": "ab|melden", "a": "", "p": "", "e": "to deregister"}, {"d": "packen", "a": "", "p": "", "e": "pack"}, {"d": "Haustier", "a": "das", "p": "Haustiere", "e": "pet"}, {"d": "zentral", "a": "", "p": "", "e": "central"}, {"d": "ruhig", "a": "", "p": "", "e": "calm"}, {"d": "laut", "a": "", "p": "", "e": "noisy"}, {"d": "groß", "a": "", "p": "", "e": "big"}, {"d": "klein", "a": "", "p": "", "e": "small"}, {"d": "hell", "a": "", "p": "", "e": "bright"}, {"d": "dunkel", "a": "", "p": "", "e": "dark"}, {"d": "weit", "a": "", "p": "", "e": "far"}, {"d": "entfernt", "a": "", "p": "", "e": "away, distant"}, {"d": "in der Stadt wohnen", "a": "", "p": "", "e": "live in the city"}, {"d": "auf dem Land wohnen", "a": "", "p": "", "e": "to live in the countryside"}]}, {"id": "t6", "name": "Nützliche Wörter", "sub": "useful adjectives & adverbs", "words": [{"d": "egal", "a": "", "p": "", "e": "no matter"}, {"d": "Das ist mir egal.", "a": "", "p": "", "e": "I do not care."}, {"d": "gemeinsam", "a": "", "p": "", "e": "together, common"}, {"d": "unterwegs", "a": "", "p": "", "e": "on the way"}, {"d": "günstig", "a": "", "p": "", "e": "cheap"}, {"d": "vorsichtig", "a": "", "p": "", "e": "careful"}, {"d": "genau", "a": "", "p": "", "e": "exact"}, {"d": "genug", "a": "", "p": "", "e": "enough"}, {"d": "überall", "a": "", "p": "", "e": "all over"}, {"d": "zurzeit", "a": "", "p": "", "e": "for now, currently"}, {"d": "im Moment", "a": "", "p": "", "e": "at the moment"}, {"d": "momentan", "a": "", "p": "", "e": "currently"}, {"d": "zahlreich", "a": "", "p": "", "e": "numerous"}, {"d": "verschieden, unterschiedlich", "a": "", "p": "", "e": "different"}, {"d": "nirgends", "a": "", "p": "", "e": "nowhere"}, {"d": "jemand", "a": "", "p": "", "e": "someone"}, {"d": "niemand", "a": "", "p": "", "e": "nobody"}, {"d": "beliebt", "a": "", "p": "", "e": "popular"}, {"d": "hilfsbereit", "a": "", "p": "", "e": "helpful"}, {"d": "interessiert", "a": "", "p": "", "e": "interested"}, {"d": "freundlich", "a": "", "p": "", "e": "friendly"}, {"d": "ordentlich", "a": "", "p": "", "e": "orderly"}, {"d": "schlimm", "a": "", "p": "", "e": "Bad"}, {"d": "überrascht", "a": "", "p": "", "e": "surprised"}, {"d": "erreichbar", "a": "", "p": "", "e": "reachable"}, {"d": "freiwillig", "a": "", "p": "", "e": "voluntary"}, {"d": "plötzlich", "a": "", "p": "", "e": "suddenly"}, {"d": "deutlich", "a": "", "p": "", "e": "clear"}, {"d": "eigen", "a": "", "p": "", "e": "own"}, {"d": "im Durchschnitt", "a": "", "p": "", "e": "on average"}, {"d": "einverstanden sein", "a": "", "p": "", "e": "to agree"}, {"d": "täglich", "a": "", "p": "", "e": "daily"}, {"d": "möglich ↔ unmöglich", "a": "", "p": "", "e": "possible ↔ impossible"}, {"d": "außerdem", "a": "", "p": "", "e": "in addition, further more"}, {"d": "dringend", "a": "", "p": "", "e": "urgent"}, {"d": "knapp", "a": "", "p": "", "e": "scarce, tight, just"}, {"d": "Die Zeit wird knapp.", "a": "", "p": "", "e": "Time is running out."}, {"d": "komplett", "a": "", "p": "", "e": "complete"}, {"d": "tief", "a": "", "p": "", "e": "deep"}, {"d": "übrigens", "a": "", "p": "", "e": "by the way"}, {"d": "genial", "a": "", "p": "", "e": "brilliant"}, {"d": "zufällig", "a": "", "p": "", "e": "coincidentally"}, {"d": "eigentlich", "a": "", "p": "", "e": "actually"}, {"d": "nämlich", "a": "", "p": "", "e": "namely"}]}, {"id": "t7", "name": "In der Schule", "sub": "At school", "words": [{"d": "Klasse", "a": "die", "p": "Klassen", "e": "class"}, {"d": "Klassenzimmer", "a": "das", "p": "Klassenzimmer", "e": "classroom"}, {"d": "Hausaufgabe", "a": "die", "p": "Hausaufgaben", "e": "homework"}, {"d": "Schuluniform", "a": "die", "p": "Schuluniformen", "e": "school uniform"}, {"d": "eine Uniform tragen", "a": "", "p": "", "e": "wear a uniform"}, {"d": "Stunde", "a": "die", "p": "Stunden", "e": "hour, lesson"}, {"d": "Stundenplan", "a": "der", "p": "Stundenpläne", "e": "Timetable"}, {"d": "Unterricht", "a": "der", "p": "—", "e": "lessons, teaching"}, {"d": "Pause", "a": "die", "p": "Pausen", "e": "break"}, {"d": "Ferien (Plural)", "a": "die", "p": "", "e": "vacation (pl.)"}, {"d": "Schulfach", "a": "das", "p": "Schulfächer", "e": "school subject"}, {"d": "Biologie", "a": "", "p": "", "e": "biology"}, {"d": "Chemie", "a": "", "p": "", "e": "chemistry"}, {"d": "Geschichte", "a": "", "p": "", "e": "history"}, {"d": "Geografie", "a": "", "p": "", "e": "geography"}, {"d": "Kunst", "a": "", "p": "", "e": "art"}, {"d": "Mathematik (Mathe)", "a": "", "p": "", "e": "mathematics (math)"}, {"d": "Physik", "a": "", "p": "", "e": "physics"}, {"d": "Sport", "a": "", "p": "", "e": "sports"}, {"d": "Musik", "a": "", "p": "", "e": "music"}, {"d": "Fremdsprache", "a": "die", "p": "Fremdsprachen", "e": "foreign language"}, {"d": "Lieblingsfach", "a": "das", "p": "Lieblingsfächer", "e": "favorite subject"}, {"d": "Note", "a": "die", "p": "Noten", "e": "grade"}, {"d": "Zeugnis", "a": "das", "p": "Zeugnisse", "e": "school report, certificate"}, {"d": "Fehler", "a": "der", "p": "Fehler", "e": "error"}, {"d": "einen Fehler machen", "a": "", "p": "", "e": "make a mistake"}, {"d": "Prüfung", "a": "die", "p": "Prüfungen", "e": "exam"}, {"d": "Test", "a": "der", "p": "Tests", "e": "test"}, {"d": "Schulsystem", "a": "das", "p": "", "e": "school system"}, {"d": "Grundschule", "a": "die", "p": "", "e": "elementary school, primary"}, {"d": "Hochschule", "a": "die", "p": "", "e": "university, college"}, {"d": "Realschule", "a": "die", "p": "", "e": "secondary school"}, {"d": "Gesamtschule", "a": "die", "p": "", "e": "comprehensive school"}, {"d": "Abitur", "a": "das", "p": "", "e": "high school final exam"}, {"d": "Abschluss", "a": "der", "p": "Abschlüsse", "e": "graduation"}, {"d": "Internat", "a": "das", "p": "Internate", "e": "boarding school"}]}, {"id": "t8", "name": "Nach der Schule", "sub": "After school", "words": [{"d": "Abendkurs", "a": "der", "p": "Abendkurse", "e": "evening class"}, {"d": "Arbeit", "a": "die", "p": "", "e": "work"}, {"d": "Arbeitswelt", "a": "die", "p": "", "e": "world of work"}, {"d": "Ausbildung", "a": "die", "p": "Ausbildungen", "e": "vocational training"}, {"d": "Berufsleben (kennenlernen)", "a": "das", "p": "", "e": "working life (to get to know)"}, {"d": "Karriere (machen)", "a": "die", "p": "", "e": "career"}, {"d": "Lehre (machen)", "a": "die", "p": "Lehren", "e": "training (to do)"}, {"d": "Praktikum", "a": "das", "p": "Praktika", "e": "internship, internships"}, {"d": "Vorbereitung", "a": "die", "p": "Vorbereitungen", "e": "preparation"}, {"d": "Zukunft", "a": "die", "p": "", "e": "future"}, {"d": "Lehre (beginnen, ab|schließen)", "a": "die", "p": "", "e": "the training (begin, end)"}, {"d": "erwachsen sein", "a": "", "p": "", "e": "become adult"}, {"d": "Universität", "a": "die", "p": "Universitäten", "e": "university"}, {"d": "Seminar", "a": "das", "p": "Seminare", "e": "seminar"}, {"d": "Semester", "a": "das", "p": "Semester", "e": "semester"}, {"d": "Vorlesung (besuchen)", "a": "die", "p": "Vorlesungen", "e": "lecture (to visit)"}, {"d": "Magister", "a": "der", "p": "Magister", "e": "magister (old German master's degree)"}, {"d": "Ausweis", "a": "der", "p": "Ausweise", "e": "iD card"}, {"d": "Jugendherberge (übernachten)", "a": "die", "p": "Jugendherbergen", "e": "hostel (overnight)"}, {"d": "Studentenwohnheim (wohnen)", "a": "das", "p": "Studentenwohnheime", "e": "hostel"}, {"d": "lernen", "a": "", "p": "", "e": "learn"}, {"d": "lehren, unterrichten", "a": "", "p": "", "e": "teach, teach"}, {"d": "wiederholen, üben", "a": "", "p": "", "e": "repeat, practice"}, {"d": "lesen", "a": "", "p": "", "e": "read"}, {"d": "hören", "a": "", "p": "", "e": "hear"}, {"d": "sprechen", "a": "", "p": "", "e": "speak"}, {"d": "reden", "a": "", "p": "", "e": "talk"}, {"d": "schreiben", "a": "", "p": "", "e": "write"}, {"d": "auf|schreiben", "a": "", "p": "", "e": "note down"}, {"d": "ab|schreiben", "a": "", "p": "", "e": "copy"}, {"d": "korrigieren", "a": "", "p": "", "e": "correct"}, {"d": "fragen", "a": "", "p": "", "e": "ask"}, {"d": "antworten", "a": "", "p": "", "e": "reply"}, {"d": "eine Pause machen", "a": "", "p": "", "e": "taking a break"}, {"d": "lösen", "a": "", "p": "", "e": "to solve"}, {"d": "Sport machen", "a": "", "p": "", "e": "do sports"}, {"d": "studieren", "a": "", "p": "", "e": "to study"}, {"d": "interessant ↔ langweilig", "a": "", "p": "", "e": "interesting ↔ boring"}, {"d": "immer ↔ nie", "a": "", "p": "", "e": "always ↔ never"}, {"d": "schnell ↔ langsam", "a": "", "p": "", "e": "fast ↔ slow"}, {"d": "lustig", "a": "", "p": "", "e": "funny"}, {"d": "gut ↔ schlecht", "a": "", "p": "", "e": "good ↔ bad"}, {"d": "aktiv", "a": "", "p": "", "e": "active"}, {"d": "logisch ↔ unlogisch", "a": "", "p": "", "e": "logical ↔ illogical"}]}, {"id": "t9", "name": "Arbeit und Beruf", "sub": "work and job", "words": [{"d": "Beruf", "a": "der", "p": "Berufe", "e": "occupation"}, {"d": "Berufsleben", "a": "das", "p": "", "e": "professional life"}, {"d": "Friseur", "a": "der", "p": "Friseure", "e": "hairdresser"}, {"d": "Grafiker", "a": "der", "p": "Grafiker", "e": "graphic designer"}, {"d": "Tischler", "a": "der", "p": "Tischler", "e": "carpenter"}, {"d": "Vermieter", "a": "der", "p": "Vermieter", "e": "landlord, house-owner"}, {"d": "Geschäft", "a": "das", "p": "Geschäfte", "e": "business"}, {"d": "Geschäftsreise", "a": "die", "p": "Geschäftsreisen", "e": "business trip"}, {"d": "Traumberuf", "a": "der", "p": "", "e": "dream job"}, {"d": "Berufswechsel", "a": "der", "p": "Berufswechsel", "e": "change of career"}, {"d": "Freiheit", "a": "die", "p": "", "e": "freedom"}, {"d": "erfüllen", "a": "", "p": "", "e": "fulfill"}, {"d": "einen Traum erfüllen", "a": "", "p": "", "e": "to fulfil a dream"}, {"d": "freiwillig", "a": "", "p": "", "e": "voluntary"}, {"d": "frei|haben", "a": "", "p": "", "e": "have off"}, {"d": "selbstständig", "a": "", "p": "", "e": "independently"}, {"d": "berufstätig", "a": "", "p": "", "e": "working"}, {"d": "arbeitslos", "a": "", "p": "", "e": "unemployed"}, {"d": "Arbeitslose", "a": "die", "p": "", "e": "unemployed woman"}, {"d": "Arbeitslose", "a": "der", "p": "Arbeitslosen", "e": "unemployed man"}, {"d": "Austausch", "a": "der", "p": "", "e": "exchange"}, {"d": "Flexibilität", "a": "die", "p": "", "e": "flexibility"}, {"d": "Position", "a": "die", "p": "Positionen", "e": "position"}, {"d": "Sicherheit", "a": "die", "p": "Sicherheiten", "e": "safety"}, {"d": "Teamarbeit", "a": "die", "p": "", "e": "team work"}, {"d": "Team", "a": "das", "p": "", "e": "team"}, {"d": "Kommunikation", "a": "die", "p": "", "e": "communication"}, {"d": "Konferenz", "a": "die", "p": "Konferenzen", "e": "conference"}, {"d": "Tagesablauf", "a": "der", "p": "Tagesabläufe", "e": "daily routine"}, {"d": "Routine", "a": "die", "p": "", "e": "routine"}, {"d": "Büro", "a": "das", "p": "Büros", "e": "office"}, {"d": "Kollege", "a": "der", "p": "Kollegen", "e": "male colleague"}, {"d": "Kollegin", "a": "die", "p": "Kolleginnen", "e": "female colleague"}, {"d": "Bewerbung", "a": "die", "p": "Bewerbungen", "e": "application"}, {"d": "Kenntnisse", "a": "die", "p": "(plural only)", "e": "knowledge, skills"}, {"d": "Erfahrung", "a": "die", "p": "Erfahrungen", "e": "experience"}, {"d": "Sekretär", "a": "der", "p": "Sekretäre", "e": "secretary (male)"}, {"d": "Sekretärin", "a": "die", "p": "Sekretärinnen", "e": "secretary (female)"}, {"d": "Zettel", "a": "der", "p": "", "e": "note"}, {"d": "Erfolg", "a": "der", "p": "", "e": "success"}, {"d": "erfolgreich", "a": "", "p": "", "e": "successful"}, {"d": "Stelle", "a": "die", "p": "Stellen", "e": "job, position"}]}, {"id": "t10", "name": "Am Bahnhof", "sub": "at the station", "words": [{"d": "Abfahrt", "a": "die", "p": "Abfahrten", "e": "departure"}, {"d": "Anreise", "a": "die", "p": "Anreisen", "e": "arrival"}, {"d": "Auskunft", "a": "die", "p": "Auskünfte", "e": "information"}, {"d": "Abteil", "a": "das", "p": "Abteile", "e": "compartment"}, {"d": "Bahnsteig", "a": "der", "p": "Bahnsteige", "e": "platform"}, {"d": "Durchsage", "a": "die", "p": "Durchsagen", "e": "announcement"}, {"d": "Fahrgast", "a": "der", "p": "Fahrgäste", "e": "passenger"}, {"d": "Fahrplan", "a": "der", "p": "Fahrpläne", "e": "timetable"}, {"d": "Ausgang", "a": "der", "p": "", "e": "exit"}, {"d": "Eingang", "a": "der", "p": "", "e": "entrance"}, {"d": "Gleis", "a": "das", "p": "Gleise", "e": "track, platform"}, {"d": "Achtung", "a": "die", "p": "—", "e": "attention (Achtung! = Caution!)"}, {"d": "Waggon", "a": "der", "p": "Waggons", "e": "wagon"}, {"d": "an|kommen", "a": "", "p": "", "e": "arrive"}, {"d": "reservieren", "a": "", "p": "", "e": "reserve"}, {"d": "direkt ↔ indirekt", "a": "", "p": "", "e": "directly ↔ indirectly"}, {"d": "hin und zurück", "a": "", "p": "", "e": "return trip"}, {"d": "Hinfahrt", "a": "die", "p": "Hinfahrten", "e": "outward journey"}, {"d": "Rückfahrt", "a": "die", "p": "Rückfahrten", "e": "return journey"}, {"d": "Information", "a": "die", "p": "Informationen", "e": "information"}, {"d": "Klasse", "a": "die", "p": "Klassen", "e": "class"}, {"d": "erster/zweiter Klasse fahren", "a": "", "p": "", "e": "travel in first / second class"}]}], "deckLabel": "Themen", "intro": "Every word from the <b>Wortschatz A2<\/b> list. Use <b>Lernen<\/b> every day (smart repetition), and <b>Üben<\/b> for games: der/die/das, typing, listening. Tap 🔊 to hear a word.", "corrections": "I fixed these spellings and details from the original list (marked * there):<br>(der) Durst haben → <b>Durst haben<\/b><br>(der) Hunger haben → <b>Hunger haben<\/b><br>das Scweinefleisch → <b>das Schweinefleisch<\/b><br>das Gast → <b>der Gast<\/b> (die Gäste)<br>Herzlichen Glückwünsch! → <b>Herzlichen Glückwunsch!<\/b><br>die Fahrradstour → <b>die Fahrradtour<\/b> (die Fahrradtouren)<br>entfern → <b>entfernt<\/b><br>der Quadratmeter → <b>der Quadratmeter<\/b> (die Quadratmeter)<br>möbiliert → <b>möbliert<\/b><br>entfrent → <b>entfernt<\/b><br>niergends → <b>nirgends<\/b><br>die Schuluniform → <b>die Schuluniform<\/b> (die Schuluniformen)<br>das Zeugnis → <b>das Zeugnis<\/b> (die Zeugnisse)<br>die Arbeitwelt → <b>die Arbeitswelt<\/b><br>der Friseur → <b>der Friseur<\/b> (die Friseure)<br>die Durchsage → <b>die Durchsage<\/b> (die Durchsagen)<br>das Fahrgast → <b>der Fahrgast<\/b> (die Fahrgäste)<br>der Fahrplan → <b>der Fahrplan<\/b> (die Fahrpläne)<br>die Achtung → <b>die Achtung<\/b><br>der Berufwechsel → <b>der Berufswechsel<\/b> (die Berufswechsel)<br>einen Traun erfüllen → <b>einen Traum erfüllen<\/b><br>der Arbeitsloser → <b>der Arbeitslose<\/b> (die Arbeitslosen)<br>die Konferenze → <b>die Konferenz<\/b> (die Konferenzen)<br>die Sekretärin → <b>die Sekretärin<\/b> (die Sekretärinnen)", "grammar": [], "phrases": []}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = s => document.querySelector(s), main = $('#main');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY = 'app_' + D.key;
+let st; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
+st.w = st.w || {}; st.g = st.g || {}; st.days = st.days || {}; st.deck = st.deck || 'all';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const today = () => new Date().toISOString().slice(0, 10);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+// words
+const ALL = []; D.decks.forEach(dk => dk.words.forEach((w, i) => { w.id = dk.id + ':' + i; w.deck = dk.id; ALL.push(w); }));
+const full = w => (w.a ? w.a + ' ' : '') + w.d;
+const clean = s => s.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\|/g, '').trim();
+const art = w => ['der', 'die', 'das'].includes(w.a) && !w.po && !/plural/i.test(w.d + w.e) ? w.a : '';
+const pool = () => st.deck === 'all' ? ALL : ALL.filter(w => w.deck === st.deck);
+const deckName = id => id === 'all' ? 'Alle Themen' : (D.decks.find(d => d.id === id) || {}).name;
+// speech
+let deVoice = null, rate = 0.9;
+function loadVoices() { try { const v = speechSynthesis.getVoices(); deVoice = v.find(x => /^de(-|_)DE/i.test(x.lang)) || v.find(x => /^de/i.test(x.lang)) || null; } catch (e) {} }
+try { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+function say(t) { TTS.speak([{ text: clean(t) }], { rate }); }
+// spaced repetition
+const IV = [0, 1, 3, 7, 14, 30];
+function mark(w, ok) {
+  const r = st.w[w.id] || { l: 0, due: today() };
+  r.l = ok ? Math.min(r.l + 1, 5) : 0;
+  const d = new Date(); d.setDate(d.getDate() + IV[r.l]); r.due = d.toISOString().slice(0, 10);
+  st.w[w.id] = r; st.days[today()] = (st.days[today()] || 0) + 1; save();
+}
+const known = w => (st.w[w.id] || {}).l >= 3;
+const isDue = w => !st.w[w.id] || st.w[w.id].due <= today();
+// nav
+const TABS = [['home', '🏠', 'Start'], ['learn', '🗂️', 'Lernen'], ['games', '🎯', 'Üben']]
+  .concat(D.grammar && D.grammar.length ? [['gram', '📘', 'Grammatik']] : [])
+  .concat(D.phrases && D.phrases.length ? [['phr', '💬', 'Sätze']] : [])
+  .concat([['list', '📖', 'Liste']]);
+let cur = 'home';
+function go(t) { cur = t; TTS.stop(); drawNav(); VIEWS[t](); window.scrollTo(0, 0); }
+function drawNav() { $('#nav').innerHTML = TABS.map(([k, i, n]) => `<button data-t="${k}" aria-current="${cur === k}"><b>${i}</b>${n}</button>`).join(''); document.querySelectorAll('#nav button').forEach(b => b.onclick = () => go(b.dataset.t)); $('#hsub').textContent = D.subtitle + ' · ' + deckName(st.deck); }
+function deckSelect() { return `<select id="dsel"><option value="all">Alle Themen (${ALL.length} Wörter)</option>${D.decks.map(d => `<option value="${d.id}" ${st.deck === d.id ? 'selected' : ''}>${esc(d.name)} (${d.words.length})</option>`).join('')}</select>`; }
+function bindDeck(redraw) { const s = $('#dsel'); if (s) { s.value = st.deck; s.onchange = () => { st.deck = s.value; save(); drawNav(); redraw(); }; } }
+const VIEWS = {};
+VIEWS.home = () => {
+  const k = ALL.filter(known).length, due = ALL.filter(isDue).length;
+  main.innerHTML = `<div class="card"><div class="stat"><div><b>${k}</b>gelernt</div><div><b>${due}</b>fällig</div><div><b>${Object.keys(st.days).length}</b>Lerntage</div></div>
+  <button class="pri" id="go" style="width:100%;margin-top:12px">▶ Jetzt lernen (${Math.min(due, 20)} Karten)</button></div>
+  ${D.intro ? `<div class="note" style="margin-bottom:12px">${D.intro}</div>` : ''}
+  <h2>${esc(D.deckLabel || 'Themen')}</h2>${D.decks.map(d => { const n = d.words.length, kk = d.words.filter(known).length; return `<button class="deck card" data-d="${d.id}"><span class="t"><b>${esc(d.name)}</b><small>${esc(d.sub || '')} · ${n} Wörter</small><div class="bar"><i style="width:${n ? Math.round(kk / n * 100) : 0}%"></i></div></span><span class="pill">${kk}/${n}</span></button>`; }).join('')}
+  ${D.corrections && D.corrections.length ? `<h3>✏️ Korrekturen</h3><div class="note">${D.corrections}</div>` : ''}`;
+  $('#go').onclick = () => { st.deck = 'all'; save(); go('learn'); };
+  main.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { st.deck = b.dataset.d; save(); deckView(b.dataset.d); });
+};
+function deckView(id) {
+  const dk = D.decks.find(d => d.id === id); drawNav();
+  const notes = (D.notes || []).filter(n => n.deck === id), ph = (D.phrases || []).filter(p => p.deck === id || !p.deck), gq = (D.grammar || []).filter(g => g.deck === id);
+  main.innerHTML = `<button id="bk">← Zurück</button><div class="card" style="margin-top:10px"><h2>${esc(dk.name)}</h2><p class="sub">${esc(dk.sub || '')}</p>
+  <div class="grid"><button class="tile pri" id="l"><span class="ic">🗂️</span>Karten lernen<small style="color:#fff">${dk.words.length} Wörter</small></button><button class="tile" id="q"><span class="ic">🎯</span>Üben<small>Quiz & Spiele</small></button>
+  ${gq.length ? `<button class="tile" id="gg"><span class="ic">📘</span>Grammatik-Quiz<small>${gq.length} Fragen</small></button>` : ''}${ph.length ? `<button class="tile" id="pp"><span class="ic">💬</span>Wichtige Sätze<small>${ph.length} Sätze</small></button>` : ''}</div></div>
+  ${notes.map(n => `<div class="card"><h3 style="margin-top:0">${esc(n.title)}</h3><div class="note">${n.html}</div></div>`).join('')}`;
+  $('#bk').onclick = () => go('home'); $('#l').onclick = () => go('learn'); $('#q').onclick = () => go('games');
+  if ($('#gg')) $('#gg').onclick = () => { gramDeck = id; go('gram'); }; if ($('#pp')) $('#pp').onclick = () => go('phr');
+}
+// flashcards
+VIEWS.learn = () => {
+  let q = pool().filter(isDue); if (!q.length) q = pool().filter(w => !known(w));
+  q = shuffle(q).slice(0, 20); let i = 0, flip = false, dir = st.dir || 'de';
+  const draw = () => {
+    if (!q.length) { main.innerHTML = `${deckSelect()}<div class="card" style="margin-top:10px;text-align:center"><div class="big">🎉</div><p>Nichts fällig in <b>${esc(deckName(st.deck))}</b>. Komm morgen wieder oder spiel ein Spiel!</p><button class="pri" onclick="go('games')">🎯 Üben</button></div>`; bindDeck(VIEWS.learn); return; }
+    if (i >= q.length) { main.innerHTML = `<div class="card" style="text-align:center"><div class="big">✅</div><p>${q.length} Karten geschafft!</p><button class="pri" id="m">Weiter lernen</button></div>`; $('#m').onclick = VIEWS.learn; return; }
+    const w = q[i], a = art(w);
+    const de = `<div class="big ${a}">${esc(full(w))}</div>${w.p && w.p !== '—' ? `<div class="mut" style="margin-top:6px">Plural: die ${esc(w.p)}</div>` : ''}`;
+    const en = `<div class="mid">${esc(w.e)}</div>`;
+    main.innerHTML = `${deckSelect()}<div class="top" style="margin-top:10px"><span>Karte ${i + 1} / ${q.length}</span><button id="dir" style="min-height:34px;padding:4px 10px">${dir === 'de' ? 'DE → EN' : 'EN → DE'}</button></div>
+    <div class="card flash" id="fc">${dir === 'de' ? de : en}${flip ? `<hr style="width:60%;border:0;border-top:1px solid var(--line);margin:14px 0">${dir === 'de' ? en : de}${w.x ? `<div class="mut" style="margin-top:10px;font-style:italic">${esc(w.x)}</div>` : ''}` : '<div class="mut" style="margin-top:16px">Tippen zum Umdrehen</div>'}</div>
+    <div class="row"><button id="sp">🔊 Hören</button>${flip ? `<button id="no" style="border-color:var(--bad)">✗ Nochmal</button><button id="ok" class="pri">✓ Gewusst</button>` : `<button class="pri" id="fl">Umdrehen</button>`}</div>`;
+    bindDeck(VIEWS.learn);
+    $('#fc').onclick = () => { if (!flip) { flip = true; draw(); say(full(w)); } };
+    $('#sp').onclick = () => say(full(w)); $('#dir').onclick = () => { dir = st.dir = dir === 'de' ? 'en' : 'de'; save(); draw(); };
+    if ($('#fl')) $('#fl').onclick = () => { flip = true; draw(); say(full(w)); };
+    if ($('#ok')) { $('#ok').onclick = () => { mark(w, true); i++; flip = false; draw(); }; $('#no').onclick = () => { mark(w, false); q.push(w); i++; flip = false; draw(); }; }
+  };
+  draw();
+};
+// games
+const GAMES = [['en', '🇬🇧→🇩🇪', 'Was heißt das auf Deutsch?', 'Englisch → Deutsch'], ['de', '🇩🇪→🇬🇧', 'Was bedeutet das?', 'Deutsch → Englisch'], ['art', '🎨', 'der · die · das', 'Artikel-Spiel'], ['type', '⌨️', 'Schreib das Wort', 'Tippen'], ['hear', '🎧', 'Hören & wählen', 'Hörquiz'], ['pl', '👥', 'Plural', 'Mehrzahl wählen']];
+VIEWS.games = () => {
+  main.innerHTML = `${deckSelect()}<h2 style="margin-top:12px">Spiele (10 Fragen)</h2><div class="grid">${GAMES.map(([k, i, t, s]) => `<button class="tile" data-g="${k}"><span class="ic">${i}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>`;
+  bindDeck(VIEWS.games); main.querySelectorAll('[data-g]').forEach(b => b.onclick = () => runGame(b.dataset.g));
+};
+function makeQ(type) {
+  const P = pool();
+  if (type === 'art') { const c = P.filter(art); if (!c.length) return null; const w = pick(c, 1)[0]; return { w, kind: 'art' }; }
+  if (type === 'pl') { const c = P.filter(w => art(w) && w.p && w.p !== '—' && w.p !== '-'); if (c.length < 1) return null; const w = pick(c, 1)[0]; const others = pick(ALL.filter(x => x.p && x.p !== '—' && x.p !== w.p && x.p.length > 1), 3).map(x => x.p);
+    const stem = w.d; const fake = [stem + 'e', stem + 'en', stem + 'n', stem + 's', stem].filter(f => f !== w.p); const opts = shuffle([w.p, ...pick(fake, 3)]); return { w, kind: 'mc', prompt: `<div class="big ${art(w)}">${esc(full(w))}</div><p class="mut">Wie heißt der Plural?</p>`, opts: opts.map(o => 'die ' + o), ans: 'die ' + w.p }; }
+  if (P.length < 2) return null;
+  const w = pick(P, 1)[0], dist = pick(ALL.filter(x => x.e !== w.e && x.d !== w.d), 3);
+  if (type === 'en') return { w, kind: 'mc', prompt: `<div class="mid">${esc(w.e)}</div>`, opts: shuffle([full(w), ...dist.map(full)]), ans: full(w) };
+  if (type === 'de') return { w, kind: 'mc', prompt: `<div class="big ${art(w)}">${esc(full(w))}</div>`, opts: shuffle([w.e, ...dist.map(x => x.e)]), ans: w.e, speak: true };
+  if (type === 'hear') return { w, kind: 'mc', prompt: `<button class="pri" id="rep" style="font-size:22px;padding:18px 28px">🔊 Nochmal hören</button>`, opts: shuffle([w.e, ...dist.map(x => x.e)]), ans: w.e, hear: true };
+  if (type === 'type') return { w, kind: 'type' };
+}
+function runGame(type) {
+  let n = 0, score = 0; const N = 10;
+  const next = () => {
+    if (n >= N) { st.g[type] = Math.max(st.g[type] || 0, score); save(); main.innerHTML = `<div class="card" style="text-align:center"><div class="big">${score >= 8 ? '🏆' : score >= 5 ? '👍' : '💪'}</div><p class="mid">${score} / ${N}</p><div class="row"><button onclick="go('games')">← Spiele</button><button class="pri" id="again">Nochmal</button></div></div>`; $('#again').onclick = () => runGame(type); return; }
+    const q = makeQ(type); if (!q) { main.innerHTML = `<div class="card"><p>Für dieses Spiel gibt es in diesem Thema nicht genug Wörter. Wähle „Alle Themen".</p><button onclick="go('games')">← Zurück</button></div>`; return; }
+    n++; const head = `<div class="top"><button onclick="go('games')" style="min-height:34px;padding:4px 10px">✕</button><span>Frage ${n}/${N} · ✓ ${score}</span></div>`;
+    const done = (ok, msg) => { mark(q.w, ok); if (ok) score++; const f = document.createElement('div'); f.className = 'fb ' + (ok ? 'ok' : 'no'); f.innerHTML = msg + `<div style="margin-top:8px"><button class="pri" id="nx">Weiter →</button></div>`; $('.card').appendChild(f); $('#nx').onclick = next; $('#nx').focus(); };
+    if (q.kind === 'mc') {
+      main.innerHTML = head + `<div class="card"><div style="text-align:center">${q.prompt}</div><div class="opts">${q.opts.map((o, i) => `<button data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`;
+      if (q.hear) { say(full(q.w)); $('#rep').onclick = () => say(full(q.w)); } else if (q.speak) say(full(q.w));
+      main.querySelectorAll('.opts button').forEach(b => b.onclick = () => { if (main.querySelector('.fb')) return; const o = q.opts[+b.dataset.i], ok = o === q.ans; main.querySelectorAll('.opts button').forEach(x => { if (q.opts[+x.dataset.i] === q.ans) x.classList.add('ok'); }); if (!ok) b.classList.add('no'); if (q.hear) say(full(q.w)); done(ok, ok ? '✓ Richtig!' : `✗ Richtig ist: <b>${esc(q.hear ? full(q.w) + ' = ' + q.ans : q.ans)}</b>`); });
+    } else if (q.kind === 'art') {
+      const w = q.w, a = art(w);
+      main.innerHTML = head + `<div class="card" style="text-align:center"><div class="big">___ ${esc(w.d)}</div><p class="mut">${esc(w.e)}</p><div class="art3"><button data-a="der" class="der">der</button><button data-a="die" class="die">die</button><button data-a="das" class="das">das</button></div></div>`;
+      main.querySelectorAll('.art3 button').forEach(b => b.onclick = () => { if (main.querySelector('.fb')) return; const ok = b.dataset.a === a; b.style.background = ok ? '#dcfce7' : '#fee2e2'; say(full(w)); done(ok, (ok ? '✓ Richtig! ' : '✗ ') + `<b class="${a}">${esc(full(w))}</b>`); });
+    } else {
+      const w = q.w, target = clean(full(w));
+      main.innerHTML = head + `<div class="card"><div style="text-align:center"><div class="mid">${esc(w.e)}</div><p class="mut">Schreib das deutsche Wort${art(w) ? ' mit Artikel' : ''}:</p></div><input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row" style="margin-top:10px"><button id="hint">💡 Tipp</button><button class="pri" id="chk">Prüfen</button></div></div>`;
+      const inp = $('#in'); inp.focus();
+      const norm = s => s.toLowerCase().replace(/[.!?,]/g, '').replace(/\s+/g, ' ').trim();
+      const check = () => { if (main.querySelector('.fb')) return; const v = norm(inp.value), t = norm(target); const ok = v === t; const close = !ok && v.replace(/^(der|die|das) /, '') === t.replace(/^(der|die|das) /, ''); say(full(w)); done(ok, ok ? '✓ Perfekt!' : close ? `Fast! Achte auf den Artikel: <b>${esc(target)}</b>` : `✗ Richtig: <b>${esc(target)}</b>`); };
+      $('#chk').onclick = check; inp.onkeydown = e => { if (e.key === 'Enter') check(); };
+      $('#hint').onclick = () => { inp.value = target.slice(0, Math.max(2, Math.ceil(target.length / 3))); inp.focus(); };
+    }
+  };
+  next();
+}
+// grammar
+let gramDeck = null;
+VIEWS.gram = () => {
+  const G = D.grammar; const decks = [...new Set(G.map(g => g.deck))];
+  if (!gramDeck) {
+    main.innerHTML = `<h2>Grammatik-Quiz</h2><p class="sub">Wähle ein Kapitel. Jede Frage hat eine Erklärung.</p>${decks.map(id => { const n = G.filter(g => g.deck === id).length, best = (st.gb || {})[id]; return `<button class="deck card" data-d="${id}"><span class="t"><b>${esc(deckName(id) || id)}</b><small>${n} Fragen${best != null ? ' · Bestes Ergebnis: ' + best + '/' + Math.min(n, 10) : ''}</small></span><span>›</span></button>`; }).join('')}`;
+    main.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { gramDeck = b.dataset.d; VIEWS.gram(); }); return;
+  }
+  const qs = shuffle(G.filter(g => g.deck === gramDeck)).slice(0, 10); let i = 0, score = 0; const id = gramDeck;
+  const draw = () => {
+    if (i >= qs.length) { st.gb = st.gb || {}; st.gb[id] = Math.max(st.gb[id] || 0, score); save(); main.innerHTML = `<div class="card" style="text-align:center"><div class="big">${score}/${qs.length}</div><div class="row" style="margin-top:12px"><button id="bk">← Kapitel</button><button class="pri" id="ag">Nochmal</button></div></div>`; $('#bk').onclick = () => { gramDeck = null; VIEWS.gram(); }; $('#ag').onclick = VIEWS.gram; return; }
+    const q = qs[i], order = shuffle(q.o.map((t, k) => ({ t, k })));
+    main.innerHTML = `<div class="top"><button id="bk" style="min-height:34px;padding:4px 10px">← ${esc(deckName(id) || '')}</button><span>${i + 1}/${qs.length} · ✓ ${score}</span></div><div class="card"><div class="mid" style="line-height:1.4">${q.q}</div><div class="opts">${order.map(o => `<button data-k="${o.k}">${esc(o.t)}</button>`).join('')}</div></div>`;
+    $('#bk').onclick = () => { gramDeck = null; VIEWS.gram(); };
+    main.querySelectorAll('.opts button').forEach(b => b.onclick = () => { if (main.querySelector('.fb')) return; const ok = +b.dataset.k === (q.a || 0); if (ok) score++; main.querySelectorAll('.opts button').forEach(x => { if (+x.dataset.k === (q.a || 0)) x.classList.add('ok'); }); if (!ok) b.classList.add('no');
+      const f = document.createElement('div'); f.className = 'fb ' + (ok ? 'ok' : 'no'); f.innerHTML = (ok ? '✓ ' : '✗ ') + (q.x || '') + `<div style="margin-top:8px"><button class="pri" id="nx">Weiter →</button></div>`; $('.card').appendChild(f); $('#nx').onclick = () => { i++; draw(); }; });
+  };
+  draw();
+};
+// phrases
+VIEWS.phr = () => {
+  const P = D.phrases.filter(p => !p.deck || st.deck === 'all' || p.deck === st.deck); let hide = st.hideEn || false;
+  const draw = () => { main.innerHTML = `${deckSelect()}<div class="row" style="margin:10px 0"><button id="hd">${hide ? '👁️ Englisch zeigen' : '🙈 Englisch verstecken'}</button></div><div class="card">${P.length ? P.map((p, i) => `<div class="ph"><button class="say" data-i="${i}">🔊</button> <b>${esc(p.de)}</b>${p.deck && st.deck === 'all' ? ` <span class="pill">${esc(deckName(p.deck))}</span>` : ''}<div class="en" style="${hide ? 'filter:blur(5px)' : ''}" onclick="this.style.filter=''">${esc(p.en)}</div></div>`).join('') : '<p>Keine Sätze für dieses Thema.</p>'}</div>`;
+    bindDeck(VIEWS.phr); $('#hd').onclick = () => { hide = st.hideEn = !hide; save(); draw(); }; main.querySelectorAll('[data-i]').forEach(b => b.onclick = () => say(P[+b.dataset.i].de)); };
+  draw();
+};
+// list
+VIEWS.list = () => {
+  let qy = '';
+  const draw = () => { const P = pool().filter(w => !qy || (full(w) + ' ' + w.e).toLowerCase().includes(qy));
+    main.innerHTML = `${deckSelect()}<input type="text" id="s" placeholder="🔍 Suchen (Deutsch oder Englisch)" value="${esc(qy)}" style="font-size:16px"><div class="card list" style="margin-top:10px">${P.map(w => `<div class="w"><span><button class="say" data-id="${w.id}">🔊</button> <b class="${art(w)}">${esc(full(w))}</b>${w.p && w.p !== '—' ? ` <span class="mut" style="font-size:13px">· die ${esc(w.p)}</span>` : ''}</span><span>${known(w) ? '✅' : ''}</span><span class="e" style="grid-column:1/3">${esc(w.e)}${w.x ? ' · <i>' + esc(w.x) + '</i>' : ''}</span></div>`).join('') || '<p>Nichts gefunden.</p>'}</div>`;
+    bindDeck(draw); const s = $('#s'); s.oninput = () => { qy = s.value.toLowerCase(); const pos = s.selectionStart; draw(); const n = $('#s'); n.focus(); n.setSelectionRange(pos, pos); };
+    main.querySelectorAll('[data-id]').forEach(b => b.onclick = () => say(full(ALL.find(w => w.id === b.dataset.id)))); };
+  draw();
+};
+go('home');
+</script><script>if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})}</script></body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission Deutsch</title>
+<meta name="claude:search" content="Start page for five German learning apps from A1 to B1: a main trainer, a listening app in Goethe exam style, a word trainer and two textbook companions. Large red and white cards open each app; the page can be installed on a phone home screen and works offline.">
+<meta name="theme-color" content="#e2402b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--ink:light-dark(#1b1b1f,#f2f0ee);--mut:light-dark(#62626b,#a9a7a5);--card:light-dark(#f5f4f2,#1f1f22);--red:#e2402b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--red);color:#fff;padding:34px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(36px,7vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-1px}
+.hero p{margin:0 0 18px;font-size:17px;max-width:34em;opacity:.95}
+.hero .go{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#b8301f;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:14px;min-height:48px}
+.eq{display:flex;gap:2.4%;align-items:center;height:180px;justify-content:center}
+.eq i{width:clamp(10px,3.2vw,24px);background:#fff;border-radius:99px;animation:eq 1.3s ease-in-out infinite}
+.eq i:nth-child(1){height:30%}.eq i:nth-child(2){height:65%;animation-delay:.1s}.eq i:nth-child(3){height:100%;animation-delay:.2s}.eq i:nth-child(4){height:55%;animation-delay:.3s}.eq i:nth-child(5){height:85%;animation-delay:.4s}.eq i:nth-child(6){height:40%;animation-delay:.5s}.eq i:nth-child(7){height:70%;animation-delay:.6s}
+@keyframes eq{50%{transform:scaleY(.45)}}
+@media(max-width:700px){.eq{height:90px}}
+</style>
+<section class="hero"><div class="wrap"><div><h1>Mission Deutsch</h1><p>Five apps for your German from A1 to B1. Open one below, or install this page on your phone and use them all offline.</p><a class="go" href="#apps">Choose an app ↓</a></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+
+<style>
+.apps{padding:28px 0 8px}
+.apps h2{font-size:26px;margin:0 0 14px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.app{display:flex;gap:14px;padding:18px;border-radius:22px;background:var(--card);text-decoration:none;min-height:150px;transition:transform .15s}
+.app:hover{transform:translateY(-2px)}
+.app .ic{width:62px;height:62px;border-radius:18px;flex:none;display:grid;place-items:center;font-size:30px;color:#fff}
+.app h3{margin:0 0 4px;font-size:20px;line-height:1.15}
+.app p{margin:0 0 8px;color:var(--mut);font-size:15px}
+.app .tags{display:flex;gap:6px;flex-wrap:wrap}
+.app .tags span{font-size:13px;font-weight:500;background:var(--bg);padding:3px 9px;border-radius:99px}
+.app.big{grid-column:1/-1}
+@media(min-width:700px){.app.big{min-height:170px}.app.big h3{font-size:24px}}
+</style>
+<section class="apps" id="apps"><div class="wrap"><h2>Your apps</h2><div class="grid" id="grid"></div></div></section>
+
+<style>
+.how{padding:26px 0 40px}
+.how .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.how .box{border-left:5px solid var(--red);padding:4px 0 4px 16px}
+.how h3{margin:0 0 6px;font-size:19px}
+.how ol,.how ul{margin:0;padding-left:20px;color:var(--ink)}
+.how li{margin:3px 0}
+#inst{display:none;margin-top:10px;background:var(--red);color:#fff;font:600 16px Rubik,sans-serif;border:0;border-radius:14px;padding:12px 18px;min-height:48px;cursor:pointer}
+footer{border-top:1px solid var(--card);padding:18px 0 30px;color:var(--mut);font-size:14px}
+</style>
+<section class="how"><div class="wrap">
+ <div class="box"><h3>Install on your phone</h3><ol><li>Open this page in Chrome.</li><li>Tap ⋮ (top right).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol><button id="inst">📲 Install Mission Deutsch</button></div>
+ <div class="box"><h3>Clear German audio</h3><ul><li>Install a German voice: Android Settings → System → Languages → Text-to-speech.</li><li>On a computer, Chrome and Edge already have German voices.</li><li>The 🐢 button makes any sentence slower.</li></ul></div>
+ <div class="box"><h3>Works offline</h3><ul><li>Open each app once while you're online.</li><li>After that, all five apps work without internet.</li><li>Your progress is saved on each device separately.</li></ul></div>
+</div></section>
+<footer><div class="wrap">Made for my German journey at TU Chemnitz · A1 → B1 · All exercises are original practice material in exam style.</div></footer>
+
+<script>
+{
+const APPS = [
+ ['hoerwelt/', '🎧', '#e2402b', 'Hörwelt', 'Listening like the Goethe exam: dialogues, announcements, podcasts, animated videos, picture tasks and number training.', ['A1–B1', 'Goethe Hören', 'Podcast', 'Videos'], true],
+ ['mission-deutsch/', '🇩🇪', '#0f766e', 'Mission Deutsch Trainer', 'The main trainer: 1,227 words with spaced repetition, grammar exercises, games, conversations and listening units.', ['A1–B1', 'Wörter', 'Grammatik', 'Spiele']],
+ ['wortschatz-a2/', '🗂️', '#7c3aed', 'Wortschatz A2', "Gauri Ma'am's A2 word list as flashcards, der/die/das game, typing and listening.", ['A2', '373 Wörter']],
+ ['netzwerk-kursbuch/', '📘', '#0e7490', 'Netzwerk neu B1 · Kursbuch', 'Chapters 1–12: key words, Redemittel with English, grammar explained and grammar quizzes.', ['B1', '12 Kapitel', 'Grammatik']],
+ ['netzwerk-uebungsbuch/', '✏️', '#be185d', 'Netzwerk neu B1 · Übungsbuch', 'The full Lernwortschatz with English, plurals and verb forms, verb drills and the task instructions translated.', ['B1', '1,200 Wörter', 'Verbformen']],
+];
+document.getElementById('grid').innerHTML = APPS.map(([href, ic, col, t, d, tags, big]) => `<a class="app ${big ? 'big' : ''}" href="${href}"><span class="ic" style="background:${col}">${ic}</span><span><h3>${t}</h3><p>${d}</p><span class="tags">${tags.map(x => `<span>${x}</span>`).join('')}</span></span></a>`).join('');
+let promptEv = null; const ib = document.getElementById('inst');
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptEv = e; ib.style.display = 'inline-block'; });
+ib.addEventListener('click', async () => { if (!promptEv) return; promptEv.prompt(); try { await promptEv.userChoice; } catch (e) {} promptEv = null; ib.style.display = 'none'; });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

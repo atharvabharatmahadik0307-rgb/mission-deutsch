@@ -1,0 +1,16 @@
+{
+  "name": "Mission Deutsch",
+  "short_name": "Mission DE",
+  "description": "Your German apps from A1 to B1: Mission Deutsch trainer, Hörwelt listening, Wortschatz A2, Netzwerk B1 Kursbuch and Übungsbuch.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e2402b",
+  "lang": "de",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
