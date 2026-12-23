@@ -1004,7 +1004,7 @@ const V = {};
 let route = 'home';
 function go(r) { if (location.hash !== '#' + r) location.hash = r; else render(); }
 function render() {
- AU.stop(); const h = (location.hash || '#home').slice(1); route = V[h] ? h : 'home';
+ AU.stop(); if (ARA) { try { ARA.pause(); } catch (e) {} ARA = null; } const h = (location.hash || '#home').slice(1); route = V[h] ? h : h.startsWith('archiv') ? 'archiv' : 'home';
  document.querySelectorAll('#tabs a').forEach(a => { if (a.getAttribute('href') === '#' + route) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
  V[route](); window.scrollTo(0, 0); snap({ view: route });
 }
@@ -1021,7 +1021,7 @@ V.home = () => {
  <ol><li>🎧 ${esc(next.ti)} <small>(${next.lv})</small></li><li>🎙️ ${esc(pod.ti.split(':')[0])}</li><li>🖼️ Bild beschreiben: ${esc(pic.ti)}</li><li>🔢 Zahlen-Training (2 Min.)</li></ol>
  <button class="btn pri" id="goMix">▶ Los geht's</button></div>
  <div class="lvls">${lv.map(([l, d, n]) => `<div class="lvl"><div class="row">${lvPill(l)}<b>${{ A1: 'Start Deutsch 1 / Goethe A1', A2: 'Goethe-Zertifikat A2', B1: 'Goethe-Zertifikat B1' }[l]}</b><span class="mut">${d}/${n}</span></div><div class="bar" style="margin-top:8px"><i style="width:${n ? d / n * 100 : 0}%"></i></div></div>`).join('')}
- <div class="lvl"><div class="row"><b>Podcast · Videos · Bilder</b><span class="mut">${POD.filter(p => S.done[p.id]).length + VID.filter(p => S.done[p.id]).length + PIC.filter(p => S.done[p.id]).length}/${POD.length + VID.length + PIC.length}</span></div></div></div></div>
+ <a class="lvl" href="#archiv" style="display:block;text-decoration:none;color:inherit"><div class="row"><b>🌍 Echte Podcasts (1.300+ Folgen)</b><span class="mut">${arcCount()} gehört ›</span></div></a><div class="lvl"><div class="row"><b>Podcast · Videos · Bilder</b><span class="mut">${POD.filter(p => S.done[p.id]).length + VID.filter(p => S.done[p.id]).length + PIC.filter(p => S.done[p.id]).length}/${POD.length + VID.length + PIC.length}</span></div></div></div></div>
  <div class="sec"><h2>Themen</h2><small>Goethe A1–B1</small></div>
  <div class="chips">${Object.entries(TOPICS).map(([k, [i, n]]) => `<button data-t="${k}">${i} ${n}</button>`).join('')}</div>
  <div class="sec"><h2>Einstellungen</h2></div>
@@ -1109,10 +1109,98 @@ function bindQ(qd, q, cb) {
  qd.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { if (qd.dataset.done) return; qd.dataset.done = 1; const ok = +b.dataset.o === a; qd.querySelectorAll('[data-o]').forEach(z => { if (+z.dataset.o === a) z.classList.add('ok'); }); if (!ok) b.classList.add('no'); if (x) { ex.textContent = (ok ? '✓ ' : '✗ ') + x; ex.hidden = false; } else if (!ok) { ex.textContent = '✗ Richtig: ' + opts[a]; ex.hidden = false; } cb(ok); });
 }
 
+/* ARCHIV: real podcasts loaded live from their public RSS feeds */
+const FEEDS = [
+ { id: 'sgle', name: 'Slow German listening experience', host: 'Teja', lv: 'A2–B1', ic: '🐢', col: '#18864b', url: 'https://podcast382789.podigee.io/feed/mp3', about: 'Sehr langsam und klar. Kurze Folgen (5–10 Min.) über Alltag, Menschen und Deutschland. Ideal für A2–B1.' },
+ { id: 'sg', name: 'Slow German', host: 'Annik Rubens', lv: 'B1', ic: '🎙️', col: '#2563eb', url: 'https://feed.slowgerman.com/feed/mp3', about: 'Langsam gesprochen, über Kultur, Geschichte und Leben in Deutschland. Fast jede Folge hat den ganzen Text dabei.' },
+ { id: 'nisg', name: 'News in Slow German', host: 'Linguistica', lv: 'B1', ic: '📰', col: '#9333ea', url: 'https://newsinslowgerman.libsyn.com/rss', about: 'Nachrichten der Woche, langsam gelesen, dazu Grammatik und Redewendungen.' },
+ { id: 'eg', name: 'Easy German Podcast', host: 'Cari & Manuel', lv: 'B1–C1', ic: '💬', col: '#d97706', url: 'https://proxyfeed.svmaudio.com/feeds/easygerman/feed.xml', about: 'Zwei Muttersprachler im normalen Tempo – echtes Alltagsdeutsch. Tipp: Tempo auf 0,8× stellen.' },
+ { id: 'ts', name: 'tagesschau in 100 Sekunden', host: 'ARD', lv: 'B1–B2', ic: '📺', col: '#1f2937', url: 'https://www.tagesschau.de/multimedia/sendung/tagesschau_in_100_sekunden/podcast-ts100-audio-100~podcast.xml', about: 'Die Nachrichten von heute in unter 2 Minuten. Jeden Tag neu – perfekt für jeden Morgen.' }
+];
+const ARC = {}; let ARA = null;
+function arcState() { S.arc = S.arc || {}; return S.arc; }
+function arcCount() { return Object.keys(arcState()).length; }
+function fmtDur(d) { if (!d) return ''; let s = /:/.test(d) ? d.split(':').reduce((a, b) => a * 60 + +b, 0) : +d; if (!s) return ''; return Math.round(s / 60) + ' Min.'; }
+function htmlToParas(h) {
+ if (!h) return []; const doc = new DOMParser().parseFromString('<div>' + h + '</div>', 'text/html');
+ doc.querySelectorAll('script,style,img,iframe').forEach(e => e.remove());
+ let blocks = [...doc.querySelectorAll('p,li,h1,h2,h3,h4')].map(e => e.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+ if (!blocks.length) blocks = doc.body.textContent.split(/\n{2,}/).map(t => t.replace(/\s+/g, ' ').trim()).filter(Boolean);
+ return blocks.filter(t => !/^(WERBUNG|Anzeige|Hosted on|See acast|Werbung:)/i.test(t));
+}
+async function loadFeed(f) {
+ if (ARC[f.id]) return ARC[f.id];
+ const r = await fetch(f.url); if (!r.ok) throw new Error('HTTP ' + r.status);
+ const x = new DOMParser().parseFromString(await r.text(), 'text/xml');
+ const items = [...x.querySelectorAll('item')].map((i, n) => {
+  const enc = i.querySelector('enclosure'); const g = t => i.getElementsByTagName(t)[0]?.textContent || '';
+  return { n, t: (i.querySelector('title')?.textContent || '').trim(), a: enc ? enc.getAttribute('url') : '', d: fmtDur(g('itunes:duration')), p: i.querySelector('pubDate')?.textContent || '', l: (i.querySelector('link')?.textContent || '').trim(), h: g('content:encoded') || i.querySelector('description')?.textContent || '', id: f.id + ':' + ((i.querySelector('guid')?.textContent || '') || (i.querySelector('title')?.textContent || '')).slice(-80) };
+ }).filter(e => e.a);
+ ARC[f.id] = items; try { localStorage.setItem('hw-arc-n-' + f.id, items.length); } catch (e) {}
+ return items;
+}
+function arcN(f) { try { return +localStorage.getItem('hw-arc-n-' + f.id) || 0; } catch (e) { return 0; } }
+function arcPill(lv) { return `<span class="pill" style="background:#fde68a;color:#78350f">${lv}</span>`; }
+V.archiv = () => {
+ const [, fid, en] = (location.hash.slice(1)).split('/');
+ const f = FEEDS.find(x => x.id === fid);
+ if (!f) {
+  const known = FEEDS.reduce((a, x) => a + arcN(x), 0);
+  main.innerHTML = `<a class="back" href="#podcast">← Podcast</a><div class="sec"><h2>Echte Podcasts</h2><small>${known ? known.toLocaleString('de-DE') + ' Folgen' : 'über 1.300 Folgen'} · gehört: ${arcCount()}</small></div>
+  <p class="mut" style="margin-top:0">Echte deutsche Podcasts, direkt aus den offiziellen Feeds – immer aktuell, mit neuen Folgen jede Woche. Wähle einen Podcast, hör eine Folge, lies den Text mit (wenn vorhanden) und schreib danach 2–3 Sätze, worum es ging.</p>
+  <div class="grid">${FEEDS.map(x => `<a class="item" href="#archiv/${x.id}" style="text-decoration:none;color:inherit"><span class="cover" style="background:${x.col}">${x.ic}</span><span class="tx"><b>${esc(x.name)}</b><small>${esc(x.host)} · ${arcN(x) ? arcN(x) + ' Folgen' : 'Tippen zum Öffnen'}</small><br><small class="mut">${esc(x.about)}</small></span>${arcPill(x.lv)}</a>`).join('')}</div>
+  <div class="sec"><h2>Noch mehr: YouTube</h2><small>öffnet YouTube</small></div>
+  <div class="grid">${YT.map(([t, q, lv, s]) => `<a class="item" target="_blank" rel="noopener" href="${q.startsWith('http') ? q : 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q)}" style="text-decoration:none;color:inherit"><span class="cover" style="background:#dc2626">▶</span><span class="tx"><b>${esc(t)} ↗</b><small>${esc(s)}</small></span>${arcPill(lv)}</a>`).join('')}</div>`;
+  return;
+ }
+ main.innerHTML = `<a class="back" href="#archiv">← Alle Podcasts</a><div class="sec"><h2>${f.ic} ${esc(f.name)}</h2>${arcPill(f.lv)}</div><p class="mut" style="margin-top:0">${esc(f.about)}</p><div id="arcBody"><p class="mut">⏳ Folgen werden geladen …</p></div>`;
+ loadFeed(f).then(items => {
+  if (!location.hash.startsWith('#archiv/' + f.id)) return;
+  if (en != null && items[+en]) return arcEpisode(f, items[+en], items);
+  let shown = 30, q = '';
+  const draw = () => {
+   const L = items.filter(e => !q || e.t.toLowerCase().includes(q)); const st = arcState();
+   $('#arcList').innerHTML = L.slice(0, shown).map(e => `<a class="item" href="#archiv/${f.id}/${e.n}" style="text-decoration:none;color:inherit;padding:10px 12px"><span class="tx"><b style="font-size:15px">${esc(e.t)}</b><small>${e.d ? '⏱ ' + e.d + ' · ' : ''}${e.p ? new Date(e.p).toLocaleDateString('de-DE') : ''}${st[e.id] ? ' · <span class="done">✓ gehört</span>' : ''}</small></span><span style="font-size:22px">▶</span></a>`).join('') + (L.length > shown ? `<button class="btn" id="arcMore" style="width:100%;margin-top:6px">Mehr anzeigen (${L.length - shown} weitere)</button>` : '') + (!L.length ? '<p class="mut">Keine Folge gefunden.</p>' : '');
+   const m = $('#arcMore'); if (m) m.onclick = () => { shown += 30; draw(); };
+  };
+  $('#arcBody').innerHTML = `<p style="margin:0 0 8px"><b>${items.length}</b> Folgen · neueste zuerst</p><input id="arcQ" type="search" placeholder="Folge suchen, z. B. Weihnachten, Arbeit …" style="width:100%;padding:12px;border-radius:14px;border:1px solid #ddd;font:inherit;margin-bottom:8px"><div id="arcList" class="grid"></div>`;
+  $('#arcQ').oninput = e => { q = e.target.value.trim().toLowerCase(); shown = 30; draw(); };
+  draw();
+ }).catch(err => { $('#arcBody').innerHTML = `<div class="player"><p>😕 Der Podcast lässt sich gerade nicht laden (kein Internet?).</p><p class="mut">Du kannst ihn direkt in deiner Podcast-App hören: Suche nach „${esc(f.name)}“.</p><button class="btn pri" onclick="render()">Nochmal versuchen</button></div>`; });
+};
+function arcEpisode(f, e, items) {
+ const paras = htmlToParas(e.h); const st = arcState(); const note = (S.arcNote || {})[e.id] || '';
+ const isLong = paras.join(' ').length > 1200;
+ $('#arcBody').innerHTML = `<div class="player"><h3 style="margin:0 0 4px">${esc(e.t)}</h3><p class="mut" style="margin:0 0 10px">${e.d ? '⏱ ' + e.d + ' · ' : ''}${e.p ? new Date(e.p).toLocaleDateString('de-DE') : ''}</p>
+ <audio id="arcAu" controls preload="metadata" src="${esc(e.a)}" style="width:100%"></audio>
+ <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px"><button class="btn" data-sk="-10">⏪ 10 s</button><button class="btn" data-sk="10">10 s ⏩</button>${[0.75, 0.9, 1, 1.25].map(r => `<button class="btn" data-rt="${r}">${String(r).replace('.', ',')}×</button>`).join('')}</div>
+ <div class="tip" style="margin-top:12px;background:#fff7ed;border-radius:14px;padding:12px"><b>So übst du:</b> 1) Erst ohne Text hören – worum geht es? 2) ${paras.length ? 'Dann mit Text noch einmal hören.' : 'Dann noch einmal hören und auf Details achten.'} 3) Schreib unten 2–3 Sätze auf Deutsch.</div>
+ ${paras.length ? `<details ${isLong ? '' : 'open'} style="margin-top:12px"><summary style="font-weight:700;cursor:pointer">📄 ${isLong ? 'Text zur Folge (Transkript)' : 'Beschreibung'}</summary><div lang="de" style="margin-top:8px;line-height:1.6">${paras.map(p => `<p>${esc(p)}</p>`).join('')}</div></details>` : ''}
+ <h3 style="margin:16px 0 6px">✍️ Worum ging es? (2–3 Sätze)</h3><textarea id="arcNote" rows="4" lang="de" spellcheck="false" style="width:100%;padding:12px;border-radius:14px;border:1px solid #ddd;font:inherit" placeholder="In der Folge geht es um … Ich habe gelernt, dass …">${esc(note)}</textarea>
+ <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px"><button class="btn pri" id="arcDone">${st[e.id] ? '✓ Gehört' : 'Fertig ✓'}</button>${e.l ? `<a class="btn" href="${esc(e.l)}" target="_blank" rel="noopener">Originalseite ↗</a>` : ''}${items[e.n + 1] ? `<a class="btn" href="#archiv/${f.id}/${e.n + 1}">Nächste Folge →</a>` : ''}</div></div>`;
+ ARA = $('#arcAu');
+ main.querySelectorAll('[data-sk]').forEach(b => b.onclick = () => { ARA.currentTime = Math.max(0, ARA.currentTime + +b.dataset.sk); });
+ main.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { ARA.playbackRate = +b.dataset.rt; main.querySelectorAll('[data-rt]').forEach(z => z.classList.toggle('pri', z === b)); });
+ $('#arcNote').oninput = ev => { S.arcNote = S.arcNote || {}; S.arcNote[e.id] = ev.target.value; save(); };
+ $('#arcDone').onclick = () => { arcState()[e.id] = today(); save(); $('#arcDone').textContent = '✓ Gehört'; toast('Super! +1 Folge gehört'); };
+}
+const YT = [
+ ['Super Easy German', 'Super Easy German', 'A1–B1', 'Easy German, langsamer gesprochen, mit Untertiteln'],
+ ['Nicos Weg (DW)', 'Nicos Weg DW Deutsch lernen', 'A1–B1', 'Kompletter Video-Kurs als Serie – sehr gut zum Hören'],
+ ['Easy German Straßeninterviews', 'Easy German street interviews', 'B1–C1', 'Echte Menschen auf der Straße, zweisprachige Untertitel'],
+ ['Goethe B1 Hören Modelltest', 'Goethe Zertifikat B1 Hören Modelltest mit Lösungen', 'B1', 'Prüfungs-Hörtexte zum Üben'],
+ ['Goethe A2 Hören Modelltest', 'Goethe Zertifikat A2 Hören Modelltest mit Lösungen', 'A2', 'Prüfungs-Hörtexte zum Üben'],
+ ['Deutsch mit Marija', 'Deutsch mit Marija B1 Prüfung', 'A2–B1', 'Prüfungstipps und Grammatik'],
+ ['Learn German with Anja', 'Learn German with Anja', 'A1–A2', 'Lustige Lektionen für Anfänger'],
+ ['Natürlich German', 'https://www.youtube.com/@naturlichgerman2021', 'A1–A2', 'Verständlicher Input für Anfänger'],
+ ['ALG German – Comprehensible Input', 'https://www.youtube.com/@alggermancomprehensibleinput', 'A1', 'Ganz einfaches Deutsch mit Bildern'],
+ ['Slow German News', 'Nachrichten in einfacher Sprache', 'A2–B1', 'Nachrichten in einfacher Sprache']
+];
+
 /* PODCAST */
 const COV = ['#e2402b', '#2563eb', '#18864b', '#9333ea', '#d97706', '#0e7490', '#be185d', '#4d7c0f', '#7c2d12', '#1f2937'];
 function podCard(p, i) { const n = POD.indexOf(p); const d = S.done[p.id]; return `<button class="item" data-p="${p.id}"><span class="cover" style="background:${COV[n % COV.length]}">${TOPICS[p.topic][0]}</span><span class="tx"><b>${esc(p.ti)}</b><small>${esc(p.en)}</small>${d ? `<br><span class="done">✓ ${d.s}/${d.m}</span>` : ''}</span>${lvPill(p.lv)}</button>`; }
-V.podcast = () => { main.innerHTML = `<div class="sec"><h2>Hörwelt-Podcast</h2><small>${POD.length} Folgen · Mira & Jan</small></div><p class="mut" style="margin-top:0">Zwei Moderatoren sprechen über das Leben in Deutschland. Hör zu, lies mit (der Text läuft mit), dann beantworte die Fragen.</p><div class="grid">${POD.map(podCard).join('')}</div>`; bindCards(); };
+V.podcast = () => { main.innerHTML = `<a class="item" href="#archiv" style="text-decoration:none;color:#fff;background:linear-gradient(135deg,#2563eb,#9333ea);margin-top:14px"><span class="cover" style="background:rgba(255,255,255,.2)">🌍</span><span class="tx"><b style="font-size:18px">Echte Podcasts: über 1.300 Folgen</b><small style="color:#fff;opacity:.9">Slow German · Easy German · News in Slow German · tagesschau · YouTube-Tipps</small></span><span style="font-size:26px">›</span></a><div class="sec"><h2>Hörwelt-Podcast</h2><small>${POD.length} Folgen · Mira & Jan</small></div><p class="mut" style="margin-top:0">Zwei Moderatoren sprechen über das Leben in Deutschland. Hör zu, lies mit (der Text läuft mit), dann beantworte die Fragen.</p><div class="grid">${POD.map(podCard).join('')}</div>`; bindCards(); };
 function openPod(id, after) {
  const p = POD.find(x => x.id === id); let playing = false, from = 0, cur = -1; snap({ view: route, pod: id });
  const lines = p.L.map(([k, t]) => ({ text: t, g: p.sp[k].g, k }));
