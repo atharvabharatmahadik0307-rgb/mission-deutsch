@@ -37,8 +37,9 @@ input[type=text]{font:inherit;font-size:20px;width:100%;padding:12px;border:2px 
 select{font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);width:100%;background:#fff;min-height:44px}
 .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stat div{background:#f8fafc;border-radius:12px;padding:10px}.stat b{display:block;font-size:22px;color:var(--c)}
 .chip{display:inline-block;margin:3px 4px 0 0}
+.lenpick{display:inline-flex;gap:6px;flex-wrap:wrap;margin-left:4px}.lenpick button{min-height:34px;padding:4px 12px;border-radius:99px;font-size:14px}.lenpick button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
 </style><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"></head><body>
-<header><h1>Netzwerk B1 · Übungsbuch Trainer</h1><p id="hsub"></p></header>
+<header><a href="../" style="color:#fff;opacity:.85;text-decoration:none;font-size:13px;font-weight:600;display:inline-block;margin-bottom:3px">← Alle Apps</a><h1>Netzwerk B1 · Übungsbuch Trainer</h1><p id="hsub"></p></header>
 <main id="main"></main>
 <nav id="nav"></nav>
 <script>/* Robust German speech for Mission Deutsch apps.
@@ -243,8 +244,8 @@ function deckSelect() { return `<select id="dsel"><option value="all">Alle Theme
 function bindDeck(redraw) { const s = $('#dsel'); if (s) { s.value = st.deck; s.onchange = () => { st.deck = s.value; save(); drawNav(); redraw(); }; } }
 const VIEWS = {};
 VIEWS.home = () => {
-  const k = ALL.filter(known).length, due = ALL.filter(isDue).length;
-  main.innerHTML = `<div class="card"><div class="stat"><div><b>${k}</b>gelernt</div><div><b>${due}</b>fällig</div><div><b>${Object.keys(st.days).length}</b>Lerntage</div></div>
+  const k = ALL.filter(known).length, due = ALL.filter(isDue).length, nNew = ALL.filter(w => !st.w[w.id]).length, rep = due - nNew;
+  main.innerHTML = `<div class="card"><div class="stat"><div><b>${k}</b>gelernt</div><div><b>${rep}</b>Wiederholen</div><div><b>${nNew}</b>noch neu</div></div><p class="sub" style="margin:8px 0 0;text-align:center">Lerntage: ${Object.keys(st.days).length}</p>
   <button class="pri" id="go" style="width:100%;margin-top:12px">▶ Jetzt lernen (${Math.min(due, 20)} Karten)</button></div>
   ${D.intro ? `<div class="note" style="margin-bottom:12px">${D.intro}</div>` : ''}
   <h2>${esc(D.deckLabel || 'Themen')}</h2>${D.decks.map(d => { const n = d.words.length, kk = d.words.filter(known).length; return `<button class="deck card" data-d="${d.id}"><span class="t"><b>${esc(d.name)}</b><small>${esc(d.sub || '')} · ${n} Wörter</small><div class="bar"><i style="width:${n ? Math.round(kk / n * 100) : 0}%"></i></div></span><span class="pill">${kk}/${n}</span></button>`; }).join('')}
@@ -286,26 +287,34 @@ VIEWS.learn = () => {
 // games
 const GAMES = [['en', '🇬🇧→🇩🇪', 'Was heißt das auf Deutsch?', 'Englisch → Deutsch'], ['de', '🇩🇪→🇬🇧', 'Was bedeutet das?', 'Deutsch → Englisch'], ['art', '🎨', 'der · die · das', 'Artikel-Spiel'], ['type', '⌨️', 'Schreib das Wort', 'Tippen'], ['hear', '🎧', 'Hören & wählen', 'Hörquiz'], ['pl', '👥', 'Plural', 'Mehrzahl wählen']];
 VIEWS.games = () => {
-  main.innerHTML = `${deckSelect()}<h2 style="margin-top:12px">Spiele (10 Fragen)</h2><div class="grid">${GAMES.map(([k, i, t, s]) => `<button class="tile" data-g="${k}"><span class="ic">${i}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>`;
-  bindDeck(VIEWS.games); main.querySelectorAll('[data-g]').forEach(b => b.onclick = () => runGame(b.dataset.g));
+  const P = pool(), nAll = P.length, len = gameLen();
+  const opts = [...new Set([10, 20, nAll].filter(x => x <= nAll))];
+  main.innerHTML = `${deckSelect()}<h2 style="margin-top:12px">Spiele</h2><p class="sub">Wie viele Fragen? <span class="lenpick">${opts.map(o => `<button data-len="${o}" aria-pressed="${o === len}">${o === nAll ? 'Alle ' + o : o}</button>`).join('')}</span></p><div class="grid">${GAMES.map(([k, i, t, s]) => `<button class="tile" data-g="${k}"><span class="ic">${i}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>`;
+  bindDeck(VIEWS.games); main.querySelectorAll('[data-len]').forEach(b => b.onclick = () => { st.glen = st.glen || {}; st.glen[st.deck] = +b.dataset.len; save(); VIEWS.games(); });
+  main.querySelectorAll('[data-g]').forEach(b => b.onclick = () => runGame(b.dataset.g));
 };
-function makeQ(type) {
+function gameLen() { const n = pool().length, c = (st.glen || {})[st.deck]; if (c) return Math.min(c, n); return st.deck === 'all' ? Math.min(20, n) : n; }
+const plOk = w => art(w) && w.p && w.p !== '—' && w.p !== '-';
+function eligible(type) { const P = pool(); return type === 'art' ? P.filter(art) : type === 'pl' ? P.filter(plOk) : P; }
+function distOf(w) { const own = pool().filter(x => x.e !== w.e && x.d !== w.d); return own.length >= 3 ? pick(own, 3) : pick(ALL.filter(x => x.e !== w.e && x.d !== w.d), 3); }
+function makeQ(type, W) {
   const P = pool();
-  if (type === 'art') { const c = P.filter(art); if (!c.length) return null; const w = pick(c, 1)[0]; return { w, kind: 'art' }; }
-  if (type === 'pl') { const c = P.filter(w => art(w) && w.p && w.p !== '—' && w.p !== '-'); if (c.length < 1) return null; const w = pick(c, 1)[0]; const others = pick(ALL.filter(x => x.p && x.p !== '—' && x.p !== w.p && x.p.length > 1), 3).map(x => x.p);
+  if (type === 'art') { const w = W || pick(P.filter(art), 1)[0]; if (!w) return null; return { w, kind: 'art' }; }
+  if (type === 'pl') { const w = W || pick(P.filter(plOk), 1)[0]; if (!w) return null; const others = pick(ALL.filter(x => x.p && x.p !== '—' && x.p !== w.p && x.p.length > 1), 3).map(x => x.p);
     const stem = w.d; const fake = [stem + 'e', stem + 'en', stem + 'n', stem + 's', stem].filter(f => f !== w.p); const opts = shuffle([w.p, ...pick(fake, 3)]); return { w, kind: 'mc', prompt: `<div class="big ${art(w)}">${esc(full(w))}</div><p class="mut">Wie heißt der Plural?</p>`, opts: opts.map(o => 'die ' + o), ans: 'die ' + w.p }; }
   if (P.length < 2) return null;
-  const w = pick(P, 1)[0], dist = pick(ALL.filter(x => x.e !== w.e && x.d !== w.d), 3);
+  const w = W || pick(P, 1)[0], dist = distOf(w);
   if (type === 'en') return { w, kind: 'mc', prompt: `<div class="mid">${esc(w.e)}</div>`, opts: shuffle([full(w), ...dist.map(full)]), ans: full(w) };
   if (type === 'de') return { w, kind: 'mc', prompt: `<div class="big ${art(w)}">${esc(full(w))}</div>`, opts: shuffle([w.e, ...dist.map(x => x.e)]), ans: w.e, speak: true };
   if (type === 'hear') return { w, kind: 'mc', prompt: `<button class="pri" id="rep" style="font-size:22px;padding:18px 28px">🔊 Nochmal hören</button>`, opts: shuffle([w.e, ...dist.map(x => x.e)]), ans: w.e, hear: true };
   if (type === 'type') return { w, kind: 'type' };
 }
 function runGame(type) {
-  let n = 0, score = 0; const N = 10;
+  let n = 0, score = 0; const queue = shuffle(eligible(type)).slice(0, gameLen()); const N = queue.length;
+  if (N < 1 || (type !== 'art' && type !== 'pl' && type !== 'type' && pool().length < 2)) { main.innerHTML = `<div class="card"><p>Für dieses Spiel gibt es in diesem Thema nicht genug Wörter. Wähle „Alle Themen".</p><button onclick="go('games')">← Zurück</button></div>`; return; }
   const next = () => {
-    if (n >= N) { st.g[type] = Math.max(st.g[type] || 0, score); save(); main.innerHTML = `<div class="card" style="text-align:center"><div class="big">${score >= 8 ? '🏆' : score >= 5 ? '👍' : '💪'}</div><p class="mid">${score} / ${N}</p><div class="row"><button onclick="go('games')">← Spiele</button><button class="pri" id="again">Nochmal</button></div></div>`; $('#again').onclick = () => runGame(type); return; }
-    const q = makeQ(type); if (!q) { main.innerHTML = `<div class="card"><p>Für dieses Spiel gibt es in diesem Thema nicht genug Wörter. Wähle „Alle Themen".</p><button onclick="go('games')">← Zurück</button></div>`; return; }
+    if (n >= N) { st.g[type] = Math.max(st.g[type] || 0, score); save(); main.innerHTML = `<div class="card" style="text-align:center"><div class="big">${score >= N * 0.8 ? '🏆' : score >= N * 0.5 ? '👍' : '💪'}</div><p class="mid">${score} / ${N}</p><div class="row"><button onclick="go('games')">← Spiele</button><button class="pri" id="again">Nochmal</button></div></div>`; $('#again').onclick = () => runGame(type); return; }
+    const q = makeQ(type, queue[n]); if (!q) { main.innerHTML = `<div class="card"><p>Für dieses Spiel gibt es in diesem Thema nicht genug Wörter. Wähle „Alle Themen".</p><button onclick="go('games')">← Zurück</button></div>`; return; }
     n++; const head = `<div class="top"><button onclick="go('games')" style="min-height:34px;padding:4px 10px">✕</button><span>Frage ${n}/${N} · ✓ ${score}</span></div>`;
     const done = (ok, msg) => { mark(q.w, ok); if (ok) score++; const f = document.createElement('div'); f.className = 'fb ' + (ok ? 'ok' : 'no'); f.innerHTML = msg + `<div style="margin-top:8px"><button class="pri" id="nx">Weiter →</button></div>`; $('.card').appendChild(f); $('#nx').onclick = next; $('#nx').focus(); };
     if (q.kind === 'mc') {
