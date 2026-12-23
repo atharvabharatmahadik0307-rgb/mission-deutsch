@@ -1,7 +1,7 @@
 /* Mission Deutsch – offline cache.
    Pages: always try the internet first (so updates show at once), use the saved copy only when offline.
    PDFs, icons and other files: saved copy first, refreshed in the background. */
-const CACHE = 'mission-deutsch-v8';
+const CACHE = 'mission-deutsch-v9';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable.png',
   './mission-deutsch/', './hoerwelt/', './wortschatz-a2/', './netzwerk-kursbuch/', './netzwerk-uebungsbuch/', './vokabel-master/', './podcast/', './satz-trainer/', './downloads/'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
