@@ -35,7 +35,7 @@ a{color:inherit}
 @keyframes eq{50%{transform:scaleY(.45)}}
 @media(max-width:700px){.eq{height:90px}}
 </style>
-<section class="hero"><div class="wrap"><div><h1>Mission Deutsch</h1><p>Six apps for your German from A1 to B1. Open one below, or install this page on your phone and use them all offline.</p><a class="go" href="#apps">Choose an app ↓</a></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+<section class="hero"><div class="wrap"><div><h1>Mission Deutsch</h1><p>Six apps for your German from A1 to B1. Open one below, or install this page on your phone and use them all offline.</p><a class="go" href="#apps">Choose an app ↓</a> <a class="go" href="downloads/" style="background:transparent;color:#fff;border:2px solid #fff">📥 PDFs</a></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
 
 <style>
 .apps{padding:28px 0 8px}
@@ -49,9 +49,11 @@ a{color:inherit}
 .app .tags{display:flex;gap:6px;flex-wrap:wrap}
 .app .tags span{font-size:13px;font-weight:500;background:var(--bg);padding:3px 9px;border-radius:99px}
 .app.big{grid-column:1/-1}
+.app.lib{margin-top:14px}
 @media(min-width:700px){.app.big{min-height:170px}.app.big h3{font-size:24px}}
 </style>
-<section class="apps" id="apps"><div class="wrap"><h2>Your apps</h2><div class="grid" id="grid"></div></div></section>
+<section class="apps" id="apps"><div class="wrap"><h2>Your apps</h2><div class="grid" id="grid"></div>
+<a class="app big lib" href="downloads/"><span class="ic" style="background:#1f2937">📥</span><span><h3>PDF Library</h3><p>All 33 Mission Deutsch books to read or download: grammar, vocabulary, verbs, cases, speaking, listening, writing, revision, B1 exam and the Netzwerk companions.</p><span class="tags"><span>33 PDFs</span><span>Download</span><span>A1–B1</span></span></span></a></div></section>
 
 <style>
 .how{padding:26px 0 40px}
@@ -84,7 +86,7 @@ document.getElementById('grid').innerHTML = APPS.map(([href, ic, col, t, d, tags
 let promptEv = null; const ib = document.getElementById('inst');
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptEv = e; ib.style.display = 'inline-block'; });
 ib.addEventListener('click', async () => { if (!promptEv) return; promptEv.prompt(); try { await promptEv.userChoice; } catch (e) {} promptEv = null; ib.style.display = 'none'; });
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {}); let done = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done) { done = true; location.reload(); } }); }
 }
 </script>
 </body>

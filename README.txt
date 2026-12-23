@@ -2,6 +2,7 @@ MISSION DEUTSCH – website with all 6 apps
 ==========================================
 Start page: index.html
 Apps: /hoerwelt/  /mission-deutsch/  /vokabel-master/  /wortschatz-a2/  /netzwerk-kursbuch/  /netzwerk-uebungsbuch/
+PDF Library: /downloads/  (all 33 PDFs)
 Installable on a phone (manifest + service worker) and works offline after the first visit.
 
 LIVE LINKS
