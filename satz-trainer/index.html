@@ -3316,9 +3316,9 @@ const EXPL = (() => {
   const CN = { 1: 'Nominativ', 2: 'Genitiv', 3: 'Dativ', 4: 'Akkusativ' }, GN = { m: 'masculine (der)', f: 'feminine (die)', n: 'neuter (das)', p: 'plural' };
   const AKK = W('für durch gegen ohne um'), DAT = W('mit nach bei seit von zu aus ab gegenüber'), TWO = W('in an auf über unter vor hinter neben zwischen'), GEN = W('wegen trotz während statt innerhalb außerhalb');
   const PREP = new Set([...AKK, ...DAT, ...TWO, ...GEN, 'bis']);
-  const VP = [['wart', 'auf', 4, 'warten auf = wait for'], ['freu', 'auf', 4, 'sich freuen auf = look forward to'], ['freu', 'über', 4, 'sich freuen über = be happy about'], ['interess', 'für', 4, 'sich interessieren für = be interested in'], ['angst', 'vor', 3, 'Angst haben vor = be afraid of'], ['denk', 'an', 4, 'denken an = think of'], ['spr[eiao]ch|gesprochen', 'über', 4, 'sprechen über = talk about'], ['spr[eiao]ch|gesprochen', 'mit', 3, 'sprechen mit = talk to'], ['bew[ei]rb', 'um', 4, 'sich bewerben um = apply for'], ['kümmer', 'um', 4, 'sich kümmern um = take care of'], ['hängt', 'von', 3, 'abhängen von = depend on'], ['teil', 'an', 3, 'teilnehmen an = take part in'], ['erinner', 'an', 4, 'sich erinnern an = remember'], ['sorgen', 'um', 4, 'sich Sorgen machen um = worry about'], ['es geht', 'um', 4, 'es geht um = it is about'], ['dank', 'für', 4, 'danken für = thank for'], ['lust', 'auf', 4, 'Lust haben auf = feel like'], ['anmelden', 'für', 4, 'sich anmelden für = register for']];
-  const DATV = [['h[ei]lf', 'helfen'], ['gehör', 'gehören'], ['gef[aä]ll', 'gefallen'], ['dank', 'danken'], ['schmeck', 'schmecken'], ['weh', 'wehtun'], ['leid', 'leidtun'], ['passiert', 'passieren'], ['steht .*gut', 'stehen (= suit)'], ['stimm.* zu', 'zustimmen'], ['\\br[aä]t', 'raten'], ['wie geht', 'es geht (How are you?)']];
-  const GIVE = [['g[ei]b', 'geben'], ['schenk', 'schenken'], ['zeig', 'zeigen'], ['erklär', 'erklären'], ['schick', 'schicken'], ['bring', 'bringen'], ['empf[ei]', 'empfehlen'], ['leih', 'leihen'], ['wünsch', 'wünschen'], ['versproch', 'versprechen'], ['sag', 'sagen']];
+  const VP = [['wart', 'auf', 4, 'warten auf = wait for'], ['freu', 'auf', 4, 'sich freuen auf = look forward to'], ['freu', 'über', 4, 'sich freuen über = be happy about'], ['interess', 'für', 4, 'sich interessieren für = be interested in'], ['angst', 'vor', 3, 'Angst haben vor = be afraid of'], ['denk', 'an', 4, 'denken an = think of'], ['spr[eiao]ch|gesprochen', 'über', 4, 'sprechen über = talk about'], ['spr[eiao]ch|gesprochen', 'mit', 3, 'sprechen mit = talk to'], ['\\bbew[ei]rb(e|en|t|st)?\\b|beworben', 'um', 4, 'sich bewerben um = apply for'], ['kümmer', 'um', 4, 'sich kümmern um = take care of'], ['hängt', 'von', 3, 'abhängen von = depend on'], ['teil', 'an', 3, 'teilnehmen an = take part in'], ['erinner', 'an', 4, 'sich erinnern an = remember'], ['sorgen', 'um', 4, 'sich Sorgen machen um = worry about'], ['es geht', 'um', 4, 'es geht um = it is about'], ['dank', 'für', 4, 'danken für = thank for'], ['lust', 'auf', 4, 'Lust haben auf = feel like'], ['anmelden', 'für', 4, 'sich anmelden für = register for']];
+  const DATV = [['h[ei]lf|geholf', 'helfen'], ['gehör', 'gehören'], ['gef[aä]ll', 'gefallen'], ['\\bdank', 'danken'], ['schmeck', 'schmecken'], ['\\bweh\\b', 'wehtun'], ['\\bleid\\b', 'leidtun'], ['passiert', 'passieren'], ['steht .*gut', 'stehen (= suit)'], ['stimm.* zu', 'zustimmen'], ['\\br[aä]t(en|e|st)?\\b', 'raten'], ['wie geht', 'es geht (How are you?)']];
+  const GIVE = [['\\b(gib|gibt|gibst|gebe|geben|gegeben)\\b', 'geben'], ['schenk', 'schenken'], ['(\\b|ge)zeig', 'zeigen'], ['erklär', 'erklären'], ['schick', 'schicken'], ['\\bbring', 'bringen'], ['\\bschreib(e|t|st|en)\\b', 'schreiben (to someone)'], ['empf[ei]', 'empfehlen'], ['leih', 'leihen'], ['wünsch', 'wünschen'], ['versproch', 'versprechen'], ['(\\b|ge)sag', 'sagen']];
 
   /* ---- small irregular verbs shown as tables ---- */
   const TAB = {
@@ -3377,6 +3377,20 @@ const EXPL = (() => {
   const subj = T => { for (const w of T) { const l = w.toLowerCase(); if (w === 'Sie' && T.indexOf(w) > 0) return 'Sie'; if (SUBJ[l]) return SUBJ[l]; } return ''; };
   const nounInfo = (n, w) => n.g === 'pl' ? `${D(bare(n))} is always plural` : `${D(n.d)} is ${GN[n.g] || ''}`;
 
+  /* sie / Sie / ihr / uns have several cases: decide from the sentence, not from the word */
+  function pcase(T, i) {
+    const w = T[i], l = w.toLowerCase(), nx = (T[i + 1] || ''), pv = (T[i - 1] || ''), P0 = PRON[l], has = x => T.some((y, k) => k !== i && y.toLowerCase() === x);
+    const hasSubj = ['ich', 'du', 'er', 'wir', 'es', 'man'].some(has);
+    if (l === 'sie') {
+      if (w === 'sie' && hasSubj && !(isV(nx) && !/en$/.test(nx)) && !isV(pv) || w === 'sie' && (/^(er|du|ich|wir)$/i.test(pv) || /^(er|ich|wir|du)$/i.test(T[0]))) return [4, 'sie', 'her / them / it'];
+      if (i > 0 && w === 'Sie') return [1, 'Sie', 'you (formal)'];
+      const v = i === 0 ? nx : isV(nx) ? nx : pv;
+      return /en$|^sind$/.test(v) ? [1, 'sie', i === 0 ? 'they, or formal “you”' : 'they'] : [1, 'sie', 'she / it'];
+    }
+    if (l === 'ihr' && T.some(x => /^(habt|seid|könnt|wollt|müsst|geht|kommt)$/i.test(x))) return [1, 'ihr', 'you (group)'];
+    if (l === 'uns' && [...DATV, ...GIVE].some(([v]) => new RegExp(v).test(T.join(' ').toLowerCase()))) return [3, 'wir', 'us / to us'];
+    return P0;
+  }
   function pair(u, t, i, T, U, low) { /* user word u, target word t at index i of T */
     const ul = u.toLowerCase(), tl = t.toLowerCase(), fu = fo(u), ft = fo(t);
     const dt = det(CON[tl] ? CON[tl][1] : t), du = det(CON[ul] ? CON[ul][1] : u);
@@ -3397,13 +3411,15 @@ const EXPL = (() => {
         return s;
       }
     }
+    if (tl === 'ihr' && PRON[ul] && na && na.k === i + 1) return `${D(u)} → ${D(t)}: before a noun you need the possessive: ${D(t)} = ${t === 'Ihr' ? 'your (formal)' : 'her / their'}. ${nounInfo(na.n)}. So: ${D(t + ' ' + T[na.k])}.`;
     if (PRON[tl] && PRON[ul] && tl !== 'es' ) {
-      const [c, base] = PRON[tl], r = reason(T, i, low); let why;
+      const [c, base, mean] = pcase(T, i), r = reason(T, i, low); let why;
+      if (c === 1) { const same = fo(PRON[ul][1]) === fo(base) && PRON[ul][0] !== 1 && ul !== 'sie' && ul !== 'ihr'; return `${D(u)} → ${D(t)}: ${same ? `it is the subject (Wer?) → Nominativ ${D(base)}, not ${D(ul)}` : `the subject here is “${mean}” = ${D(t)}`}. The verb must fit the subject.`; }
       if (tl === 'sich' || (fo(PRON[ul][1]) === fo(base) && r === null && /freu|interess|treff|konzentr|beeil|erinner|setz|anmeld|erkält|vorstell|fühl|kümmer|bewer|bewir/.test(low) && c === 4)) why = `the verb is reflexive: ich … mich, du … dich, er/sie/Sie … sich, wir … uns`;
       else if (r && r.t) why = r.t; else if (r && r.p) why = c === 3 ? `${D(r.p)} + position → Dativ` : `${D(r.p)} + direction → Akkusativ`;
       else if (c === 3) { const dv = DATV.find(([v]) => new RegExp(v).test(low)), gv = GIVE.find(([v]) => new RegExp(v).test(low)); why = dv ? `${D(dv[1])} takes the Dativ` : gv ? `${D(gv[1])}: the person is in the Dativ` : /zähne|hände|hand/.test(low) ? 'there is already an Akkusativ object (the body part), so the pronoun is Dativ' : 'here we need the Dativ'; }
       else if (c === 4) why = 'it is the direct object → Akkusativ'; else why = 'it is the subject → Nominativ';
-      const tab = { ich: 'ich · mich (Akk.) · mir (Dat.)', du: 'du · dich · dir', er: 'er · ihn · ihm', sie: 'sie · sie · ihr', wir: 'wir · uns · uns' }[base];
+      const tab = { ich: 'ich · mich (Akk.) · mir (Dat.)', du: 'du · dich · dir', er: 'er · ihn · ihm', sie: 'sie · sie · ihr (she)', wir: 'wir · uns · uns' }[base];
       return `${D(u)} → ${D(t)}: ${why}.${tab && tl !== 'sich' ? ` <span class="lab">(${tab})</span>` : ''}`;
     }
     if (HABEN.has(ul) && SEIN.has(tl) && /ge|en\b|t\b/.test(low)) { const pp = T.slice(i + 1).reverse().find(x => /(en|t)$/.test(x) && isV(x)); if (pp) return `${D(u)} → ${D(t)}: the Perfekt of verbs of movement (gehen, fahren, kommen, fliegen …) or change (aufstehen, werden), and of bleiben and sein, is built with ${D('sein')}, not haben: ${D(t + ' … ' + pp)}.`; }
@@ -3475,7 +3491,7 @@ const EXPL = (() => {
     if (tl === 'nicht') return `Missing: ${D('nicht')} (= not). It stands before an adjective, place or infinitive, otherwise at the end.`;
     if (PREP.has(tl)) { const vp = VP.find(([v, q]) => q === tl && new RegExp(v).test(low)); return `Missing: ${D(t)}. ${vp ? `${D(vp[3].split(' = ')[0])} = ${E(vp[3].split(' = ')[1])}` : `${D(tl)} = ${PUSE[tl] || ''}`}.`; }
     if (CONJ[tl]) return `Missing: ${D(t)} = ${CONJ[tl]}. After it the verb goes to the end.`;
-    const e = pickEntry(t, i, T); return `Missing: ${D(t)}${e ? ` = “${E(e.e)}”${e.p !== 's' && e.p !== 'a' ? ` (${E(e.d)})` : ''}` : PRON[tl] ? ` = ${PRON[tl][2]}` : ''}.`;
+    const e = pickEntry(t, i, T); return `Missing: ${D(t)}${e ? ` = “${E(e.e)}”${e.p !== 's' && e.p !== 'a' ? ` (${E(e.d)})` : ''}` : PRON[tl] ? ` = ${pcase(T, i)[2]}${pcase(T, i)[0] === 1 ? '. It is the subject' : ''}` : ''}.`;
   }
   function extra(u, k, U, T, low) {
     const ul = u.toLowerCase(), tl = T.map(x => x.toLowerCase());
